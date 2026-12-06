@@ -9,6 +9,7 @@ import '../../../core/glass/glass_button.dart';
 import '../../../core/glass/glass_sheet.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/ambient_backdrop.dart';
+import '../../../core/widgets/launch_reveal.dart';
 import '../../../models/bell_schedule.dart';
 import '../../../models/course.dart';
 import '../../../models/semester.dart';
@@ -53,9 +54,42 @@ class _TimetablePageState extends ConsumerState<TimetablePage> {
   bool _sheetClosing = false;
   int _sheetGeneration = 0;
   VoidCallback? _afterSheetDismiss;
+  Animation<double>? _launchAnimation;
+  bool _launchPulseFired = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final next = LaunchMotionScope.maybeOf(context)?.progress;
+    if (next != _launchAnimation) {
+      _launchAnimation?.removeListener(_onLaunchProgress);
+      _launchAnimation = next;
+      if (next != null) {
+        if (next.value >= 1.0 || MediaQuery.disableAnimationsOf(context)) {
+          _launchPulseFired = true;
+        } else {
+          next.addListener(_onLaunchProgress);
+        }
+      }
+    }
+  }
+
+  void _onLaunchProgress() {
+    final anim = _launchAnimation;
+    if (anim == null || _launchPulseFired || !mounted) return;
+    if (anim.status == AnimationStatus.forward && anim.value >= 0.72) {
+      _launchPulseFired = true;
+      anim.removeListener(_onLaunchProgress);
+      if (TickerMode.valuesOf(context).enabled &&
+          !MediaQuery.disableAnimationsOf(context)) {
+        _todayPulse.fire();
+      }
+    }
+  }
 
   @override
   void dispose() {
+    _launchAnimation?.removeListener(_onLaunchProgress);
     _swipe.dispose();
     _todayPulse.dispose();
     _scrolling.dispose();
@@ -72,7 +106,6 @@ class _TimetablePageState extends ConsumerState<TimetablePage> {
       return Scaffold(
         backgroundColor: palette.background,
         appBar: AppBar(
-          title: Text(school?.displayName ?? '汇课'),
           actions: [
             GlassButton.icon(
               icon: Icons.settings_outlined,
@@ -83,7 +116,11 @@ class _TimetablePageState extends ConsumerState<TimetablePage> {
             ),
           ],
         ),
-        body: _NoSemesterBody(schoolId: school?.id),
+        body: LaunchMotionLayer(
+          offsetY: 10,
+          startScale: 0.96,
+          child: _NoSemesterBody(schoolId: school?.id),
+        ),
       );
     }
 
@@ -125,21 +162,24 @@ class _TimetablePageState extends ConsumerState<TimetablePage> {
       bottom: false,
       child: Column(
         children: [
-          TimetableHeader(
-            schoolName: school?.displayName ?? '汇课',
-            semester: semester,
-            week: week,
-            currentWeek: currentWeek,
-            swipe: _swipe,
-            onPrevious: week > 1 ? () => _swipe.step(-1) : null,
-            onNext: week < semester.totalWeeks ? () => _swipe.step(1) : null,
-            onCurrent: () => _goCurrent(semester),
-            onImport: () => context.push('/import'),
-            onSettings: () => context.push('/settings'),
-            onSemesterProgress: () => showSemesterProgressSheet(
-              context: context,
+          LaunchMotionLayer(
+            key: const ValueKey('weekly-header-launch'),
+            offsetY: -10,
+            child: TimetableHeader(
               semester: semester,
               week: week,
+              currentWeek: currentWeek,
+              swipe: _swipe,
+              onPrevious: week > 1 ? () => _swipe.step(-1) : null,
+              onNext: week < semester.totalWeeks ? () => _swipe.step(1) : null,
+              onCurrent: () => _goCurrent(semester),
+              onImport: () => context.push('/import'),
+              onSettings: () => context.push('/settings'),
+              onSemesterProgress: () => showSemesterProgressSheet(
+                context: context,
+                semester: semester,
+                week: week,
+              ),
             ),
           ),
           Expanded(
@@ -180,11 +220,16 @@ class _TimetablePageState extends ConsumerState<TimetablePage> {
                       (RootSwitcherScope.maybeOf(context) == null
                           ? 0
                           : RootSwitcherLayout.fabLift),
-                  child: LiquidAddButton(
-                    onPressed: () => context.push('/course/new'),
-                    onImport: () => context.push('/import'),
-                    onAddEvent: () => context.push('/event/new'),
-                    scrolling: _scrolling,
+                  child: LaunchMotionLayer(
+                    key: const ValueKey('fab-launch'),
+                    offsetY: 14,
+                    startScale: 0.94,
+                    child: LiquidAddButton(
+                      onPressed: () => context.push('/course/new'),
+                      onImport: () => context.push('/import'),
+                      onAddEvent: () => context.push('/event/new'),
+                      scrolling: _scrolling,
+                    ),
                   ),
                 ),
               ],
@@ -286,6 +331,7 @@ class _TimetablePageState extends ConsumerState<TimetablePage> {
   }
 
   void _goCurrent(Semester semester) {
+    _swipe.cancel();
     final current = _visibleWeek(semester);
     final target = _baseWeek(semester);
     if (target == current) {

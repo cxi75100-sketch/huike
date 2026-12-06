@@ -19,6 +19,8 @@ import 'package:huike_timetable/core/glass/glass_transition.dart';
 import 'package:huike_timetable/core/router/app_router.dart';
 import 'package:huike_timetable/features/import/services/course_repository.dart';
 import 'package:huike_timetable/features/schools/services/adapter_catalog.dart';
+import 'package:huike_timetable/features/schools/services/school_directory.dart';
+import 'package:huike_timetable/features/schools/services/school_endpoint_directory.dart';
 import 'package:huike_timetable/features/schools/services/school_repository.dart';
 import 'package:huike_timetable/features/settings/pages/settings_page.dart';
 import 'package:huike_timetable/features/timetable/pages/course_detail_page.dart';
@@ -216,6 +218,7 @@ void main() {
         ),
       ),
     );
+    expect(find.byType(SizeTransition), findsNothing);
     await tester.tap(find.bySemanticsLabel('打开添加菜单'));
     await tester.pumpAndSettle();
     expect(find.text('添加课程'), findsOneWidget);
@@ -232,6 +235,54 @@ void main() {
     expect(actions, 0);
     await tester.pumpAndSettle();
     expect(find.text('添加课程'), findsNothing);
+  });
+
+  testWidgets('GlassTransition在secondaryAnimation推进时柔和退让且不重建子树', (
+    tester,
+  ) async {
+    final primary = AnimationController(
+      vsync: tester,
+      value: 1,
+      duration: GlassMotion.pageEnter,
+    );
+    final secondary = AnimationController(
+      vsync: tester,
+      value: 0,
+      duration: GlassMotion.pageEnter,
+    );
+    addTearDown(primary.dispose);
+    addTearDown(secondary.dispose);
+    var builds = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GlassTransition(
+          animation: primary,
+          secondaryAnimation: secondary,
+          child: Builder(
+            builder: (_) {
+              builds++;
+              return const SizedBox.expand(key: ValueKey('recede-content'));
+            },
+          ),
+        ),
+      ),
+    );
+    expect(builds, 1);
+    secondary.value = 0.5;
+    await tester.pump();
+    final transforms = tester.widgetList<Transform>(
+      find.descendant(
+        of: find.byType(GlassTransition),
+        matching: find.byType(Transform),
+      ),
+    );
+    expect(
+      transforms.any((t) => t.transform.entry(0, 0) < 0.999),
+      isTrue,
+    );
+    secondary.value = 0;
+    await tester.pump();
+    expect(builds, 1);
   });
 
   for (final dark in [false, true]) {
@@ -290,6 +341,14 @@ void main() {
         final container = ProviderContainer(
           overrides: [
             databaseProvider.overrideWithValue(db),
+            schoolDirectoryProvider.overrideWith(
+              (ref) async => SchoolDirectory.decode(
+                File(schoolDirectoryAsset).readAsStringSync(),
+              ),
+            ),
+            schoolEndpointDirectoryProvider.overrideWith(
+              (ref) async => SchoolEndpointDirectory([], directoryIds: {}),
+            ),
             adapterCatalogProvider.overrideWith(
               (ref) async => const AdapterCatalog(entries: []),
             ),

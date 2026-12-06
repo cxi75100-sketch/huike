@@ -13,10 +13,7 @@ import '../services/weekly_location_formatter.dart';
 
 /// 网格里的课程块。
 ///
-/// 单色课程面；保留圆角、细边缘与按压，不逐卡模糊。
-///
-/// 高度由固定网格决定。内部按名称、紧凑地点、教师分配文字空间，
-/// 不显示时间，也不让内容反向扩大网格行高。
+/// iOS 极简马卡龙圆角卡片：克制内边距、按压响应边框与轻柔阴影。
 class TimetableCourseBlock extends StatefulWidget {
   const TimetableCourseBlock({
     super.key,
@@ -57,16 +54,16 @@ class _TimetableCourseBlockState extends State<TimetableCourseBlock> {
   Widget build(BuildContext context) {
     final brightness = Theme.of(context).brightness;
     final dark = brightness == Brightness.dark;
+    final reduced = MediaQuery.disableAnimationsOf(context);
     final tint = courseTint(widget.course.colorKey, brightness);
     final compact = widget.density == TimetableDensity.compact;
     final baseTypography = widget._conflicted
         ? widget.typography.withConflictBadge()
         : widget.typography;
-    // Stronger course hues need stronger small text, without changing size.
     final typography = baseTypography.colored(
       ink: tint.onCard,
-      secondary: tint.onCard,
-      tertiary: tint.onCard,
+      secondary: tint.onCard.withValues(alpha: 0.84),
+      tertiary: tint.onCard.withValues(alpha: 0.76),
     );
     final range = const CourseTimeService().resolve(
       widget.course,
@@ -79,7 +76,7 @@ class _TimetableCourseBlockState extends State<TimetableCourseBlock> {
       range: null,
       stackedTime: compact,
     );
-    final radius = compact ? 8.0 : 11.0;
+    final radius = compact ? 10.0 : 13.0;
 
     return Semantics(
       key: _sourceGeometryKey,
@@ -91,26 +88,31 @@ class _TimetableCourseBlockState extends State<TimetableCourseBlock> {
           onTap: () => _handleTap(context),
           child: _BlockBody(
             content: content,
+            compact: compact,
             conflictCount: widget._conflicted ? widget.conflictCount : null,
             onConflictTap: widget.onConflictTap,
           ),
           builder: (context, press, touch, child) {
             return Transform.scale(
-              scale: 1 - 0.024 * press,
+              scale: 1 - 0.024 * (reduced ? 0 : press),
               child: DecoratedBox(
                 key: ValueKey('course-block-${widget.course.id}'),
                 decoration: BoxDecoration(
                   color: tint.card,
                   borderRadius: BorderRadius.circular(radius),
                   border: Border.all(
-                    color: tint.onCard.withValues(alpha: 0.14 + 0.04 * press),
-                    width: 0.9,
+                    color: dark
+                        ? tint.onCard.withValues(alpha: 0.18 + 0.12 * press)
+                        : tint.onCard.withValues(alpha: 0.12 + 0.14 * press),
+                    width: 0.75,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: dark ? 0.20 : 0.06),
-                      blurRadius: 3,
-                      offset: const Offset(0, 1),
+                      color: dark
+                          ? Colors.black.withValues(alpha: 0.24 * (1 - 0.35 * press))
+                          : tint.onCard.withValues(alpha: 0.07 * (1 - 0.35 * press)),
+                      blurRadius: 5,
+                      offset: const Offset(0, 2),
                     ),
                   ],
                 ),
@@ -152,25 +154,32 @@ class _TimetableCourseBlockState extends State<TimetableCourseBlock> {
 class _BlockBody extends StatelessWidget {
   const _BlockBody({
     required this.content,
+    required this.compact,
     this.conflictCount,
     this.onConflictTap,
   });
 
   final CourseBlockContent content;
+  final bool compact;
   final int? conflictCount;
   final VoidCallback? onConflictTap;
 
   @override
   Widget build(BuildContext context) {
+    final hPad = compact ? 2.0 : 7.0;
     return LayoutBuilder(
       builder: (context, bounds) {
         final scaler = MediaQuery.textScalerOf(context);
-        final top = conflictCount == null ? 4.0 : 17.0;
-        final available = (bounds.maxHeight - top - 2).clamp(
+        final tight = bounds.maxHeight < 28;
+        final top = conflictCount == null
+            ? (tight ? 1.5 : (compact ? 4.0 : 6.0))
+            : 16.5;
+        final bottom = tight ? 1.5 : 3.0;
+        final available = (bounds.maxHeight - top - bottom).clamp(
           0.0,
           double.infinity,
         );
-        final width = (bounds.maxWidth - 2).clamp(1.0, double.infinity);
+        final width = (bounds.maxWidth - hPad * 2).clamp(1.0, double.infinity);
         final counts = <int>[];
         final heights = <double>[];
         final desired = <int>[];
@@ -198,8 +207,6 @@ class _BlockBody extends StatelessWidget {
           counts.add(fits ? 1 : 0);
           if (fits) used += cost;
         }
-        // Complete the room and teacher before giving the remaining lines
-        // to a long title; all fields have their first line reserved.
         for (final i in [
           if (counts.length > 1) 1,
           if (counts.length > 2) 2,
@@ -217,7 +224,7 @@ class _BlockBody extends StatelessWidget {
         return Stack(
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(1, top, 1, 2),
+              padding: EdgeInsets.fromLTRB(hPad, top, hPad, bottom),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -240,9 +247,9 @@ class _BlockBody extends StatelessWidget {
             ),
             if (conflictCount != null)
               Positioned(
-                left: 3,
-                right: 1,
-                top: 1,
+                left: 4,
+                right: 4,
+                top: 2,
                 height: 13,
                 child: TimetableConflictIndicator(
                   count: conflictCount!,
@@ -257,9 +264,6 @@ class _BlockBody extends StatelessWidget {
 }
 
 /// 多路冲突时的 `+N` 入口：同一套按压物理，不是 InkWell。
-///
-/// 七列手机宽度下把课程列劈成两半会让两边都无法排下中文，
-/// 因此冲突改为「一门课全宽完整显示 + 这枚小签进全部课程」，不做并排。
 class TimetableConflictIndicator extends StatefulWidget {
   const TimetableConflictIndicator({
     super.key,
@@ -280,6 +284,7 @@ class _TimetableConflictIndicatorState
   @override
   Widget build(BuildContext context) {
     final palette = AppTheme.paletteOf(context);
+    final reduced = MediaQuery.disableAnimationsOf(context);
     return Semantics(
       button: true,
       label: '还有 ${widget.count} 门冲突课程，点按查看',
@@ -288,12 +293,12 @@ class _TimetableConflictIndicatorState
         child: PressPhysics(
           onTap: widget.onTap,
           builder: (context, press, touch, child) => Transform.scale(
-            scale: 1 - 0.04 * press,
+            scale: 1 - 0.04 * (reduced ? 0 : press),
             child: DecoratedBox(
               key: const ValueKey('course-conflict-indicator'),
               decoration: BoxDecoration(
                 color: palette.accentSoft.withValues(alpha: 0.92),
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(5),
                 border: Border.all(
                   color: palette.accent.withValues(alpha: 0.32 + 0.3 * press),
                 ),

@@ -1,0 +1,50 @@
+{
+  "sourceUrl": "https://www.neau.edu.cn/info/1039/13082.htm",
+  "observedAt": "2026-10-12T06:18:57.900Z",
+  "httpCheckedAt": "2026-10-12T06:19:00.333Z",
+  "sourceTitle": "关于启用新版教务管理系统的通知-东北农业大学",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "教育教学单位",
+      "url": "https://www.neau.edu.cn/jgsz/jyjxdw.htm"
+    },
+    {
+      "label": "本科生教育",
+      "url": "https://jwc.neau.edu.cn/"
+    },
+    {
+      "label": "本科生招生",
+      "url": "https://zsb.neau.edu.cn/static/front/neau/basic/html_cms/"
+    },
+    {
+      "label": "本科生院（教师发展中心）",
+      "url": "https://jwc.neau.edu.cn/"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [
+    "公开页面提及VPN；具体适用入口须人工确认"
+  ],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "221.212.172.2",
+    "2001:da8:b803:b::68"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "东北农业大学",
+  "pageSha256": "4ff50f0df59ad58f5def4e49e4a301c6535fbd8fc8cdae76c11cdb21594c15b2",
+  "directoryId": "moe:4123010224",
+  "name": "东北农业大学",
+  "discoveryFileSource": "https://www.neau.edu.cn/info/1039/13082.htm",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

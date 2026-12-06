@@ -2,20 +2,15 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../core/glass/glass_surface.dart';
 import '../../../core/glass/glass_motion.dart';
+import '../../../core/glass/glass_surface.dart';
 import '../../../core/theme/app_theme.dart';
 import '../models/timetable_layout.dart';
 import '../services/week_agenda.dart';
 
 /// 星期栏（sticky）。
 ///
-/// 属于玻璃浮层而不是表格表头：半透明材质 + 模糊，课程块从它下面滑过时
-/// 会被真正折射。今天用一枚小型「液体选择器」表达——日期数字落在一个
-/// 圆角胶囊里，而不是整列刷粉红。
-///
-/// [pulse] 被通知时选择器做一次很轻的缩放起伏（回本周时用），
-/// 只播一次，不做循环呼吸动画。
+/// iOS 毛玻璃浮层：贴顶全宽、底部圆角，今天用纯正 iOS accent 实心胶囊标出日期数字。
 class WeekdayHeader extends StatefulWidget {
   const WeekdayHeader({
     super.key,
@@ -73,12 +68,13 @@ class _WeekdayHeaderState extends State<WeekdayHeader>
     final palette = AppTheme.paletteOf(context);
     final metrics = widget.metrics;
     final compact = metrics.isCompact;
+    final month = widget.agenda.days.first.date.month;
 
     return GlassSurface(
-      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
+      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
       intensity: GlassIntensity.subtle,
-      blurSigma: 12,
-      depth: 0.8,
+      blurSigma: 16,
+      depth: 0.55,
       child: SizedBox(
         key: const ValueKey('weekday-header'),
         height: metrics.dayHeaderHeight,
@@ -87,9 +83,21 @@ class _WeekdayHeaderState extends State<WeekdayHeader>
             SizedBox(
               width: metrics.axisWidth,
               child: Center(
-                child: Text(
-                  '节',
-                  style: TextStyle(fontSize: 10, color: palette.inkTertiary),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '$month月',
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w600,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                        color: palette.inkSecondary,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -118,15 +126,17 @@ class _WeekdayHeaderState extends State<WeekdayHeader>
                                 : day.weekdayLabel,
                             maxLines: 1,
                             style: TextStyle(
-                              fontSize: compact ? 10 : 12,
+                              fontSize: compact ? 10 : 11.5,
                               height: 1.1,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: day.isToday
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
                               color: day.isToday
                                   ? palette.accent
                                   : palette.inkSecondary,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: 3),
                           _DayNumber(day: day, compact: compact, pulse: _pulse),
                           if (day.suspended || day.isMakeup)
                             Text(
@@ -137,6 +147,7 @@ class _WeekdayHeaderState extends State<WeekdayHeader>
                               style: TextStyle(
                                 fontSize: 9.5,
                                 height: 1.05,
+                                fontWeight: FontWeight.w600,
                                 color: palette.accent,
                               ),
                             ),
@@ -153,7 +164,7 @@ class _WeekdayHeaderState extends State<WeekdayHeader>
   }
 }
 
-/// 日期数字：今天落在一枚液体选择器里。
+/// 日期数字：今天落在苹果日历风格的实心胶囊里。
 class _DayNumber extends StatelessWidget {
   const _DayNumber({
     required this.day,
@@ -171,11 +182,11 @@ class _DayNumber extends StatelessWidget {
     final number = Text(
       '${day.date.day}',
       style: TextStyle(
-        fontSize: compact ? 13 : 15,
+        fontSize: compact ? 12 : 14,
         height: 1,
         fontFeatures: const [FontFeature.tabularFigures()],
-        fontWeight: day.isToday ? FontWeight.w800 : FontWeight.w600,
-        color: day.isToday ? palette.accent : palette.ink,
+        fontWeight: day.isToday ? FontWeight.w700 : FontWeight.w600,
+        color: day.isToday ? palette.onAccent : palette.ink,
       ),
     );
 
@@ -189,19 +200,35 @@ class _DayNumber extends StatelessWidget {
     return AnimatedBuilder(
       animation: pulse,
       builder: (context, child) {
-        // 一次性的柔和起伏：0 → 峰值 → 0，不做循环呼吸。
         final swell = 1 + 0.11 * math.sin(math.pi * pulse.value);
         return Transform.scale(scale: swell, child: child);
       },
       child: Container(
         key: const ValueKey('today-selector'),
-        width: compact ? 24 : 28,
-        height: compact ? 20 : 24,
+        width: compact ? 22 : 26,
+        height: compact ? 22 : 26,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: palette.accentSoft.withValues(alpha: 0.72),
-          borderRadius: BorderRadius.circular(compact ? 8 : 10),
-          border: Border.all(color: palette.accent.withValues(alpha: 0.32)),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.lerp(palette.accent, Colors.white, 0.16)!,
+              palette.accent,
+            ],
+          ),
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.36),
+            width: 0.75,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: palette.accent.withValues(alpha: 0.38),
+              blurRadius: 10,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: number,
       ),

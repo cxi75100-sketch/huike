@@ -1,0 +1,148 @@
+{
+  "sourceUrl": "https://jwc.jxufe.edu.cn/",
+  "observedAt": "2026-10-12T06:19:15.147Z",
+  "httpCheckedAt": "2026-10-12T06:19:17.799Z",
+  "sourceTitle": "江西财经大学教务处",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "教学督导组",
+      "url": "https://jwc.jxufe.edu.cn/news-show-2011.html"
+    },
+    {
+      "label": "学院教务办",
+      "url": "https://jwc.jxufe.edu.cn/news-show-1416.html"
+    },
+    {
+      "label": "教学建设管理",
+      "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxuejiansheguanlis.html"
+    },
+    {
+      "label": "实践教学管理",
+      "url": "https://jwc.jxufe.edu.cn/news-list-shijianjiaoxueguanlis.html"
+    },
+    {
+      "label": "教学管理",
+      "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxueguanli.html"
+    },
+    {
+      "label": "教学督导",
+      "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxuedudao.html"
+    },
+    {
+      "label": "教学改革",
+      "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxuegaige.html"
+    },
+    {
+      "label": "课程思政",
+      "url": "https://jwc.jxufe.edu.cn/news-list-kechengsizheng.html"
+    },
+    {
+      "label": "教学名师",
+      "url": "https://jwc.jxufe.edu.cn/news-list-jxms.html"
+    },
+    {
+      "label": "网络教学",
+      "url": "http://jxufe.mooc.chaoxing.com/portal"
+    },
+    {
+      "label": "江财教学网",
+      "url": "http://jxufe.mooc.chaoxing.com/portal"
+    },
+    {
+      "label": "教务邮箱",
+      "url": "http://jwc.jxufe.edu.cn/news-show-1415.html"
+    },
+    {
+      "label": "本科教务系统",
+      "url": "https://jwxt.jxufe.edu.cn/jxcjcaslogin"
+    },
+    {
+      "label": "选课平台",
+      "url": "http://xk.jxufe.edu.cn/"
+    },
+    {
+      "label": "网络教学平台",
+      "url": "http://jxufe.mooc.chaoxing.com/portal"
+    },
+    {
+      "label": "教学运行",
+      "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxueyunxing.html"
+    },
+    {
+      "label": "实践教学",
+      "url": "https://jwc.jxufe.edu.cn/news-list-shijianjiaoxue.html"
+    },
+    {
+      "label": "教学建设",
+      "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxuejianshe.html"
+    },
+    {
+      "label": "关于261学期退改选后撤班及课程补选的通知",
+      "url": "https://jwc.jxufe.edu.cn/news-show-2070.html"
+    },
+    {
+      "label": "关于261学期补选新生课选课的通知",
+      "url": "https://jwc.jxufe.edu.cn/news-show-2065.html"
+    },
+    {
+      "label": "关于261学期课程退改选的通知",
+      "url": "https://jwc.jxufe.edu.cn/news-show-2057.html"
+    },
+    {
+      "label": "关于2026-2027学年第一学期普通本科生选课的通知",
+      "url": "https://jwc.jxufe.edu.cn/news-show-2054.html"
+    },
+    {
+      "label": "关于举办全国财经类高校课程思政联盟2023年年会暨第三届..",
+      "url": "http://jwc.jxufe.edu.cn/news-show-1610.html"
+    },
+    {
+      "label": "教务处关于开展校内人才培养方案修订调研工作的通知",
+      "url": "http://jwc.jxufe.edu.cn/news-show-948.html"
+    },
+    {
+      "label": "教务处处长咨询服务日活动方案",
+      "url": "http://jwc.jxufe.edu.cn/news-show-946.html"
+    },
+    {
+      "label": "课堂教学时间安排",
+      "url": "http://jwc.jxufe.edu.cn//news-show-1430.html"
+    },
+    {
+      "label": "校领导带队巡查 护航新学期教学工作高质量..",
+      "url": "https://jwc.jxufe.edu.cn/news-show-2069.html"
+    },
+    {
+      "label": "谢花林副校长带队开展开学前教学场馆安全检..",
+      "url": "https://jwc.jxufe.edu.cn/news-show-2063.html"
+    },
+    {
+      "label": "经济管理与创业模拟实验教学中心",
+      "url": "https://emlab.jxufe.edu.cn/"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "218.87.6.215",
+    "2001:250:6c0a:1:210:35:207:21"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "江西财经大学",
+  "pageSha256": "78b0d1d3fd8088a8bd7d0a82fda8ac1e104ff90f0ba203800f5a0cda8a4d51db",
+  "directoryId": "moe:4136010421",
+  "name": "江西财经大学",
+  "discoveryFileSource": "https://jwc.jxufe.edu.cn/",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

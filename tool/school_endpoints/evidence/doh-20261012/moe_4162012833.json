@@ -1,0 +1,27 @@
+{
+  "sourceUrl": "https://jwc.lvu.edu.cn/",
+  "observedAt": "2026-10-12T06:19:34.371Z",
+  "httpCheckedAt": "2026-10-12T06:19:36.449Z",
+  "sourceTitle": "",
+  "publishedAt": null,
+  "links": [],
+  "network": "timeout",
+  "status": "source_unreachable",
+  "reason": "bounded_timeout",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "59.76.80.136",
+    "2001:da8:c007:fff0::6"
+  ],
+  "directoryId": "moe:4162012833",
+  "name": "兰州职业技术学院",
+  "discoveryFileSource": "https://jwc.lvu.edu.cn/",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

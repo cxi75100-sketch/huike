@@ -7,10 +7,10 @@ import 'glass_page.dart';
 import '../../features/import/pages/import_entry_page.dart';
 import '../../features/import/pages/import_preview_page.dart';
 import '../../features/import/pages/import_web_page.dart';
+import '../../features/import/models/import_target.dart';
 import '../../features/onboarding/pages/onboarding_page.dart';
 import '../../features/settings/pages/bell_settings_page.dart';
 import '../../features/settings/pages/calendar_exception_page.dart';
-import '../../features/settings/pages/school_manage_page.dart';
 import '../../features/settings/pages/semester_settings_page.dart';
 import '../../features/settings/pages/settings_page.dart';
 import '../../features/timetable/pages/course_detail_page.dart';
@@ -19,6 +19,7 @@ import '../../features/timetable/pages/timetable_page.dart';
 import '../../features/timetable/pages/today_page.dart';
 import '../../features/timetable/widgets/course_hero.dart';
 import '../../features/timetable/widgets/timetable_root_shell.dart';
+import '../../features/schools/providers/school_providers.dart';
 import '../../models/course.dart';
 
 /// 每个 ProviderContainer 独立的 navigator key。
@@ -99,9 +100,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/onboarding',
-        builder: (context, state) => OnboardingPage(
-          isAddingSchool: state.uri.queryParameters['add'] == '1',
-        ),
+        redirect: (context, state) =>
+            ref.read(activeSchoolProvider) != null ? '/import' : null,
+        builder: (context, state) => const OnboardingPage(),
       ),
       _ordinaryRoute(
         path: '/import',
@@ -112,6 +113,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => ImportWebPage(
           host: state.uri.queryParameters['host'] ?? '',
           initialUrl: state.uri.queryParameters['url'] ?? 'about:blank',
+          localSchoolId: state.uri.queryParameters['school'],
+          target: state.extra is ImportTarget
+              ? state.extra as ImportTarget
+              : null,
         ),
       ),
       GoRoute(
@@ -168,11 +173,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/settings',
         builder: (context, state) => const SettingsPage(),
       ),
-      _ordinaryRoute(
+      GoRoute(
         path: '/settings/schools',
-        builder: (context, state) => SchoolManagePage(
-          forImport: state.uri.queryParameters['import'] == '1',
-        ),
+        redirect: (context, state) => '/import',
       ),
       _ordinaryRoute(
         path: '/settings/semester',

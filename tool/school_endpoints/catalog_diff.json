@@ -1,0 +1,25 @@
+{
+  "beforeCount": 2,
+  "afterCount": 18,
+  "addedEndpointIds": [
+    "moe:4111010001:academic:selection",
+    "moe:4111010033:academic:undergraduate",
+    "moe:4121010141:academic:student",
+    "moe:4122010183:academic:cas",
+    "moe:4132010292:academic:main",
+    "cpu:academic:current-sso",
+    "moe:4136010421:academic:selection",
+    "moe:4136010421:academic:undergraduate",
+    "ncpu:academic:portal",
+    "moe:4137010425:academic:main",
+    "moe:4142012309:academic:main",
+    "moe:4144011113:academic:undergraduate",
+    "moe:4144011113:academic:vocational",
+    "moe:4151012767:academic:main",
+    "moe:4161010698:academic:main",
+    "moe:4161010698:academic:selection"
+  ],
+  "removedEndpointIds": [],
+  "modifiedEndpointIds": [],
+  "baselinePreserved": true
+}

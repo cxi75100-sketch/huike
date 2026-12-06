@@ -1,0 +1,128 @@
+{
+  "sourceUrl": "https://jwc.jlu.edu.cn/fwzn/xs1/xkzn.htm",
+  "observedAt": "2026-10-12T06:18:49.830Z",
+  "httpCheckedAt": "2026-10-12T06:18:52.069Z",
+  "sourceTitle": "选课指南-吉林大学本科生院",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "管理入口",
+      "url": "https://wg.jlu.edu.cn/system/login.jsp"
+    },
+    {
+      "label": "教学委员会",
+      "url": "https://jwc.jlu.edu.cn/zzjg/jxwyh.htm"
+    },
+    {
+      "label": "教育教学督导委员会",
+      "url": "https://jwc.jlu.edu.cn/zzjg/jyjxddwyh.htm"
+    },
+    {
+      "label": "教学名师",
+      "url": "https://jwc.jlu.edu.cn/rcpy/jxms.htm"
+    },
+    {
+      "label": "课程建设",
+      "url": "https://jwc.jlu.edu.cn/rcpy/kcjs.htm"
+    },
+    {
+      "label": "教学研究",
+      "url": "https://jwc.jlu.edu.cn/rcpy/jxyj.htm"
+    },
+    {
+      "label": "实践教学",
+      "url": "https://jwc.jlu.edu.cn/rcpy/sjjx.htm"
+    },
+    {
+      "label": "教学平台",
+      "url": "https://jwc.jlu.edu.cn/fwzn/xs1/xkzn.htm"
+    },
+    {
+      "label": "教务管理系统",
+      "url": "https://cas.jlu.edu.cn/tpass/login?service=https%3A%2F%2Fiedu.jlu.edu.cn%2Fjwapp%2Fsys%2Femaphome%2Fportal%2Findex.do"
+    },
+    {
+      "label": "实践教学管理系统",
+      "url": "https://cas.jlu.edu.cn/tpass/login?service=https%3A%2F%2Foep.jlu.edu.cn/loginform.cas.php"
+    },
+    {
+      "label": "吉林大学虚拟仿真实验教学平台",
+      "url": "https://ilab.jlu.edu.cn/"
+    },
+    {
+      "label": "教学运行",
+      "url": "https://jwc.jlu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1387"
+    },
+    {
+      "label": "教学研究",
+      "url": "https://jwc.jlu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1386"
+    },
+    {
+      "label": "本科生申请电子成绩单",
+      "url": "https://jwc.jlu.edu.cn/fwzn/xs1/bkssqdzcjd.htm"
+    },
+    {
+      "label": "本科生申请电子在学证明",
+      "url": "https://jwc.jlu.edu.cn/fwzn/xs1/bkssqdzzxzm.htm"
+    },
+    {
+      "label": "本科生交流成绩置换",
+      "url": "https://jwc.jlu.edu.cn/fwzn/xs1/bksjlcjzh.htm"
+    },
+    {
+      "label": "选课指南",
+      "url": "https://jwc.jlu.edu.cn/fwzn/xs1/xkzn.htm"
+    },
+    {
+      "label": "课程变更审核",
+      "url": "https://jwc.jlu.edu.cn/fwzn/js1/kcbgsh.htm"
+    },
+    {
+      "label": "课程停开审核",
+      "url": "https://jwc.jlu.edu.cn/fwzn/js1/kctksh.htm"
+    },
+    {
+      "label": "校内课程新增审核",
+      "url": "https://jwc.jlu.edu.cn/fwzn/js1/xnkcxzsh.htm"
+    },
+    {
+      "label": "教学任务变更审核",
+      "url": "https://jwc.jlu.edu.cn/fwzn/js1/jxrwbgsh.htm"
+    },
+    {
+      "label": "校公选课新增审核",
+      "url": "https://jwc.jlu.edu.cn/fwzn/js1/xgxkxzsh.htm"
+    },
+    {
+      "label": "校外课程新增审核",
+      "url": "https://jwc.jlu.edu.cn/fwzn/js1/xwkcxzsh.htm"
+    },
+    {
+      "label": "国家级教学成果奖展示",
+      "url": "https://jwc.jlu.edu.cn/jxcg"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "202.198.16.22",
+    "2001:da8:b000::22"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "吉林大学",
+  "pageSha256": "e5af490441712362c87c9f0f7fd59dd3b239e4422efae127bd430d6ead17b3d5",
+  "directoryId": "moe:4122010183",
+  "name": "吉林大学",
+  "discoveryFileSource": "https://jwc.jlu.edu.cn/fwzn/xs1/xkzn.htm",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

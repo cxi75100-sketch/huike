@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Shared light and graphite palettes for the glass system.
-class AppPalette {
+/// Shared light crystal and dark obsidian palettes for the Liquid Glass system.
+class AppPalette extends ThemeExtension<AppPalette> {
   const AppPalette({
     required this.background,
     required this.surface,
@@ -33,30 +33,78 @@ class AppPalette {
   static const light = AppPalette(
     background: Color(0xFFF5F6F9),
     surface: Color(0xFFFFFFFF),
-    surfaceAlt: Color(0xFFEDEEF2),
-    ink: Color(0xFF17191F),
-    inkSecondary: Color(0xFF5D616C),
-    inkTertiary: Color(0xFF848995),
-    hairline: Color(0xFFDDE0E7),
-    hairlineStrong: Color(0xFFC3C8D2),
+    surfaceAlt: Color(0xFFE9EDF4),
+    ink: Color(0xFF10131A),
+    inkSecondary: Color(0xFF565D6D),
+    inkTertiary: Color(0xFF878FA1),
+    hairline: Color(0xFFDDE3EE),
+    hairlineStrong: Color(0xFFC2CAD9),
     accent: Color(0xFF007AFF),
     onAccent: Color(0xFFFFFFFF),
-    accentSoft: Color(0xFFDEECFF),
-    danger: Color(0xFFD92D3A),
+    accentSoft: Color(0xFFE3F0FF),
+    danger: Color(0xFFFF3B30),
   );
 
   static const dark = AppPalette(
-    background: Color(0xFF111319),
-    surface: Color(0xFF252830),
-    surfaceAlt: Color(0xFF2E323C),
-    ink: Color(0xFFF4F5F8),
-    inkSecondary: Color(0xFFB8BDC8),
-    inkTertiary: Color(0xFF8D93A1),
-    hairline: Color(0xFF363B47),
-    hairlineStrong: Color(0xFF555C69),
-    accent: Color(0xFF62A7FF),
-    onAccent: Color(0xFF071D39),
-    accentSoft: Color(0xFF1B354F),
-    danger: Color(0xFFFF777F),
+    background: Color(0xFF0B0D12),
+    surface: Color(0xFF141822),
+    surfaceAlt: Color(0xFF1E2330),
+    ink: Color(0xFFF5F7FB),
+    inkSecondary: Color(0xFFA2AAB9),
+    inkTertiary: Color(0xFF6F7788),
+    hairline: Color(0xFF282E3D),
+    hairlineStrong: Color(0xFF3E465B),
+    accent: Color(0xFF0A84FF),
+    onAccent: Color(0xFFFFFFFF),
+    accentSoft: Color(0xFF132C4B),
+    danger: Color(0xFFFF453A),
   );
+
+  @override
+  AppPalette copyWith({
+    Color? background,
+    Color? surface,
+    Color? surfaceAlt,
+    Color? ink,
+    Color? inkSecondary,
+    Color? inkTertiary,
+    Color? hairline,
+    Color? hairlineStrong,
+    Color? accent,
+    Color? onAccent,
+    Color? accentSoft,
+    Color? danger,
+  }) => AppPalette(
+    background: background ?? this.background,
+    surface: surface ?? this.surface,
+    surfaceAlt: surfaceAlt ?? this.surfaceAlt,
+    ink: ink ?? this.ink,
+    inkSecondary: inkSecondary ?? this.inkSecondary,
+    inkTertiary: inkTertiary ?? this.inkTertiary,
+    hairline: hairline ?? this.hairline,
+    hairlineStrong: hairlineStrong ?? this.hairlineStrong,
+    accent: accent ?? this.accent,
+    onAccent: onAccent ?? this.onAccent,
+    accentSoft: accentSoft ?? this.accentSoft,
+    danger: danger ?? this.danger,
+  );
+
+  @override
+  AppPalette lerp(covariant ThemeExtension<AppPalette>? other, double t) {
+    if (other is! AppPalette) return this;
+    return AppPalette(
+      background: Color.lerp(background, other.background, t)!,
+      surface: Color.lerp(surface, other.surface, t)!,
+      surfaceAlt: Color.lerp(surfaceAlt, other.surfaceAlt, t)!,
+      ink: Color.lerp(ink, other.ink, t)!,
+      inkSecondary: Color.lerp(inkSecondary, other.inkSecondary, t)!,
+      inkTertiary: Color.lerp(inkTertiary, other.inkTertiary, t)!,
+      hairline: Color.lerp(hairline, other.hairline, t)!,
+      hairlineStrong: Color.lerp(hairlineStrong, other.hairlineStrong, t)!,
+      accent: Color.lerp(accent, other.accent, t)!,
+      onAccent: Color.lerp(onAccent, other.onAccent, t)!,
+      accentSoft: Color.lerp(accentSoft, other.accentSoft, t)!,
+      danger: Color.lerp(danger, other.danger, t)!,
+    );
+  }
 }

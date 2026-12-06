@@ -1,0 +1,68 @@
+{
+  "sourceUrl": "https://jwc.cuc.edu.cn/fwms/list.htm",
+  "observedAt": "2026-10-12T06:18:27.722Z",
+  "httpCheckedAt": "2026-10-12T06:18:29.737Z",
+  "sourceTitle": "",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "实践教学",
+      "url": "https://jwc.cuc.edu.cn/6380/list.htm"
+    },
+    {
+      "label": "学期教学大纲",
+      "url": "https://jwc.cuc.edu.cn/6430/list.htm"
+    },
+    {
+      "label": "课程和教学改革",
+      "url": "https://jwc.cuc.edu.cn/6427/list.htm"
+    },
+    {
+      "label": "教学改革项目",
+      "url": "https://jwc.cuc.edu.cn/6446/list.htm"
+    },
+    {
+      "label": "本科教务管理系统",
+      "url": "https://bkjw.cuc.edu.cn"
+    },
+    {
+      "label": "教务管理系统",
+      "url": "http://e.cuc.edu.cn/"
+    },
+    {
+      "label": "在线教学平台",
+      "url": "http://menu.courses.cuc.edu.cn/"
+    },
+    {
+      "label": "本科生选课系统",
+      "url": "http://xsxk.cuc.edu.cn/"
+    },
+    {
+      "label": "本科生院邮箱",
+      "url": "https://jwc.cuc.edu.cn/2020/1210/c6701a176836/page.htm"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "219.143.37.7",
+    "240e:604:38c:0:202:205:29:7"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "中国传媒大学",
+  "pageSha256": "d04a8257e7c729734306177704721d1bab174ee22934a940f0867dfeaa07adcb",
+  "directoryId": "moe:4111010033",
+  "name": "中国传媒大学",
+  "discoveryFileSource": "https://jwc.cuc.edu.cn/fwms/list.htm",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

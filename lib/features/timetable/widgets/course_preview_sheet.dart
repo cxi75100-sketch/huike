@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/glass/glass_button.dart';
 import '../../../core/glass/glass_sheet.dart';
-import '../../../core/glass/glass_surface.dart';
+import '../../../core/glass/press_physics.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/course_colors.dart';
 import '../../../models/bell_schedule.dart';
@@ -15,9 +15,6 @@ import 'course_hero.dart';
 ///
 /// 点课程不再直接把用户带走：先看到完整信息（名称、节次、时间、地点、教师、
 /// 周次、备注），再决定编辑或进入完整详情。
-///
-/// 这里同时是「完整显示」的第二道保障：课表里已经被完整画出来的信息，
-/// 在这里再给一份更宽松的排印版本，而不是用来弥补课表里的省略。
 class CoursePreviewSheet extends StatelessWidget {
   const CoursePreviewSheet({
     super.key,
@@ -39,6 +36,7 @@ class CoursePreviewSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = AppTheme.paletteOf(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final tint = courseTint(course.colorKey, Theme.of(context).brightness);
     final range = const CourseTimeService().resolve(course, schedule);
     final today = heroSource == CourseHeroSourceContext.today;
@@ -46,53 +44,91 @@ class CoursePreviewSheet extends StatelessWidget {
     // filter-free rather than repeatedly sampling a changing backdrop.
     const buttonBlur = 0.0;
 
+    final infoRows = <Widget>[
+      _InfoLine(
+        icon: Icons.calendar_today_outlined,
+        text:
+            '${CalendarExceptionService.weekdayName(course.weekday)} · ${_weeksLabel(course.weeks)}',
+      ),
+      if (course.classroom.isNotEmpty)
+        _InfoLine(icon: Icons.place_outlined, text: course.classroom),
+      if (course.teacher.isNotEmpty)
+        _InfoLine(icon: Icons.person_outline_rounded, text: course.teacher),
+      if (course.note.isNotEmpty)
+        _InfoLine(icon: Icons.notes_rounded, text: course.note),
+    ];
+
     return GlassSheetPanel(
       blurSigma: today ? 0 : 22,
-      tint: tint.onChip.withValues(alpha: 0.5),
+      tint: tint.onChip.withValues(alpha: 0.4),
       onClose: onClose,
       closeLabel: '关闭课程预览',
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                Text(
+                  '课程预览',
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: palette.inkTertiary,
+                  ),
+                ),
                 GlassButton.icon(
                   icon: Icons.close_rounded,
                   tooltip: '关闭课程预览',
                   semanticLabel: '关闭课程预览',
                   onPressed: onClose,
-                  size: 34,
+                  size: 32,
                   iconSize: 18,
-                  depth: 0.2,
+                  depth: 0.15,
                   // The enclosing Sheet already blurs the sampled background.
                   blurSigma: buttonBlur,
                 ),
               ],
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
             CourseHero(
               tag: CourseHeroTag.forDetails(course, heroSource),
               child: CourseHeroSurface(course: course, range: range),
             ),
             const SizedBox(height: 12),
-            _InfoLine(
-              icon: Icons.calendar_today_outlined,
-              text:
-                  '周${CalendarExceptionService.weekdayName(course.weekday)} · ${_weeksLabel(course.weeks)}',
-            ),
-            if (course.classroom.isNotEmpty)
-              _InfoLine(icon: Icons.place_outlined, text: course.classroom),
-            if (course.teacher.isNotEmpty)
-              _InfoLine(
-                icon: Icons.person_outline_rounded,
-                text: course.teacher,
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: palette.surfaceAlt.withValues(alpha: dark ? 0.5 : 0.65),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: palette.hairline.withValues(alpha: 0.5),
+                  width: 0.5,
+                ),
               ),
-            if (course.note.isNotEmpty)
-              _InfoLine(icon: Icons.notes_rounded, text: course.note),
-            const SizedBox(height: 16),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
+                child: Column(
+                  children: [
+                    for (var i = 0; i < infoRows.length; i++) ...[
+                      if (i > 0)
+                        Divider(
+                          height: 1,
+                          thickness: 0.5,
+                          indent: 36,
+                          color: palette.hairline.withValues(alpha: 0.6),
+                        ),
+                      infoRows[i],
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
             Row(
               children: [
                 Expanded(
@@ -101,8 +137,8 @@ class CoursePreviewSheet extends StatelessWidget {
                     semanticLabel: '${course.name} 的完整详情',
                     onPressed: onDetails,
                     shape: GlassButtonShape.square,
-                    size: 44,
-                    depth: 0.6,
+                    size: 46,
+                    depth: 0.45,
                     blurSigma: buttonBlur,
                   ),
                 ),
@@ -114,11 +150,17 @@ class CoursePreviewSheet extends StatelessWidget {
                     semanticLabel: '编辑 ${course.name}',
                     onPressed: onEdit,
                     shape: GlassButtonShape.square,
-                    size: 44,
+                    size: 46,
                     iconSize: 17,
-                    depth: 0.6,
+                    depth: 0.45,
                     blurSigma: buttonBlur,
+                    tint: palette.accent.withValues(alpha: 0.16),
                     iconColor: palette.accent,
+                    labelStyle: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: palette.accent,
+                    ),
                   ),
                 ),
               ],
@@ -148,6 +190,8 @@ class ConflictCoursesSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = AppTheme.paletteOf(context);
+    final brightness = Theme.of(context).brightness;
+    final dark = brightness == Brightness.dark;
     return GlassSheetPanel(
       title: '同一节次的课程',
       subtitle: '共 ${courses.length} 门',
@@ -159,50 +203,81 @@ class ConflictCoursesSheet extends StatelessWidget {
         itemCount: courses.length,
         separatorBuilder: (context, index) => Divider(
           height: 1,
-          thickness: 1,
+          thickness: 0.5,
+          indent: 20,
           color: palette.hairline.withValues(alpha: 0.7),
         ),
         itemBuilder: (context, index) {
           final course = courses[index];
+          final tint = courseTint(course.colorKey, brightness);
           final range = const CourseTimeService().resolve(course, schedule);
-          return GlassSurface(
-            interactive: true,
+          return Semantics(
+            container: true,
+            button: true,
+            label: '${course.name}，${sectionRangeLabel(course)}',
             onTap: () => onSelected(course),
-            radius: 12,
-            intensity: GlassIntensity.subtle,
-            blurSigma: 0,
-            depth: 0,
-            showEdge: false,
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 12),
-            semanticLabel: '${course.name}，${sectionRangeLabel(course)}',
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            child: ExcludeSemantics(
+              child: PressPhysics(
+                onTap: () => onSelected(course),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 12,
+                  ),
+                  child: Row(
                     children: [
-                      Text(
-                        course.name,
-                        style: TextStyle(
-                          fontSize: 15.5,
-                          fontWeight: FontWeight.w700,
-                          color: palette.ink,
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: tint.onChip,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const SizedBox(width: 10, height: 10),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              course.name,
+                              style: TextStyle(
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.w700,
+                                color: palette.ink,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              '${sectionRangeLabel(course)}'
+                              '${range == null ? '' : ' · ${range.$1}–${range.$2}'}',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                                color: palette.inkSecondary,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 3),
-                      Text(
-                        '${sectionRangeLabel(course)}'
-                        '${range == null ? '' : ' · ${range.$1}–${range.$2}'}',
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          color: palette.inkSecondary,
-                        ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: palette.inkTertiary,
                       ),
                     ],
                   ),
                 ),
-                Icon(Icons.chevron_right_rounded, color: palette.inkTertiary),
-              ],
+                builder: (context, press, touch, child) => DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: palette.ink.withValues(
+                      alpha: (dark ? 0.10 : 0.05) * press,
+                    ),
+                  ),
+                  child: child,
+                ),
+              ),
             ),
           );
         },
@@ -220,20 +295,34 @@ class _InfoLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = AppTheme.paletteOf(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 18, color: palette.inkTertiary),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: palette.surface.withValues(alpha: dark ? 0.6 : 0.9),
+              borderRadius: BorderRadius.circular(7),
+            ),
+            child: SizedBox(
+              width: 26,
+              height: 26,
+              child: Icon(icon, size: 15, color: palette.inkSecondary),
+            ),
+          ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
-              text,
-              style: TextStyle(
-                fontSize: 14.5,
-                height: 1.35,
-                color: palette.inkSecondary,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 3),
+              child: Text(
+                text,
+                style: TextStyle(
+                  fontSize: 14,
+                  height: 1.35,
+                  color: palette.ink,
+                ),
               ),
             ),
           ),

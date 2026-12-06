@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "2026-10-12.1",
+  "generatedAt": "2026-10-11T16:45:47.000Z",
+  "sourceDescription": "中国药科大学教务处官方公开页面明确发布的两个入口；2026-10-12（北京时间）读取完整页面并核对链接。verified仅证明来源，不证明联网、登录、协议或课程导入；合成入口仅用于测试，不随应用发布。",
+  "count": 2,
+  "integrity": {
+    "algorithm": "fnv1a32-canonical-json",
+    "value": "86c43312"
+  },
+  "entries": [
+    {
+      "endpointId": "cpu:academic:sso",
+      "directoryId": "moe:4132010316",
+      "url": "http://jsxsd.cpu.edu.cn/zgykdx/tyrz.jsp",
+      "displayName": "统一身份认证入口",
+      "sourceUrl": "https://jwc.cpu.edu.cn/4c/ca/c841a85194/page.htm",
+      "sourceType": "officialDirect",
+      "verifiedAt": "2026-10-11T16:45:47.000Z",
+      "lastCheckedAt": "2026-10-11T16:45:47.000Z",
+      "status": "verified",
+      "accessNotes": [
+        "明文 HTTP",
+        "官方页面说明采用统一身份认证",
+        "仅核验公开来源，登录与导入未验证"
+      ],
+      "evidence": {
+        "method": "officialPageLink",
+        "publishedUrl": "http://jsxsd.cpu.edu.cn/zgykdx/tyrz.jsp",
+        "relation": "官方教务处页面直接发布链接：新版教务平台登录；页面SHA-256 ed0fe88448e5ea6c5323440f956305e677da02482b12811952ccdf913b8529a9",
+        "sourceAvailable": true
+      }
+    },
+    {
+      "endpointId": "cpu:academic:without-sso",
+      "directoryId": "moe:4132010316",
+      "url": "http://jsxsd.cpu.edu.cn/zgykdx/",
+      "displayName": "无统一认证账号入口",
+      "sourceUrl": "https://jwc.cpu.edu.cn/4c/ca/c841a85194/page.htm",
+      "sourceType": "officialDirect",
+      "verifiedAt": "2026-10-11T16:45:47.000Z",
+      "lastCheckedAt": "2026-10-11T16:45:47.000Z",
+      "status": "verified",
+      "accessNotes": [
+        "明文 HTTP",
+        "无统一认证账号备用入口",
+        "仅核验公开来源，登录与导入未验证"
+      ],
+      "evidence": {
+        "method": "officialPageLink",
+        "publishedUrl": "http://jsxsd.cpu.edu.cn/zgykdx/",
+        "relation": "官方教务处页面直接发布链接：无统一认证账号登陆入口；页面SHA-256 ed0fe88448e5ea6c5323440f956305e677da02482b12811952ccdf913b8529a9",
+        "sourceAvailable": true
+      }
+    }
+  ]
+}

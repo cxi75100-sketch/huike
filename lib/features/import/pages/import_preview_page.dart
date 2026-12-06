@@ -22,6 +22,7 @@ import '../models/adapter_diagnostic.dart';
 import '../services/course_repository.dart';
 import '../services/import_diff.dart';
 import '../services/import_session.dart';
+import '../services/login_session_coordinator.dart';
 import '../widgets/import_widgets.dart';
 
 /// 写库前的最后确认：差异三类、无效条目、附加选项，全部明示。
@@ -33,6 +34,28 @@ class ImportPreviewPage extends ConsumerStatefulWidget {
 }
 
 class _ImportPreviewPageState extends ConsumerState<ImportPreviewPage> {
+  late final AdapterImportSession _preview;
+  late final LoginSessionCoordinator _coordinator;
+
+  @override
+  void initState() {
+    super.initState();
+    _preview = ref.read(importSessionProvider);
+    _coordinator = ref.read(loginSessionCoordinatorProvider);
+  }
+
+  bool get _ownsPreview =>
+      mounted &&
+      _preview.task != null &&
+      _coordinator.owns(_preview.task!) &&
+      identical(ref.read(importSessionProvider).task, _preview.task) &&
+      identical(
+        ref.read(importSessionProvider).normalized,
+        _preview.normalized,
+      ) &&
+      ref.read(importSessionProvider).activeAttemptId ==
+          _preview.activeAttemptId;
+
   bool _replaceSchedule = false;
   bool _applyConfig = false;
   bool _applying = false;
@@ -41,13 +64,32 @@ class _ImportPreviewPageState extends ConsumerState<ImportPreviewPage> {
   @override
   Widget build(BuildContext context) {
     final palette = AppTheme.paletteOf(context);
-    final school = ref.watch(activeSchoolProvider);
-    final session = ref.watch(importSessionProvider);
-    final semester = school == null
+    ref.watch(importSessionProvider);
+    final session = _preview;
+    final target = session.target;
+    final school = target == null
         ? null
-        : ref.watch(activeSemesterProvider(school.id));
+        : ref
+              .watch(schoolsProvider)
+              .value
+              ?.where((s) => s.id == target.localSchoolId)
+              .firstOrNull;
+    final semester = target == null
+        ? null
+        : ref
+              .watch(semestersForSchoolProvider(target.localSchoolId))
+              .value
+              ?.where(
+                (s) =>
+                    s.id == target.semesterId &&
+                    s.schoolId == target.localSchoolId,
+              )
+              .firstOrNull;
 
-    if (school == null || session.normalized == null || semester == null) {
+    if (!_ownsPreview ||
+        school == null ||
+        session.normalized == null ||
+        semester == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('导入预览')),
         body: const Center(child: Text('没有可预览的导入数据')),
@@ -436,6 +478,10 @@ class _ImportPreviewPageState extends ConsumerState<ImportPreviewPage> {
     String semesterId,
     AdapterImportBatch batch,
   ) async {
+    if (_applying || !_ownsPreview) return;
+    final task = _preview.task!;
+    if (!_coordinator.beginWrite(task)) return;
+    final notifier = ref.read(importSessionProvider.notifier);
     final messenger = ScaffoldMessenger.of(context);
     final router = GoRouter.of(context);
     setState(() => _applying = true);
@@ -458,14 +504,20 @@ class _ImportPreviewPageState extends ConsumerState<ImportPreviewPage> {
         schoolRepository: schoolRepo,
         replaceSchedule: _replaceSchedule,
         applyConfig: _applyConfig,
+        isCurrent: () => mounted && _coordinator.ownsWrite(task),
       );
-      ref.read(importSessionProvider.notifier).reset();
+      if (!_coordinator.complete(task)) return;
+      notifier.clearTask(task);
+      if (!mounted) return;
       messenger.showSnackBar(
         SnackBar(content: Text('已写入 ${batch.courses.length} 门课程')),
       );
       router.go('/');
     } catch (_) {
-      final current = ref.read(importSessionProvider);
+      if (!_coordinator.ownsWrite(task)) return;
+      _coordinator.writeFailed(task);
+      if (!mounted) return;
+      final current = _preview;
       final diagnostic = AdapterAttemptDiagnostic(
         adapterId: current.adapterId ?? 'unknown',
         familyId: current.adapterFamilyId ?? 'unknown',
@@ -474,10 +526,7 @@ class _ImportPreviewPageState extends ConsumerState<ImportPreviewPage> {
         status: AdapterDiagnosticStatus.failed,
         code: AdapterDiagnosticCode.writeFailed,
       );
-      ref.read(importSessionProvider.notifier).setDiagnostics([
-        ...current.diagnostics,
-        diagnostic,
-      ]);
+      notifier.setDiagnostics([...current.diagnostics, diagnostic], task: task);
       messenger.showSnackBar(SnackBar(content: Text(diagnostic.userMessage)));
       if (mounted) setState(() => _applying = false);
     }

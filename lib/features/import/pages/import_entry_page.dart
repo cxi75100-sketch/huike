@@ -10,10 +10,15 @@ import '../../../core/glass/glass_surface.dart';
 import '../../../core/glass/glass_form.dart';
 import '../../../core/widgets/ambient_backdrop.dart';
 import '../../schools/providers/school_providers.dart';
+import '../../schools/pages/school_directory_page.dart';
+import '../../schools/pages/school_endpoint_page.dart';
+import '../../schools/services/school_directory_selection.dart';
 import '../../onboarding/pages/onboarding_page.dart';
 import '../../schools/services/login_url_policy.dart';
 import '../../schools/services/school_repository.dart';
 import '../widgets/import_widgets.dart';
+import '../../../core/database/database_provider.dart';
+import '../services/login_session_coordinator.dart';
 
 /// 导入入口：确认教务地址与风险，之后才创建 WebView。
 ///
@@ -32,6 +37,9 @@ class _ImportEntryPageState extends ConsumerState<ImportEntryPage> {
   late final TextEditingController _urlController;
   bool _confirmed = false;
   String? _schoolId;
+  bool _choosingSchool = false;
+  bool _schoolSelected = false;
+  final _urlFocus = FocusNode();
 
   @override
   void initState() {
@@ -44,6 +52,7 @@ class _ImportEntryPageState extends ConsumerState<ImportEntryPage> {
   @override
   void dispose() {
     _urlController.dispose();
+    _urlFocus.dispose();
     super.dispose();
   }
 
@@ -68,13 +77,26 @@ class _ImportEntryPageState extends ConsumerState<ImportEntryPage> {
           !schools.hasError &&
           !activeId.hasError &&
           schools.value!.isEmpty) {
-        return const OnboardingPage(forImport: true);
+        return OnboardingPage(
+          forImport: true,
+          onSchoolCreated: (_) {
+            if (mounted) setState(() => _schoolSelected = true);
+          },
+        );
       }
       // 读取中 / 读取失败 / 确实还没建校必须区分：三者都渲染成空白页会让
       // 用户以为导入功能坏了，也永远等不到可操作的控件（见 TASK-018A）。
       return Scaffold(
         appBar: AppBar(title: const Text('导入教务课表')),
         body: AmbientBackdrop(child: Center(child: _placeholder(palette))),
+      );
+    }
+
+    if (canChooseDirectorySchool && !_schoolSelected) {
+      return SchoolDirectoryPage(
+        onSelected: _applySchoolChoice,
+        savedSchoolName: school.displayName,
+        onUseSaved: () => setState(() => _schoolSelected = true),
       );
     }
 
@@ -99,36 +121,26 @@ class _ImportEntryPageState extends ConsumerState<ImportEntryPage> {
                       ),
                     ),
                   ),
-                  TextButton(
-                    onPressed: () => context.push('/settings/schools?import=1'),
-                    child: const Text('更换学校'),
-                  ),
+                  if (canChooseDirectorySchool)
+                    TextButton(
+                      style: TextButton.styleFrom(foregroundColor: palette.ink),
+                      onPressed: _choosingSchool ? null : _chooseSchool,
+                      child: const Text('选择学校'),
+                    ),
                 ],
               ),
-            ),
-            const SizedBox(height: 20),
-            SectionHeaderLabel('导入步骤'),
-            Text(
-              '1. 在下面填入学校教务网址。\n'
-              '2. 登录教务系统（账号密码只在贵校官方页面输入）。\n'
-              '3. 打开「学生课表」之类的页面并完成一次课表查询。\n'
-              '4. 点右上角「执行导入」，App 会自动适配并导入。',
-              style: TextStyle(fontSize: 14, height: 1.9, color: palette.ink),
             ),
             const SizedBox(height: 20),
             SectionHeaderLabel('教务网址'),
             GlassTextField(
               controller: _urlController,
+              focusNode: _urlFocus,
+              onChanged: (_) => setState(() => _confirmed = false),
               keyboardType: TextInputType.url,
               autofillHints: const [AutofillHints.url],
               decoration: const InputDecoration(
                 hintText: 'https://jw.example.edu.cn',
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '脚本只在上面这个站点内运行。换域名需要重新确认。',
-              style: TextStyle(fontSize: 12.5, color: palette.inkTertiary),
             ),
             const SizedBox(height: 20),
             RiskConfirmTile(
@@ -149,7 +161,9 @@ class _ImportEntryPageState extends ConsumerState<ImportEntryPage> {
             16 + MediaQuery.viewInsetsOf(context).bottom,
           ),
           child: GlassButton(
-            onPressed: _confirmed ? () => _start(school.id) : null,
+            onPressed: _confirmed && !_choosingSchool
+                ? () => _start(school.id)
+                : null,
             label: '确认并进入教务登录',
             icon: Icons.login_rounded,
             size: 48,
@@ -158,6 +172,92 @@ class _ImportEntryPageState extends ConsumerState<ImportEntryPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _chooseSchool() async {
+    if (_choosingSchool) return;
+    setState(() => _choosingSchool = true);
+    try {
+      final choice = await chooseDirectorySchool(context);
+      if (!mounted || choice == null) return;
+      await _applySchoolChoice(choice);
+    } finally {
+      if (mounted) setState(() => _choosingSchool = false);
+    }
+  }
+
+  Future<void> _applySchoolChoice(SchoolDirectoryChoice choice) async {
+    setState(() => _choosingSchool = true);
+    try {
+      final entry = choice.entry;
+      if (entry == null) {
+        await Navigator.of(context).push<void>(
+          MaterialPageRoute(
+            builder: (formContext) => OnboardingPage(
+              forImport: true,
+              startWithSearch: false,
+              onSchoolCreated: (_) {
+                setState(() => _schoolSelected = true);
+                Navigator.of(formContext).pop();
+              },
+            ),
+          ),
+        );
+        return;
+      }
+      final selection = ref.read(schoolDirectorySelectionProvider);
+      final existing = await selection.findExisting(entry);
+      if (!mounted) return;
+      if (existing != null) {
+        // Keep the current unsaved form for a reselected school. A conflicting
+        // public URL requires a choice before changing active school/binding.
+        final currentUrl = _schoolId == existing.id
+            ? _urlController.text
+            : existing.loginUrl;
+        var chosenUrl = currentUrl;
+        if (choice.endpoint != null) {
+          final result = await confirmSchoolEndpointUrl(
+            context,
+            savedUrl: currentUrl,
+            selectedUrl: choice.endpoint!.url,
+          );
+          if (!mounted || result == null) return;
+          chosenUrl = result;
+        }
+        await ref.read(databaseProvider).transaction(() async {
+          await selection.bind(existing.id, entry);
+          await ref.read(schoolRepositoryProvider).setActiveSchool(existing.id);
+        });
+        if (!mounted) return;
+        setState(() {
+          _schoolId = existing.id;
+          _schoolSelected = true;
+          _urlController.text = chosenUrl;
+          _confirmed = false;
+        });
+      } else {
+        await Navigator.of(context).push<void>(
+          MaterialPageRoute(
+            builder: (formContext) => OnboardingPage(
+              forImport: true,
+              initialDirectoryEntry: entry,
+              initialEndpoint: choice.endpoint,
+              onSchoolCreated: (_) {
+                setState(() => _schoolSelected = true);
+                Navigator.of(formContext).pop();
+              },
+            ),
+          ),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('暂时无法选择学校，请重试。')));
+      }
+    } finally {
+      if (mounted) setState(() => _choosingSchool = false);
+    }
   }
 
   /// 没有可导入的学校时的占位：加载中、读取失败、未建校各有各的说法。
@@ -212,24 +312,7 @@ class _ImportEntryPageState extends ConsumerState<ImportEntryPage> {
       );
     }
 
-    return Column(
-      key: const ValueKey('import-empty'),
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          '选择学校后即可导入课表',
-          style: TextStyle(fontSize: 15, color: palette.inkSecondary),
-        ),
-        const SizedBox(height: 16),
-        GlassButton(
-          onPressed: () => context.push('/settings/schools?import=1'),
-          label: '选择学校',
-          icon: Icons.add_rounded,
-          size: 44,
-          iconColor: palette.accent,
-        ),
-      ],
-    );
+    return const OnboardingPage(forImport: true);
   }
 
   Future<void> _start(String schoolId) async {
@@ -267,12 +350,19 @@ class _ImportEntryPageState extends ConsumerState<ImportEntryPage> {
     );
     if (ok != true || !mounted) return;
 
+    final target = await captureImportTarget(
+      ref.read(databaseProvider),
+      schoolId,
+    );
+    if (!mounted) return;
     final repository = ref.read(schoolRepositoryProvider);
     await repository.updateLoginUrl(schoolId, uri);
     if (!mounted) return;
     context.push(
       '/import/web?host=${Uri.encodeComponent(uri.host)}'
-      '&url=${Uri.encodeComponent(uri.toString())}',
+      '&url=${Uri.encodeComponent(uri.toString())}'
+      '&school=${Uri.encodeComponent(schoolId)}',
+      extra: target,
     );
   }
 }

@@ -1,4 +1,9 @@
 import 'package:drift/native.dart';
+
+import 'dart:io';
+
+import 'package:huike_timetable/features/schools/services/school_directory.dart';
+import 'package:huike_timetable/features/schools/services/school_endpoint_directory.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -76,7 +81,17 @@ Future<ProviderContainer> fixture(
   }
   await schools.setActiveSchool(school.id);
   final container = ProviderContainer(
-    overrides: [databaseProvider.overrideWithValue(db)],
+    overrides: [
+      databaseProvider.overrideWithValue(db),
+      schoolDirectoryProvider.overrideWith(
+        (ref) async => SchoolDirectory.decode(
+          File(schoolDirectoryAsset).readAsStringSync(),
+        ),
+      ),
+      schoolEndpointDirectoryProvider.overrideWith(
+        (ref) async => SchoolEndpointDirectory([], directoryIds: {}),
+      ),
+    ],
   );
   addTearDown(() async {
     await tester.pumpWidget(const SizedBox());
@@ -307,4 +322,27 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('dragging bottom switcher tracks finger live and commits smoothly', (
+    tester,
+  ) async {
+    await fixture(tester, dark: true, scale: 1);
+    expect(selected(tester, weeklyTab), isTrue);
+    final before = tester.getRect(find.byKey(capsuleKey)).left;
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byKey(barKey)),
+    );
+    await gesture.moveBy(const Offset(-24, 0));
+    await tester.pump();
+    await gesture.moveBy(const Offset(-48, 0));
+    await tester.pump();
+    final mid = tester.getRect(find.byKey(capsuleKey)).left;
+    expect(mid, lessThan(before - 10));
+    await gesture.moveBy(const Offset(-60, 0));
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(selected(tester, todayTab), isTrue);
+    expect(tester.takeException(), isNull);
+  });
 }

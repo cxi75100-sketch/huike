@@ -101,6 +101,12 @@ public class FlutterWebView implements PlatformWebView {
     if (windowId != null) {
       if (webView.plugin != null && webView.plugin.inAppWebViewManager != null) {
         Message resultMsg = webView.plugin.inAppWebViewManager.windowWebViewMessages.get(windowId);
+        if (resultMsg == null) {
+          // A cancelled task may have revoked the pending popup transport before
+          // Flutter finished creating its platform view. Never attach it later.
+          webView.closeForHuike();
+          return;
+        }
         if (resultMsg != null) {
           ((WebView.WebViewTransport) resultMsg.obj).setWebView(webView);
           resultMsg.sendToTarget();

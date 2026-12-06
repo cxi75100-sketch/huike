@@ -58,3 +58,5 @@ app.*.map.json
 # Local development instructions and work records
 /AGENTS.md
 /knowledge/
+/experiments/
+__pycache__/

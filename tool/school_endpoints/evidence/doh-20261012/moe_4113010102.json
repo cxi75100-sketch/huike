@@ -1,0 +1,84 @@
+{
+  "sourceUrl": "https://www.sjzc.edu.cn/jwc/index.html",
+  "observedAt": "2026-10-12T06:18:20.402Z",
+  "httpCheckedAt": "2026-10-12T06:18:22.417Z",
+  "sourceTitle": "石家庄学院教务处",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "教务概况",
+      "url": "https://www.sjzc.edu.cn/jwc/columns/8e81c913-9679-4f3c-9403-6ec531d02669/index.html"
+    },
+    {
+      "label": "教务管理",
+      "url": "https://www.sjzc.edu.cn/jwc/columns/4d6f93d5-b704-4aad-9e33-a59399359a8d/index.html"
+    },
+    {
+      "label": "教学建设",
+      "url": "https://www.sjzc.edu.cn/jwc/columns/ddd3c803-1ca3-4adf-af8c-bb46b5e61cad/index.html"
+    },
+    {
+      "label": "实践教学",
+      "url": "https://www.sjzc.edu.cn/jwc/columns/9ec47883-c051-4b69-abec-5d7e83c7a3ff/index.html"
+    },
+    {
+      "label": "教学质量",
+      "url": "https://www.sjzc.edu.cn/jwc/columns/fd43d56a-bc14-4666-a26c-1264b58c6f23/index.html"
+    },
+    {
+      "label": "AI赋能课堂变革智慧课程建设汇报...",
+      "url": "https://www.sjzc.edu.cn/jwc/columns/e2d27322-dd72-4fd4-bbc3-4150be10bb7a/202609/18/bcd46cd6-702e-4176-8801-4ae762b1553d.html"
+    },
+    {
+      "label": "校领导深入教学一线检查“开学第一...",
+      "url": "https://www.sjzc.edu.cn/jwc/columns/e2d27322-dd72-4fd4-bbc3-4150be10bb7a/202609/14/b1557f00-8519-4936-86cd-3c4bd55e2853.html"
+    },
+    {
+      "label": "我校6门课程获批河北省第三批一流...",
+      "url": "https://www.sjzc.edu.cn/jwc/columns/e2d27322-dd72-4fd4-bbc3-4150be10bb7a/202607/20/090f3096-de37-40ee-b6b1-eb677f1d7dda.html"
+    },
+    {
+      "label": "我校开展新入职教师教学达标考核工...",
+      "url": "https://www.sjzc.edu.cn/jwc/columns/e2d27322-dd72-4fd4-bbc3-4150be10bb7a/202606/23/847ccabc-fdd9-452c-b532-ac7b2c0821ea.html"
+    },
+    {
+      "label": "关于评选2025-2026学年度教学优秀...",
+      "url": "https://www.sjzc.edu.cn/jwc/columns/2ec23758-57dc-4452-85ac-9bc45631a082/202609/21/29f751c5-44e0-45be-b20f-3ed8b8bcbe18.html"
+    },
+    {
+      "label": "教务管理系统",
+      "url": "https://www.sjzc.edu.cn/jwc/columns/e63aa492-6d5b-45d3-9f9c-9fc4ac49471a/202211/02/d10cf404-f5d8-4f17-a225-cce7f8503a83.html"
+    },
+    {
+      "label": "智慧教学平台",
+      "url": "http://sjzxy.portal.chaoxing.com/"
+    },
+    {
+      "label": "大学生毕业设计（论文）管理系统",
+      "url": "https://vgms.fanyu.com/"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "120.211.173.41",
+    "2001:250:80e:1::41:10"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "石家庄学院",
+  "pageSha256": "b4ae01c2048478745a82ae178c7a5ad8347b400009db5f37803148e1df965b80",
+  "directoryId": "moe:4113010102",
+  "name": "石家庄学院",
+  "discoveryFileSource": "https://www.sjzc.edu.cn/jwc/index.html",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

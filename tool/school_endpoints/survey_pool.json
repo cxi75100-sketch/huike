@@ -1,0 +1,265 @@
+{
+  "task": "TASK-HUIKE-SCHOOL-ENDPOINT-DATA-02",
+  "plannedAt": "2026-10-12",
+  "scope": "25所调查目标，不是verified数量承诺；规模仅定性取样，不编造在校人数",
+  "selectionBasis": "覆盖东中西东北、公办/民办本科/高职专科；重核上一阶段候选，来源形式与校园网/SSO条件调查后据实记录",
+  "schools": [
+    {
+      "name": "中国药科大学",
+      "province": "江苏省",
+      "level": "本科",
+      "authority": "教育部",
+      "remarks": "",
+      "directoryId": "moe:4132010316",
+      "region": "东部",
+      "selectionReason": "上一阶段未完成或基线重核"
+    },
+    {
+      "name": "西南交通大学",
+      "province": "四川省",
+      "level": "本科",
+      "authority": "教育部",
+      "remarks": "",
+      "directoryId": "moe:4151010613",
+      "region": "西部",
+      "selectionReason": "上一阶段未完成或基线重核"
+    },
+    {
+      "name": "温州职业技术大学",
+      "province": "浙江省",
+      "level": "本科",
+      "authority": "浙江省",
+      "remarks": "",
+      "directoryId": "moe:4133010864",
+      "region": "东部",
+      "selectionReason": "上一阶段未完成或基线重核"
+    },
+    {
+      "name": "四川工程职业技术大学",
+      "province": "四川省",
+      "level": "本科",
+      "authority": "四川省",
+      "remarks": "",
+      "directoryId": "moe:4151012763",
+      "region": "西部",
+      "selectionReason": "上一阶段未完成或基线重核"
+    },
+    {
+      "name": "达州职业技术学院",
+      "province": "四川省",
+      "level": "专科",
+      "authority": "四川省",
+      "remarks": "",
+      "directoryId": "moe:4151012767",
+      "region": "西部",
+      "selectionReason": "上一阶段未完成或基线重核"
+    },
+    {
+      "name": "石家庄学院",
+      "province": "河北省",
+      "level": "本科",
+      "authority": "河北省",
+      "remarks": "",
+      "directoryId": "moe:4113010102",
+      "region": "东部",
+      "selectionReason": "上一阶段未完成或基线重核"
+    },
+    {
+      "name": "北京大学",
+      "province": "北京市",
+      "level": "本科",
+      "authority": "教育部",
+      "remarks": "",
+      "directoryId": "moe:4111010001",
+      "region": "东部",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "中国传媒大学",
+      "province": "北京市",
+      "level": "本科",
+      "authority": "教育部",
+      "remarks": "",
+      "directoryId": "moe:4111010033",
+      "region": "东部",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "常州大学",
+      "province": "江苏省",
+      "level": "本科",
+      "authority": "江苏省",
+      "remarks": "",
+      "directoryId": "moe:4132010292",
+      "region": "东部",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "中国计量大学",
+      "province": "浙江省",
+      "level": "本科",
+      "authority": "浙江省",
+      "remarks": "",
+      "directoryId": "moe:4133010356",
+      "region": "东部",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "山东大学",
+      "province": "山东省",
+      "level": "本科",
+      "authority": "教育部",
+      "remarks": "",
+      "directoryId": "moe:4137010422",
+      "region": "东部",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "中国石油大学（华东）",
+      "province": "山东省",
+      "level": "本科",
+      "authority": "教育部",
+      "remarks": "",
+      "directoryId": "moe:4137010425",
+      "region": "东部",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "哈尔滨工业大学",
+      "province": "黑龙江省",
+      "level": "本科",
+      "authority": "工业和信息化部",
+      "remarks": "",
+      "directoryId": "moe:4123010213",
+      "region": "东北",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "吉林大学",
+      "province": "吉林省",
+      "level": "本科",
+      "authority": "教育部",
+      "remarks": "",
+      "directoryId": "moe:4122010183",
+      "region": "东北",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "大连理工大学",
+      "province": "辽宁省",
+      "level": "本科",
+      "authority": "教育部",
+      "remarks": "",
+      "directoryId": "moe:4121010141",
+      "region": "东北",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "东北农业大学",
+      "province": "黑龙江省",
+      "level": "本科",
+      "authority": "黑龙江省",
+      "remarks": "",
+      "directoryId": "moe:4123010224",
+      "region": "东北",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "武汉大学",
+      "province": "湖北省",
+      "level": "本科",
+      "authority": "教育部",
+      "remarks": "",
+      "directoryId": "moe:4142010486",
+      "region": "中部",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "武昌首义学院",
+      "province": "湖北省",
+      "level": "本科",
+      "authority": "湖北省教育厅",
+      "remarks": "民办",
+      "directoryId": "moe:4142012309",
+      "region": "中部",
+      "selectionReason": "民办本科补充"
+    },
+    {
+      "name": "南昌工学院",
+      "province": "江西省",
+      "level": "本科",
+      "authority": "江西省教育厅",
+      "remarks": "民办",
+      "directoryId": "moe:4136013421",
+      "region": "中部",
+      "selectionReason": "民办本科补充"
+    },
+    {
+      "name": "江西财经大学",
+      "province": "江西省",
+      "level": "本科",
+      "authority": "江西省",
+      "remarks": "",
+      "directoryId": "moe:4136010421",
+      "region": "中部",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "深圳职业技术大学",
+      "province": "广东省",
+      "level": "本科",
+      "authority": "广东省",
+      "remarks": "",
+      "directoryId": "moe:4144011113",
+      "region": "东部",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "广州铁路职业技术学院",
+      "province": "广东省",
+      "level": "专科",
+      "authority": "广东省",
+      "remarks": "",
+      "directoryId": "moe:4144013943",
+      "region": "东部",
+      "selectionReason": "高职专科补充"
+    },
+    {
+      "name": "西安交通大学",
+      "province": "陕西省",
+      "level": "本科",
+      "authority": "教育部",
+      "remarks": "",
+      "directoryId": "moe:4161010698",
+      "region": "西部",
+      "selectionReason": "区域与院校类型补充"
+    },
+    {
+      "name": "兰州职业技术学院",
+      "province": "甘肃省",
+      "level": "专科",
+      "authority": "甘肃省",
+      "remarks": "",
+      "directoryId": "moe:4162012833",
+      "region": "西部",
+      "selectionReason": "高职专科补充"
+    },
+    {
+      "name": "重庆大学",
+      "province": "重庆市",
+      "level": "本科",
+      "authority": "教育部",
+      "remarks": "",
+      "directoryId": "moe:4150010611",
+      "region": "西部",
+      "selectionReason": "区域与院校类型补充"
+    }
+  ],
+  "replacements": [
+    {
+      "before": "广州番禺职业技术学院",
+      "after": "广州铁路职业技术学院",
+      "reason": "前者全称不在已交付2026目录，正式调查前改选目录内专科院校"
+    }
+  ]
+}

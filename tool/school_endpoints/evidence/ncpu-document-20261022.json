@@ -1,0 +1,24 @@
+{
+  "sourceUrl": "https://jwc.ncpu.edu.cn/uploadfile/2023/08/29/1693292038674867.pdf",
+  "observedAt": "2026-10-22T12:55:14.326Z",
+  "httpCheckedAt": null,
+  "sourceTitle": "南昌工学院教务处 关于做好2023-2024学年第1学期学生学籍异动办理的通知",
+  "publishedAt": "2023-08-29",
+  "network": "source_document_read",
+  "reader": "web.open",
+  "pageIndex": 12,
+  "verifiedExcerpt": "南昌工学院保留入学资格学生恢复入学操作指南\n1、在地址栏输入 http://218.204.129.252:8088/jwglxt 或进入南昌工学院官网",
+  "hashScope": "verifiedExcerptUtf8",
+  "pageSha256": "f958188eaba90324c6b3a8522a31a8c18a4db82dea670f7455745f8e81e2257c",
+  "identityMatched": true,
+  "schoolIdentityLiteral": "南昌工学院",
+  "links": [
+    {
+      "label": "教务系统",
+      "url": "http://218.204.129.252:8088/jwglxt"
+    }
+  ],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "localTransport": "TLS DECRYPTION_FAILED_OR_BAD_RECORD_MAC; no PDF bytes retained"
+}

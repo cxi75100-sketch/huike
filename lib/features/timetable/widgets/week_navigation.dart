@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/glass/glass_button.dart';
+import '../../../core/glass/glass_metrics.dart';
 import '../../../core/glass/glass_motion.dart';
 import '../../../core/glass/glass_sheet.dart';
 import '../../../core/glass/glass_surface.dart';
@@ -15,9 +16,7 @@ import 'week_swipe.dart';
 
 /// 周导航玻璃 island。
 ///
-/// 左右箭头、周次、日期范围是**同一块玻璃**：不是「左边一个按钮 + 中间一张卡 +
-/// 右边一个按钮」。切周时它还跟着手势走：拖动方向会让高光偏移、强度上升，
-/// 松手回位后高光淡回左上。
+/// 左右箭头、周次、日期范围是**同一块玻璃**；切周时高光随手势方向平滑偏移。
 class WeekNavigation extends StatefulWidget {
   const WeekNavigation({
     super.key,
@@ -84,6 +83,7 @@ class _WeekNavigationState extends State<WeekNavigation> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppTheme.paletteOf(context);
     final service = const SemesterService();
     final monday = service.weekMonday(widget.semester, widget.week);
     final sunday = monday.add(const Duration(days: 6));
@@ -92,14 +92,14 @@ class _WeekNavigationState extends State<WeekNavigation> {
     final isCurrent = widget.week == widget.currentWeek;
 
     return GlassSurface(
-      radius: 18,
+      radius: 22,
       intensity: GlassIntensity.regular,
-      blurSigma: 18,
-      depth: 1.4,
+      blurSigma: GlassMetrics.regularBlur,
+      depth: 1.1,
       pressDriver: _press,
       touchDriver: _highlight,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 44),
+        constraints: const BoxConstraints(minHeight: 42),
         child: Row(
           children: [
             GlassButton.icon(
@@ -107,9 +107,12 @@ class _WeekNavigationState extends State<WeekNavigation> {
               tooltip: '上一周',
               semanticLabel: '上一周',
               onPressed: widget.onPrevious,
-              size: 34,
-              iconSize: 22,
-              depth: 0.15,
+              size: 36,
+              iconSize: 21,
+              iconColor: palette.inkSecondary,
+              blurSigma: 0,
+              depth: 0,
+              showEdge: false,
             ),
             Expanded(
               child: Semantics(
@@ -149,9 +152,12 @@ class _WeekNavigationState extends State<WeekNavigation> {
               tooltip: '下一周',
               semanticLabel: '下一周',
               onPressed: widget.onNext,
-              size: 34,
-              iconSize: 22,
-              depth: 0.15,
+              size: 36,
+              iconSize: 21,
+              iconColor: palette.inkSecondary,
+              blurSigma: 0,
+              depth: 0,
+              showEdge: false,
             ),
           ],
         ),
@@ -161,8 +167,6 @@ class _WeekNavigationState extends State<WeekNavigation> {
 }
 
 /// 周次与日期：换周时旧值滑出、新值从切周方向滑入（14dp）。
-///
-/// 不做整页飞行，也不让数字瞬间跳变——空间连续性只体现在这一小段位移里。
 class _WeekLabel extends StatefulWidget {
   const _WeekLabel({
     required this.week,
@@ -218,10 +222,10 @@ class _WeekLabelState extends State<_WeekLabel>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {
-        final t = Curves.easeOutCubic.transform(_controller.value);
+        final t = GlassMotion.enter.transform(_controller.value);
         return ClipRect(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 40),
+            constraints: const BoxConstraints(minHeight: 42),
             child: Stack(
               alignment: Alignment.center,
               children: [
@@ -233,6 +237,7 @@ class _WeekLabelState extends State<_WeekLabel>
                     isCurrent: _previousCurrent,
                     opacity: 1 - t,
                     dx: -_direction * 14 * t,
+                    scale: 1 - 0.04 * t,
                   ),
                 _content(
                   palette: palette,
@@ -241,6 +246,7 @@ class _WeekLabelState extends State<_WeekLabel>
                   isCurrent: widget.isCurrent,
                   opacity: t,
                   dx: _direction * 14 * (1 - t),
+                  scale: 0.96 + 0.04 * t,
                 ),
               ],
             ),
@@ -257,37 +263,42 @@ class _WeekLabelState extends State<_WeekLabel>
     required bool isCurrent,
     required double opacity,
     required double dx,
+    required double scale,
   }) {
     return Transform.translate(
       offset: Offset(dx, 0),
-      child: Opacity(
-        opacity: opacity.clamp(0.0, 1.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              '第 $week 周',
-              style: TextStyle(
-                fontSize: 16,
-                height: 1.15,
-                fontWeight: FontWeight.w700,
-                fontFeatures: const [FontFeature.tabularFigures()],
-                color: palette.ink,
+      child: Transform.scale(
+        scale: scale,
+        child: Opacity(
+          opacity: opacity.clamp(0.0, 1.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '第 $week 周',
+                style: TextStyle(
+                  fontSize: 15.5,
+                  height: 1.15,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.2,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                  color: palette.ink,
+                ),
               ),
-            ),
-            Text(
-              isCurrent ? range : '$range · 点按回本周',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 11.5,
-                height: 1.2,
-                fontFeatures: const [FontFeature.tabularFigures()],
-                color: isCurrent ? palette.inkTertiary : palette.accent,
+              Text(
+                isCurrent ? range : '$range · 点按回本周',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 1.2,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                  color: isCurrent ? palette.inkTertiary : palette.accent,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

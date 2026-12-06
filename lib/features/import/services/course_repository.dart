@@ -8,6 +8,7 @@ import '../../../models/bell_schedule.dart';
 import '../../../models/course.dart';
 import '../../schools/services/school_repository.dart';
 import '../models/adapter_batch.dart';
+import '../models/import_target.dart';
 
 /// 导入写路径。
 ///
@@ -37,7 +38,25 @@ class CourseRepository {
     required SchoolRepository schoolRepository,
     required bool replaceSchedule,
     required bool applyConfig,
+    bool Function()? isCurrent,
   }) => _db.transaction(() async {
+    void verifyOwner() {
+      if (isCurrent != null && !isCurrent()) {
+        throw const ImportTargetUnavailable();
+      }
+    }
+
+    verifyOwner();
+    final school = await (_db.select(
+      _db.schools,
+    )..where((t) => t.id.equals(schoolId))).getSingleOrNull();
+    final semester = await (_db.select(
+      _db.semesters,
+    )..where((t) => t.id.equals(semesterId))).getSingleOrNull();
+    if (school == null || semester == null || semester.schoolId != schoolId) {
+      throw const ImportTargetUnavailable();
+    }
+    verifyOwner();
     if (replaceSchedule && batch.timeSlots.isNotEmpty) {
       await _replaceSectionTimes(schoolId, batch.timeSlots);
     }
@@ -54,6 +73,7 @@ class CourseRepository {
         totalWeeks: batch.courseConfig.totalWeeks,
       );
     }
+    verifyOwner();
   });
 
   Future<void> _replaceImportedCourses(

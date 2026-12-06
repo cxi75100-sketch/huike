@@ -28,7 +28,7 @@ void main() {
   });
   for (final dark in [false, true]) {
     for (final width in [360.0, 430.0]) {
-      testWidgets('节次提示有文字且完全在轴内 dark=$dark width=$width', (tester) async {
+      testWidgets('周课表无当前节次小签且课程完整 dark=$dark width=$width', (tester) async {
         tester.view.physicalSize = Size(width, 800);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
@@ -102,29 +102,12 @@ void main() {
         await tester.pumpWidget(app(1));
         await tester.pumpAndSettle();
         final marker = find.byKey(const ValueKey('timetable-now-indicator'));
-        expect(find.text('当前\n4节'), findsOneWidget);
-        final badgeText = tester.widget<Text>(find.text('当前\n4节'));
-        final badge = tester.widget<DecoratedBox>(
-          find.descendant(of: marker, matching: find.byType(DecoratedBox)),
-        );
-        final background = (badge.decoration as BoxDecoration).color!
-            .computeLuminance();
-        final foreground = badgeText.style!.color!.computeLuminance();
-        final lighter = foreground > background ? foreground : background;
-        final darker = foreground < background ? foreground : background;
-        expect((lighter + 0.05) / (darker + 0.05), greaterThanOrEqualTo(4.5));
-        final markerRect = tester.getRect(marker);
-        final axisRect = tester.getRect(
-          find.byKey(const ValueKey('section-axis-3')),
-        );
-        expect(markerRect.left, greaterThanOrEqualTo(axisRect.left));
-        expect(markerRect.right, lessThanOrEqualTo(axisRect.right));
+        expect(marker, findsNothing);
+        expect(find.text('当前\n4节'), findsNothing);
         for (final course in courses) {
           expect(
-            markerRect.overlaps(
-              tester.getRect(find.byKey(ValueKey('course-block-${course.id}'))),
-            ),
-            isFalse,
+            find.byKey(ValueKey('course-block-${course.id}')),
+            findsOneWidget,
           );
         }
         if (const bool.fromEnvironment('HUIKE_CAPTURE_VISUAL')) {

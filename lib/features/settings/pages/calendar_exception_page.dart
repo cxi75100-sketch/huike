@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../../core/theme/app_theme.dart';
 import '../../../core/glass/glass_button.dart';
 import '../../../core/glass/glass_dialog.dart';
 import '../../../core/glass/glass_empty_state.dart';
 import '../../../core/glass/glass_form.dart';
 import '../../../core/glass/glass_metrics.dart';
 import '../../../core/glass/glass_surface.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/ambient_backdrop.dart';
 import '../../../models/calendar_exception.dart';
 import '../../../models/semester.dart';
 import '../../../services/calendar_exception_service.dart';
@@ -33,9 +34,12 @@ class CalendarExceptionPage extends ConsumerWidget {
         : ref.watch(activeSemesterProvider(school.id));
 
     if (school == null || semester == null) {
-      return Scaffold(
-        appBar: AppBar(title: const Text('调休 / 停课')),
-        body: const Center(child: Text('先创建学校并设置学期')),
+      return AmbientBackdrop(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(title: const Text('调休 / 停课')),
+          body: const Center(child: Text('先创建学校并设置学期')),
+        ),
       );
     }
 
@@ -43,49 +47,63 @@ class CalendarExceptionPage extends ConsumerWidget {
         ref.watch(calendarExceptionsProvider((school.id, semester.id))).value ??
         const <CalendarException>[];
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('调休 / 停课')),
-      floatingActionButton: GlassButton(
-        onPressed: () =>
-            _edit(context, ref, schoolId: school.id, semester: semester),
-        icon: Icons.add,
-        label: '添加',
-        tooltip: '添加校历例外',
-        iconColor: palette.accent,
-        size: 48,
-      ),
-      body: exceptions.isEmpty
-          ? const GlassEmptyState(
-              title: '还没有例外',
-              subtitle: '放假日标为停课，补课日标为按某天的课表上课',
-            )
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
-              children: [
-                for (final exception in exceptions)
-                  _ExceptionTile(
-                    exception: exception,
-                    semester: semester,
-                    onEdit: () => _edit(
-                      context,
-                      ref,
-                      schoolId: school.id,
-                      semester: semester,
-                      existing: exception,
+    return AmbientBackdrop(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(title: const Text('调休 / 停课')),
+        floatingActionButton: GlassButton(
+          onPressed: () =>
+              _edit(context, ref, schoolId: school.id, semester: semester),
+          icon: Icons.add,
+          label: '添加',
+          tooltip: '添加校历例外',
+          iconColor: palette.accent,
+          size: 48,
+        ),
+        body: exceptions.isEmpty
+            ? const GlassEmptyState(
+                title: '还没有例外',
+                subtitle: '放假日标为停课，补课日标为按某天的课表上课',
+              )
+            : Builder(
+                builder: (bodyContext) => ListView(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    MediaQuery.paddingOf(bodyContext).top + 8,
+                    20,
+                    96,
+                  ),
+                  children: [
+                    for (final exception in exceptions)
+                      _ExceptionTile(
+                        exception: exception,
+                        semester: semester,
+                        onEdit: () => _edit(
+                          context,
+                          ref,
+                          schoolId: school.id,
+                          semester: semester,
+                          existing: exception,
+                        ),
+                        onDelete: () => _confirmDelete(context, ref, exception),
+                      ),
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Text(
+                        '例外只作用于课表显示，不改动课程本身；同一天再填一次即覆盖旧设置。',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          height: 1.6,
+                          color: palette.inkTertiary,
+                        ),
+                      ),
                     ),
-                    onDelete: () => _confirmDelete(context, ref, exception),
-                  ),
-                const SizedBox(height: 16),
-                Text(
-                  '例外只作用于课表显示，不改动课程本身；同一天再填一次即覆盖旧设置。',
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    height: 1.6,
-                    color: palette.inkTertiary,
-                  ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+      ),
     );
   }
 
@@ -255,16 +273,17 @@ class _ExceptionTile extends StatelessWidget {
         : '停课';
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 10),
       child: GlassSurface(
         radius: GlassMetrics.controlRadius,
         blurSigma: 0,
-        padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
+        depth: 0.45,
+        padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
         child: Row(
           children: [
             Container(
-              width: 3,
-              height: 34,
+              width: 3.5,
+              height: 36,
               decoration: BoxDecoration(
                 color: isMakeup ? palette.accent : palette.inkTertiary,
                 borderRadius: BorderRadius.circular(2),
@@ -309,14 +328,33 @@ class _ExceptionTile extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 3),
-                  Text(
-                    exception.note.isEmpty
-                        ? label
-                        : '$label · ${exception.note}',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: isMakeup ? palette.accent : palette.inkSecondary,
+                  const SizedBox(height: 4),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: isMakeup
+                          ? palette.accentSoft
+                          : palette.surfaceAlt.withValues(alpha: 0.8),
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 2,
+                      ),
+                      child: Text(
+                        exception.note.isEmpty
+                            ? label
+                            : '$label · ${exception.note}',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: isMakeup
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                          color: isMakeup
+                              ? palette.accent
+                              : palette.inkSecondary,
+                        ),
+                      ),
                     ),
                   ),
                 ],

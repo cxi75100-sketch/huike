@@ -155,4 +155,39 @@ void main() {
     expect(confirmed, isTrue);
     expect(find.byType(GlassDialog), findsNothing);
   });
+
+  testWidgets('GlassChoiceChip 在 Wrap 内保持紧凑宽度不撑满整行', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 350,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (var i = 1; i <= 7; i++)
+                  GlassChoiceChip(
+                    label: '周${'一二三四五六日'[i - 1]}',
+                    selected: i == 1,
+                    onSelected: () {},
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final mon = tester.getRect(find.text('周一'));
+    final tue = tester.getRect(find.text('周二'));
+    expect(mon.top, closeTo(tue.top, 0.1));
+    expect(mon.right, lessThan(tue.left));
+    expect(
+      tester.getSize(find.byType(GlassChoiceChip).first).width,
+      lessThan(120),
+    );
+    expect(tester.takeException(), isNull);
+  });
 }

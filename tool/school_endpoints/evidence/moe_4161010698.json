@@ -1,0 +1,20 @@
+{
+  "sourceUrl": "https://jwc.xjtu.edu.cn/index.htm",
+  "observedAt": "2026-10-12T06:13:23.309Z",
+  "httpCheckedAt": null,
+  "sourceTitle": "",
+  "publishedAt": null,
+  "links": [],
+  "network": "rejected",
+  "status": "rejected",
+  "reason": "nonpublic_dns_answer",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "directoryId": "moe:4161010698",
+  "name": "西安交通大学"
+}

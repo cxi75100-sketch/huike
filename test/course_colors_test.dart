@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:huike_timetable/core/theme/app_palette.dart';
+import 'package:huike_timetable/core/theme/app_theme.dart';
 import 'package:huike_timetable/core/theme/course_colors.dart';
 
 void main() {
+  test('AppPalette ThemeExtension lerps smoothly between light and dark', () {
+    final mid = AppPalette.light.lerp(AppPalette.dark, 0.5);
+    expect(mid.background, Color.lerp(AppPalette.light.background, AppPalette.dark.background, 0.5));
+    expect(mid.accent, Color.lerp(AppPalette.light.accent, AppPalette.dark.accent, 0.5));
+    expect(AppTheme.light().extension<AppPalette>(), same(AppPalette.light));
+    expect(AppTheme.dark().extension<AppPalette>(), same(AppPalette.dark));
+  });
+
   for (final brightness in Brightness.values) {
     test('course colors cover warm and cool hue sectors: $brightness', () {
       final sectors = <int>{};

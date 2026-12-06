@@ -1,0 +1,159 @@
+{
+  "sourceUrl": "https://jwc.xjtu.edu.cn/index.htm",
+  "observedAt": "2026-10-12T06:19:31.362Z",
+  "httpCheckedAt": "2026-10-12T06:19:33.364Z",
+  "sourceTitle": "西安交通大学教务处",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "走进教务",
+      "url": "https://jwc.xjtu.edu.cn/zjjw/bmjs.htm"
+    },
+    {
+      "label": "课程考试",
+      "url": "https://jwc.xjtu.edu.cn/xssw/kcks.htm"
+    },
+    {
+      "label": "教师教学",
+      "url": "https://jwc.xjtu.edu.cn/jsjx/kcgl.htm"
+    },
+    {
+      "label": "课程管理",
+      "url": "https://jwc.xjtu.edu.cn/jsjx/kcgl.htm"
+    },
+    {
+      "label": "教学业务",
+      "url": "https://jwc.xjtu.edu.cn/jsjx/jxyw.htm"
+    },
+    {
+      "label": "教务管理",
+      "url": "https://jwc.xjtu.edu.cn/jsjx/jwgl.htm"
+    },
+    {
+      "label": "教务管理",
+      "url": "https://jwc.xjtu.edu.cn/gzzd/jwgl.htm"
+    },
+    {
+      "label": "教学研究",
+      "url": "https://jwc.xjtu.edu.cn/gzzd/jxyj.htm"
+    },
+    {
+      "label": "教学信息",
+      "url": "https://jwc.xjtu.edu.cn/jxxx/jxdt.htm"
+    },
+    {
+      "label": "教学动态",
+      "url": "https://jwc.xjtu.edu.cn/jxxx/jxdt.htm"
+    },
+    {
+      "label": "教学通知",
+      "url": "https://jwc.xjtu.edu.cn/jxxx/jxtz2.htm"
+    },
+    {
+      "label": "教学质量报告",
+      "url": "https://jwc.xjtu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1053"
+    },
+    {
+      "label": "教学案例",
+      "url": "https://jwc.xjtu.edu.cn/jxxx/jxal.htm"
+    },
+    {
+      "label": "教学资源",
+      "url": "https://jwc.xjtu.edu.cn/jxzy/jpkc.htm"
+    },
+    {
+      "label": "教学名师",
+      "url": "https://jwc.xjtu.edu.cn/jxzy/jxms.htm"
+    },
+    {
+      "label": "精品课程",
+      "url": "https://jwc.xjtu.edu.cn/jxzy/jpkc.htm"
+    },
+    {
+      "label": "通识课程",
+      "url": "https://jwc.xjtu.edu.cn/jxzy/tskc.htm"
+    },
+    {
+      "label": "实践教学",
+      "url": "https://pec.xjtu.edu.cn/"
+    },
+    {
+      "label": "选课系统",
+      "url": "http://xkfw.xjtu.edu.cn/"
+    },
+    {
+      "label": "综合教学服务平台",
+      "url": "https://jwxt.xjtu.edu.cn"
+    },
+    {
+      "label": "实验教学管理系统",
+      "url": "https://sygl.xjtu.edu.cn/"
+    },
+    {
+      "label": "教学评价分析",
+      "url": "http://zhpj.xjtu.edu.cn/"
+    },
+    {
+      "label": "教师教学发展中心",
+      "url": "http://ctld.xjtu.edu.cn"
+    },
+    {
+      "label": "教务处联系方式",
+      "url": "https://dean.xjtu.edu.cn/zjjw/lxfs.htm"
+    },
+    {
+      "label": "[培养方案] 关于启动2026级本科生劳动教育并继续做好2023、2024...",
+      "url": "https://jwc.xjtu.edu.cn/info/1176/10470.htm"
+    },
+    {
+      "label": "[学籍管理] 关于本科生办理火车票优惠资质核验的通知",
+      "url": "https://jwc.xjtu.edu.cn/info/1095/10502.htm"
+    },
+    {
+      "label": "[实践教学] 关于征集推荐2026年度“人工智能+”虚拟仿真实验教学...",
+      "url": "https://jwc.xjtu.edu.cn/info/1179/10504.htm"
+    },
+    {
+      "label": "[课程建设] 关于2025-2026学年第二学期本科教学“优秀研究生助教...",
+      "url": "https://jwc.xjtu.edu.cn/info/1175/10472.htm"
+    },
+    {
+      "label": "[实践教学] 关于公布2026-2027学年第一学期开放实验项目的通知",
+      "url": "https://jwc.xjtu.edu.cn/info/1179/10464.htm"
+    },
+    {
+      "label": "[综合通知] 关于做好2026-2027学年本科生导师工作的通知",
+      "url": "https://jwc.xjtu.edu.cn/info/1092/10451.htm"
+    },
+    {
+      "label": "本科教务系统",
+      "url": "https://jwxt.xjtu.edu.cn"
+    },
+    {
+      "label": "==Blackboard教学平台==",
+      "url": "https://bb.xjtu.edu.cn"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "202.117.18.236"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "西安交通大学",
+  "pageSha256": "8ceda14e6e75c8eeb22fff6c6e03869877fa531f12c1c25b9e57023f280d0809",
+  "directoryId": "moe:4161010698",
+  "name": "西安交通大学",
+  "discoveryFileSource": "https://jwc.xjtu.edu.cn/index.htm",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

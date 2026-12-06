@@ -1,0 +1,21 @@
+{
+  "sourceUrl": "https://jwc.cpu.edu.cn/4c/ca/c841a85194/page.htm",
+  "observedAt": "2026-10-12T06:31:59.712Z",
+  "httpCheckedAt": null,
+  "sourceTitle": "",
+  "publishedAt": null,
+  "links": [],
+  "network": "timeout",
+  "status": "source_unreachable",
+  "reason": "bounded_timeout",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "directoryId": "moe:4132010316",
+  "checkedAt": "2026-10-12T06:31:59.712Z"
+}

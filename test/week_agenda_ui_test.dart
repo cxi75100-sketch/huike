@@ -399,6 +399,27 @@ void main() {
     expect(find.text('第 5 周'), findsOneWidget);
   });
 
+  testWidgets('箭头落位中回本周撤销旧动画和队列', (tester) async {
+    await pumpWeeklyHome(tester);
+    await tester.tap(find.byTooltip('下一周'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('下一周'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TimetableHeader>(find.byType(TimetableHeader)).week,
+      6,
+    );
+    await tester.tap(find.byTooltip('下一周'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.tap(find.text('第 6 周'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TimetableHeader>(find.byType(TimetableHeader)).week,
+      4,
+    );
+  });
+
   testWidgets('水平 swipe 切周，垂直滚动不切周', (tester) async {
     await pumpWeeklyHome(tester);
 
@@ -710,17 +731,17 @@ void main() {
     expect(displayedWeek(tester), 4);
   });
 
-  testWidgets('箭头立即切周，连续点击不等待label动画', (tester) async {
+  testWidgets('箭头平移切周，连续点击合并后保持最终周次', (tester) async {
     await pumpWeeklyHome(tester);
     await tester.tap(find.byTooltip('下一周'));
     await tester.pump();
-    expect(displayedWeek(tester), 5);
+    expect(displayedWeek(tester), 4);
     await tester.tap(find.byTooltip('下一周'));
     await tester.pump();
-    expect(displayedWeek(tester), 6);
+    expect(displayedWeek(tester), 4);
     await tester.tap(find.byTooltip('上一周'));
     await tester.pump();
-    expect(displayedWeek(tester), 5);
+    expect(displayedWeek(tester), 4);
     final gesture = await tester.startGesture(
       tester.getCenter(find.byType(WeekSwipePager)),
     );
@@ -797,7 +818,7 @@ void main() {
     expect(weekSwipeTarget(dragPixels: 10, velocityPx: -1200, width: 390), -1);
   });
 
-  testWidgets('箭头立即换网格，周次标签仍有轻量滑入', (tester) async {
+  testWidgets('箭头平移网格，落位后更新周次标签', (tester) async {
     await pumpWeeklyHome(tester);
 
     await tester.tap(find.byTooltip('下一周'));
@@ -805,7 +826,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 60));
     // 过渡进行中：新旧周次同时在（旧值滑出、新值滑入）。
     expect(find.text('第 4 周'), findsWidgets);
-    expect(find.textContaining('9.'), findsWidgets);
+    final now = DateTime.now();
+    final monday = now.subtract(Duration(days: now.weekday - 1));
+    expect(find.textContaining('${monday.month}.${monday.day}'), findsWidgets);
 
     await tester.pumpAndSettle();
     expect(find.text('第 5 周'), findsOneWidget);
@@ -818,6 +841,7 @@ void main() {
       await tester.tap(find.byTooltip('上一周'));
       await tester.pump();
     }
+    await tester.pumpAndSettle();
     expect(displayedWeek(tester), 1);
     await tester.fling(find.byType(WeekSwipePager), const Offset(100, 0), 1500);
     await tester.pumpAndSettle();
@@ -826,6 +850,7 @@ void main() {
       await tester.tap(find.byTooltip('下一周'));
       await tester.pump();
     }
+    await tester.pumpAndSettle();
     expect(displayedWeek(tester), 15);
     await tester.fling(
       find.byType(WeekSwipePager),

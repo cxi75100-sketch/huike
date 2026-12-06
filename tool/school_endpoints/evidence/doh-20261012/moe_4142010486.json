@@ -1,0 +1,33 @@
+{
+  "sourceUrl": "https://news.whu.edu.cn/info/1007/67410.htm",
+  "observedAt": "2026-10-12T06:19:01.921Z",
+  "httpCheckedAt": "2026-10-12T06:19:03.916Z",
+  "sourceTitle": "【学生为本】来自导师研究项目的853项大创选题，等你来约-武汉大学新闻网",
+  "publishedAt": "2022-06-17",
+  "links": [],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "115.156.123.19",
+    "2001:250:4001:4::10",
+    "2001:250:4001:4::8",
+    "2001:250:4001:4::9"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "武汉大学",
+  "pageSha256": "82fc516ce2cf072a03c14820e8c6078c2731c83023af650b46b6633b3e0663e2",
+  "directoryId": "moe:4142010486",
+  "name": "武汉大学",
+  "discoveryFileSource": "https://news.whu.edu.cn/info/1007/67410.htm",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

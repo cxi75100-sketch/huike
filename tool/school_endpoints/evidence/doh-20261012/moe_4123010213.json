@@ -1,0 +1,160 @@
+{
+  "sourceUrl": "https://hituc.hit.edu.cn/bkjxpt/list.htm",
+  "observedAt": "2026-10-12T06:18:46.907Z",
+  "httpCheckedAt": "2026-10-12T06:18:48.899Z",
+  "sourceTitle": "",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "教务处",
+      "url": "https://hituc.hit.edu.cn/17798/list.htm"
+    },
+    {
+      "label": "教学研究与质量管理处",
+      "url": "https://hituc.hit.edu.cn/17799/list.htm"
+    },
+    {
+      "label": "本科生招生办公室",
+      "url": "https://zsb.hit.edu.cn"
+    },
+    {
+      "label": "教学运行",
+      "url": "https://hituc.hit.edu.cn/17802/list.htm"
+    },
+    {
+      "label": "实践教学",
+      "url": "https://hituc.hit.edu.cn/sjjx_18054/list.htm"
+    },
+    {
+      "label": "实验、课程设计",
+      "url": "https://hituc.hit.edu.cn/sywkcsj/list.htm"
+    },
+    {
+      "label": "实践教学安全",
+      "url": "https://hituc.hit.edu.cn/sjjxaq/list.htm"
+    },
+    {
+      "label": "教学研究",
+      "url": "https://hituc.hit.edu.cn/17805/list.htm"
+    },
+    {
+      "label": "教学建设",
+      "url": "https://hituc.hit.edu.cn/17806/list.htm"
+    },
+    {
+      "label": "教学质量",
+      "url": "https://hituc.hit.edu.cn/17807/list.htm"
+    },
+    {
+      "label": "教师教学发展",
+      "url": "https://hituc.hit.edu.cn/17808/list.htm"
+    },
+    {
+      "label": "教学运行",
+      "url": "https://hituc.hit.edu.cn/17810/list.htm"
+    },
+    {
+      "label": "实践教学",
+      "url": "https://hituc.hit.edu.cn/sjjx_18057/list.htm"
+    },
+    {
+      "label": "教学研究",
+      "url": "https://hituc.hit.edu.cn/17813/list.htm"
+    },
+    {
+      "label": "教学建设",
+      "url": "https://hituc.hit.edu.cn/17814/list.htm"
+    },
+    {
+      "label": "课程建设",
+      "url": "https://hituc.hit.edu.cn/kcjs/list.htm"
+    },
+    {
+      "label": "教学质量",
+      "url": "https://hituc.hit.edu.cn/17815/list.htm"
+    },
+    {
+      "label": "教学信息化",
+      "url": "https://hituc.hit.edu.cn/17816/list.htm"
+    },
+    {
+      "label": "教学运行",
+      "url": "https://hituc.hit.edu.cn/17844/list.htm"
+    },
+    {
+      "label": "教学研究与建设",
+      "url": "https://hituc.hit.edu.cn/17847/list.htm"
+    },
+    {
+      "label": "教学质量",
+      "url": "https://hituc.hit.edu.cn/17848/list.htm"
+    },
+    {
+      "label": "教务处职权清单",
+      "url": "https://hituc.hit.edu.cn/17849/list.htm"
+    },
+    {
+      "label": "本科生招生办公室职权清单",
+      "url": "https://zsb.hit.edu.cn/article/read/5c35ddcf434587b1ba8d5939f673af5b"
+    },
+    {
+      "label": "教务处职权流程",
+      "url": "https://hituc.hit.edu.cn/17851/list.htm"
+    },
+    {
+      "label": "本科生招生办公室职权流程",
+      "url": "https://zsb.hit.edu.cn/article/category/03694b55b820513c2e704cbfbf0e4b52"
+    },
+    {
+      "label": "教务处服务事项",
+      "url": "https://hituc.hit.edu.cn/17853/list.htm"
+    },
+    {
+      "label": "本科生院办公室服务事项",
+      "url": "https://hituc.hit.edu.cn/17855/list.htm"
+    },
+    {
+      "label": "本科教学平台",
+      "url": "https://hituc.hit.edu.cn/bkjxpt/list.htm"
+    },
+    {
+      "label": "课程平台",
+      "url": "https://hituc.hit.edu.cn/kcpt/list.htm"
+    },
+    {
+      "label": "实践教学管理系统",
+      "url": "https://hituc.hit.edu.cn/sjjxglxt/list.htm"
+    },
+    {
+      "label": "国家级教学成果奖申报",
+      "url": "https://hituc.hit.edu.cn/2018ngjjjxcgjsbzs/list.htm"
+    },
+    {
+      "label": "本科生招生办公室",
+      "url": "http://zsb.hit.edu.cn"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "219.217.226.25",
+    "2001:da8:b800:253::dbd9:e219"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "哈尔滨工业大学",
+  "pageSha256": "94875d601b2ba92c393599f907854c1fdf259027e5ef6eb52369a5717a51e091",
+  "directoryId": "moe:4123010213",
+  "name": "哈尔滨工业大学",
+  "discoveryFileSource": "https://hituc.hit.edu.cn/bkjxpt/list.htm",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

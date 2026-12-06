@@ -11,6 +11,8 @@ class ImportWebSettings extends InAppWebViewSettings {
         javaScriptEnabled: true,
         domStorageEnabled: true,
         thirdPartyCookiesEnabled: true,
+        useOnRenderProcessGone: true,
+        supportMultipleWindows: true,
         transparentBackground: false,
         disableContextMenu: false,
         // 禁用原生错误页会被插件导航到 about:blank，破坏失败URL与重试。

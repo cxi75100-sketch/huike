@@ -1,0 +1,24 @@
+{
+  "sourceUrl": "https://jwc.cpu.edu.cn/4c/ca/c841a85194/page.htm",
+  "checkedAt": "2026-10-11T16:45:47.789924+00:00",
+  "directoryId": "moe:4132010316",
+  "network": "source_page_200",
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "httpStatus": 200,
+  "sourceEvidence": "officialPageLink",
+  "pageSha256": "ed0fe88448e5ea6c5323440f956305e677da02482b12811952ccdf913b8529a9",
+  "links": [
+    {
+      "label": "新版教务平台登录",
+      "url": "http://jsxsd.cpu.edu.cn/zgykdx/tyrz.jsp"
+    },
+    {
+      "label": "无统一认证账号登陆入口",
+      "url": "http://jsxsd.cpu.edu.cn/zgykdx/"
+    }
+  ],
+  "identity": "中国药科大学教务处",
+  "targetsFetched": false
+}

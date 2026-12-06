@@ -37,6 +37,7 @@ class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: p.background,
       splashFactory: NoSplash.splashFactory,
+      extensions: <ThemeExtension<dynamic>>[p],
     );
 
     return base.copyWith(
@@ -46,20 +47,20 @@ class AppTheme {
         foregroundColor: p.ink,
         elevation: 0,
         scrolledUnderElevation: 0,
-        centerTitle: false,
+        centerTitle: true,
         titleTextStyle: TextStyle(
           fontSize: 17,
           fontWeight: FontWeight.w600,
           color: p.ink,
-          letterSpacing: 0.2,
+          letterSpacing: -0.2,
         ),
         systemOverlayStyle: brightness == Brightness.light
-            ? SystemUiOverlayStyle(
+            ? const SystemUiOverlayStyle(
                 statusBarColor: Colors.transparent,
                 statusBarIconBrightness: Brightness.dark,
                 statusBarBrightness: Brightness.light,
               )
-            : SystemUiOverlayStyle(
+            : const SystemUiOverlayStyle(
                 statusBarColor: Colors.transparent,
                 statusBarIconBrightness: Brightness.light,
                 statusBarBrightness: Brightness.dark,
@@ -142,7 +143,8 @@ class AppTheme {
         contentTextStyle: TextStyle(color: p.ink),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(_radiusControl),
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: p.hairline),
         ),
       ),
       listTileTheme: ListTileThemeData(
@@ -175,9 +177,12 @@ class AppTheme {
     );
   }
 
-  /// 便捷取调色板。调色板不做 ThemeExtension，直接由明暗选择。
-  static AppPalette paletteOf(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark
-      ? AppPalette.dark
-      : AppPalette.light;
+  /// Resolves the palette from [ThemeExtension] so theme transitions lerp cleanly.
+  static AppPalette paletteOf(BuildContext context) {
+    final theme = Theme.of(context);
+    return theme.extension<AppPalette>() ??
+        (theme.brightness == Brightness.dark
+            ? AppPalette.dark
+            : AppPalette.light);
+  }
 }

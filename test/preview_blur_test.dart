@@ -85,6 +85,10 @@ void main() {
           await tester.tap(find.text('编辑'));
           await tester.pumpAndSettle();
           expect([closes, details, edits], [1, 1, 1]);
+          expect(find.text('时间未定'), findsOneWidget);
+          expect(find.text('時間未定'), findsNothing);
+          expect(find.textContaining('周周一'), findsNothing);
+          expect(find.textContaining('周一 · 第 1 周'), findsOneWidget);
           expect(tester.takeException(), isNull);
         });
       }

@@ -1,4 +1,5 @@
 import 'package:drift/native.dart';
+import 'package:huike_timetable/features/import/models/import_target.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:huike_timetable/core/database/app_database.dart';
 import 'package:huike_timetable/features/import/models/adapter_batch.dart';
@@ -99,12 +100,86 @@ void main() {
 
   tearDown(() => db.close());
 
+  for (final invalid in [
+    'missing-school',
+    'missing-term',
+    'wrong-owner',
+    'deleted-school',
+    'deleted-term',
+  ]) {
+    test('confirmImport $invalid 在任何写入前安全失败，已有课程与作息保持', () async {
+      await seedOldData();
+      var targetSchool = schoolId;
+      var targetTerm = semesterId;
+      if (invalid == 'missing-school') targetSchool = 'missing';
+      if (invalid == 'missing-term') targetTerm = 'missing';
+      if (invalid == 'wrong-owner') {
+        targetSchool = (await schools.createSchool(
+          displayName: '另一合成学校',
+          adapterId: '',
+          loginUrl: '',
+          confirmedHosts: [],
+        )).id;
+      }
+      if (invalid == 'deleted-school') {
+        await (db.delete(db.schools)..where((t) => t.id.equals(schoolId))).go();
+      }
+      if (invalid == 'deleted-term') {
+        await (db.delete(
+          db.semesters,
+        )..where((t) => t.id.equals(semesterId))).go();
+      }
+      final before = await snapshot();
+      await expectLater(
+        courses.confirmImport(
+          schoolId: targetSchool,
+          semesterId: targetTerm,
+          batch: batch([]),
+          schedule: BellSchedule.fallback(),
+          schoolRepository: schools,
+          replaceSchedule: true,
+          applyConfig: true,
+        ),
+        throwsA(isA<ImportTargetUnavailable>()),
+      );
+      expect(await snapshot(), before);
+    });
+  }
+
+  test('事务最终所有权检查失败，课程/作息/学期整体回滚', () async {
+    await seedOldData();
+    final before = await snapshot();
+    var checks = 0;
+    await expectLater(
+      courses.confirmImport(
+        schoolId: schoolId,
+        semesterId: semesterId,
+        batch: batch([]),
+        schedule: BellSchedule.fallback(),
+        schoolRepository: schools,
+        replaceSchedule: true,
+        applyConfig: true,
+        isCurrent: () => ++checks < 3,
+      ),
+      throwsA(isA<ImportTargetUnavailable>()),
+    );
+    expect(checks, 3);
+    expect(await snapshot(), before);
+  });
+
   test('相同学校不同学期的同课程共存，ID 按学期隔离且稳定', () async {
-    final otherSemesterId = (await schools.createSemester(
-      schoolId: schoolId,
-      firstWeekMonday: DateTime(2027, 2, 22),
-      totalWeeks: 20,
-    )).id;
+    // 本测试验证课程的学期隔离，使用固定fixture避免既有时间戳学期ID碰撞。
+    const otherSemesterId = 'synthetic-other-semester';
+    await db
+        .into(db.semesters)
+        .insert(
+          SemestersCompanion.insert(
+            id: otherSemesterId,
+            schoolId: schoolId,
+            firstWeekMondayIso: '2027-02-22',
+            totalWeeks: 20,
+          ),
+        );
     for (final id in [semesterId, otherSemesterId]) {
       await courses.replaceImportedCourses(
         schoolId: schoolId,

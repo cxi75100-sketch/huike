@@ -122,7 +122,7 @@ void main() {
         find.descendant(of: block, matching: find.byType(Container)),
         findsNothing,
       );
-      expect(tester.getSize(find.text('大学英语III')).width, 46);
+      expect(tester.getSize(find.text('大学英语III')).width, 44);
       expect(tester.takeException(), isNull);
     });
     testWidgets(

@@ -1,4 +1,9 @@
 import 'package:drift/native.dart';
+
+import 'dart:io';
+
+import 'package:huike_timetable/features/schools/services/school_directory.dart';
+import 'package:huike_timetable/features/schools/services/school_endpoint_directory.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,6 +47,14 @@ void main() {
       overrides: [
         databaseProvider.overrideWithValue(db),
         adapterCatalogProvider.overrideWith((ref) async => testCatalog),
+        schoolDirectoryProvider.overrideWith(
+          (ref) async => SchoolDirectory.decode(
+            File(schoolDirectoryAsset).readAsStringSync(),
+          ),
+        ),
+        schoolEndpointDirectoryProvider.overrideWith(
+          (ref) async => SchoolEndpointDirectory([], directoryIds: {}),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -87,6 +100,11 @@ void main() {
     await tester.pumpAndSettle();
     container.read(appRouterProvider).push('/import');
     await tester.pumpAndSettle();
+    final saved = find.widgetWithText(ListTile, '已保存的学校');
+    if (saved.evaluate().isNotEmpty) {
+      await tester.tap(saved);
+      await tester.pumpAndSettle();
+    }
     return container;
   }
 
@@ -144,7 +162,7 @@ void main() {
     expect(find.text('导入教务课表'), findsOneWidget);
     expect(find.text('学校'), findsOneWidget);
     expect(find.text('导入测试大学'), findsOneWidget);
-    expect(find.text('导入步骤'), findsOneWidget);
+    expect(find.text('导入步骤'), findsNothing);
     expect(find.text('教务网址'), findsOneWidget);
     expect(find.byType(GlassTextField), findsOneWidget);
     expect(find.text('登录安全提示'), findsOneWidget);
@@ -331,12 +349,14 @@ void main() {
     expect(find.byKey(const ValueKey('import-error')), findsOneWidget);
   });
 
-  testWidgets('确实没有学校时在导入入口填写学校', (tester) async {
+  testWidgets('确实没有学校时直接搜索，找不到再手动添加', (tester) async {
     await pumpImportPage(tester, makeContainer());
     await tester.pumpAndSettle();
 
-    expect(find.text('准备导入课表'), findsOneWidget);
-    expect(find.widgetWithText(TextField, '学校名称（必填）'), findsOneWidget);
+    expect(find.text('选择学校'), findsOneWidget);
+    expect(find.widgetWithText(TextField, '学校名称（必填）'), findsNothing);
+    await tester.tap(find.text('找不到我的学校？手动添加'));
+    await tester.pumpAndSettle();
     expect(find.text('创建学校'), findsOneWidget);
     // 没有学校时不给出会永远 disabled 的伪 CTA。
     expect(find.text('确认并进入教务登录'), findsNothing);
@@ -358,7 +378,7 @@ void main() {
     await seedSchool(loginUrl: 'https://jw.example.edu.cn');
     await pumpImportRoute(tester, textScale: 1.3);
 
-    expect(find.text('导入步骤'), findsOneWidget);
+    expect(find.text('教务网址'), findsOneWidget);
     expect(find.text('确认并进入教务登录'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -402,18 +422,19 @@ void main() {
     expect(find.byType(ImportWebPage, skipOffstage: false), findsNothing);
     // 回到课表首页（本用例未设学期，首页是种子学校 + 建学期提示）。
     expect(find.byType(TimetablePage), findsOneWidget);
-    expect(find.text('导入测试大学'), findsOneWidget);
+    expect(find.text('导入测试大学'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('导入入口页保持原有步骤文案与适配器免选择说明', (tester) async {
+  testWidgets('导入入口精简说明但保留网址与安全确认', (tester) async {
     await seedSchool(loginUrl: 'https://jw.example.edu.cn');
     await pumpImportRoute(tester);
 
     // 学生不需要选教务系统类型：步骤里直接写「执行导入」自动适配。
     expect(find.text('教务网址'), findsOneWidget);
-    expect(find.textContaining('点右上角「执行导入」'), findsOneWidget);
-    expect(find.textContaining('账号密码只在贵校官方页面输入'), findsOneWidget);
+    expect(find.textContaining('点右上角「执行导入」'), findsNothing);
+    expect(find.text('登录安全提示'), findsOneWidget);
+    expect(find.text('我确认以上地址是我学校自己的教务系统'), findsOneWidget);
   });
 
   testWidgets('离开导入 WebView 会清空内存导入会话', (tester) async {
@@ -432,7 +453,10 @@ void main() {
     // 模拟桥写入的原始数据（只驻留内存）。
     container
         .read(importSessionProvider.notifier)
-        .stageCourses('[{"name":"城市设计","weekday":1,"section":1}]');
+        .stageCourses(
+          '[{"name":"城市设计","weekday":1,"section":1}]',
+          task: container.read(importSessionProvider).task,
+        );
     await tester.pump();
     expect(container.read(importSessionProvider).rawCourses, isNotNull);
 

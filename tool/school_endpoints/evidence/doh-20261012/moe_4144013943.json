@@ -1,0 +1,27 @@
+{
+  "sourceUrl": "https://www.gtxy.edu.cn/jwc/gzzd/content_14017",
+  "observedAt": "2026-10-12T06:19:24.341Z",
+  "httpCheckedAt": "2026-10-12T06:19:26.334Z",
+  "sourceTitle": "",
+  "publishedAt": null,
+  "links": [],
+  "network": "timeout",
+  "status": "source_unreachable",
+  "reason": "bounded_timeout",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "183.24.13.62",
+    "2001:250:3028::47"
+  ],
+  "directoryId": "moe:4144013943",
+  "name": "广州铁路职业技术学院",
+  "discoveryFileSource": "https://www.gtxy.edu.cn/jwc/gzzd/content_14017",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

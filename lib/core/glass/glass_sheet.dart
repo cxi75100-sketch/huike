@@ -5,6 +5,7 @@ import 'package:flutter/physics.dart';
 
 import '../theme/app_theme.dart';
 import 'glass_button.dart';
+import 'glass_metrics.dart';
 import 'glass_motion.dart';
 import 'glass_surface.dart';
 
@@ -523,7 +524,8 @@ class GlassSheetPanel extends StatelessWidget {
                   onPressed: onClose,
                   size: 32,
                   iconSize: 18,
-                  depth: 0.2,
+                  depth: 0.15,
+                  blurSigma: 0,
                 ),
             ],
           ),
@@ -534,11 +536,13 @@ class GlassSheetPanel extends StatelessWidget {
     );
 
     Widget panel(double value) => GlassSurface(
-      radius: 26 - 6 * value,
+      borderRadius: const BorderRadius.vertical(
+        top: Radius.circular(GlassMetrics.sheetRadius),
+      ),
       intensity: GlassIntensity.prominent,
       blurSigma: blurSigma,
       tint: tint,
-      depth: 2.2,
+      depth: 1.4 + 0.8 * value,
       // 让开系统手势条：面板自己贴底，没有路由来帮它做 SafeArea。
       padding: EdgeInsets.fromLTRB(
         20,
@@ -572,16 +576,21 @@ class _SheetGrabber extends StatelessWidget {
   const _SheetGrabber();
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Container(
-      width: 40,
-      height: 4,
-      decoration: BoxDecoration(
-        color: AppTheme.paletteOf(context).hairlineStrong,
-        borderRadius: BorderRadius.circular(2),
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Center(
+      child: Container(
+        width: 38,
+        height: 4.5,
+        decoration: BoxDecoration(
+          color: dark
+              ? Colors.white.withValues(alpha: 0.28)
+              : AppTheme.paletteOf(context).inkTertiary.withValues(alpha: 0.34),
+          borderRadius: BorderRadius.circular(2.5),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _SheetTitle extends StatelessWidget {

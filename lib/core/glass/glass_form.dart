@@ -6,6 +6,7 @@ import 'glass_dialog.dart';
 import 'glass_metrics.dart';
 import 'glass_motion.dart';
 import 'glass_surface.dart';
+import 'press_physics.dart';
 
 /// Native TextField input behavior inside a shared glass control surface.
 class GlassTextField extends StatefulWidget {
@@ -112,8 +113,10 @@ class _GlassTextFieldState extends State<GlassTextField> {
   }
 }
 
-/// A glass choice row that exposes radio-group semantics without a Material
-/// RadioListTile surface.
+/// An iOS-style checkmark choice row with radio-group semantics.
+///
+/// Set [grouped] to true when placed inside an inset grouped [GlassSurface]
+/// so it avoids nested card borders and shadows.
 class GlassSelectionRow extends StatelessWidget {
   const GlassSelectionRow({
     super.key,
@@ -121,16 +124,42 @@ class GlassSelectionRow extends StatelessWidget {
     required this.selected,
     required this.onSelected,
     this.leading,
+    this.grouped = false,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onSelected;
   final Widget? leading;
+  final bool grouped;
 
   @override
   Widget build(BuildContext context) {
     final palette = AppTheme.paletteOf(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final rowContent = ConstrainedBox(
+      constraints: BoxConstraints(minHeight: grouped ? 50 : 48),
+      child: Row(
+        children: [
+          if (leading != null) ...[leading!, const SizedBox(width: 12)],
+          Expanded(
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: grouped ? 15 : 14.5,
+                color: selected ? palette.accent : palette.ink,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+              ),
+            ),
+          ),
+          if (selected)
+            Icon(Icons.check_rounded, size: 20, color: palette.accent)
+          else
+            const SizedBox(width: 20, height: 20),
+        ],
+      ),
+    );
+
     return Semantics(
       container: true,
       label: label,
@@ -138,39 +167,31 @@ class GlassSelectionRow extends StatelessWidget {
       selected: selected,
       onTap: onSelected,
       child: ExcludeSemantics(
-        child: GlassSurface(
-          interactive: true,
-          onTap: onSelected,
-          blurSigma: 0,
-          radius: 12,
-          depth: 0.15,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Row(
-              children: [
-                if (leading != null) ...[leading!, const SizedBox(width: 10)],
-                Expanded(
-                  child: Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 14.5,
-                      color: selected ? palette.accent : palette.ink,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+        child: grouped
+            ? PressPhysics(
+                onTap: onSelected,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  child: rowContent,
+                ),
+                builder: (context, press, touch, child) => DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: palette.ink.withValues(
+                      alpha: (dark ? 0.10 : 0.05) * press,
                     ),
                   ),
+                  child: child,
                 ),
-                Icon(
-                  selected
-                      ? Icons.radio_button_checked_rounded
-                      : Icons.radio_button_off_rounded,
-                  size: 20,
-                  color: selected ? palette.accent : palette.inkTertiary,
-                ),
-              ],
-            ),
-          ),
-        ),
+              )
+            : GlassSurface(
+                interactive: true,
+                onTap: onSelected,
+                blurSigma: 0,
+                radius: 12,
+                depth: 0.15,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: rowContent,
+              ),
       ),
     );
   }
@@ -346,7 +367,7 @@ class GlassPickerRow<T> extends StatelessWidget {
 }
 
 /// Compact glass option used for short mutually exclusive choices such as
-/// weekdays. It keeps the selected state available to assistive technology.
+/// weekdays. Sizes horizontally to its label so [Wrap] lays chips out cleanly.
 class GlassChoiceChip extends StatelessWidget {
   const GlassChoiceChip({
     super.key,
@@ -374,18 +395,19 @@ class GlassChoiceChip extends StatelessWidget {
           onTap: onSelected,
           blurSigma: 0,
           radius: 18,
-          depth: 0.15,
-          tint: selected ? palette.accent.withValues(alpha: 0.13) : null,
-          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+          depth: selected ? 0.35 : 0.15,
+          tint: selected ? palette.accent.withValues(alpha: 0.18) : null,
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 28),
             child: Center(
+              widthFactor: 1,
               child: Text(
                 label,
                 style: TextStyle(
-                  fontSize: 12.5,
+                  fontSize: 13,
                   color: selected ? palette.accent : palette.inkSecondary,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                 ),
               ),
             ),

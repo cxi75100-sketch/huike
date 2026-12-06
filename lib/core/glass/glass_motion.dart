@@ -17,6 +17,7 @@ abstract final class GlassMotion {
 
   /// 大面积位移（页面、Sheet 展开）。
   static const slow = Duration(milliseconds: 280);
+  static const launch = Duration(milliseconds: 380);
   static const menu = Duration(milliseconds: 220);
   static const weekLabel = Duration(milliseconds: 260);
   static const todayPulse = Duration(milliseconds: 460);

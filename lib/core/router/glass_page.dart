@@ -22,7 +22,11 @@ Page<void> glassPage({
         ? GlassMotion.reduced
         : GlassMotion.pageExit,
     transitionsBuilder: (context, animation, secondary, child) =>
-        GlassTransition(animation: animation, child: child),
+        GlassTransition(
+          animation: animation,
+          secondaryAnimation: secondary,
+          child: child,
+        ),
   );
 }
 

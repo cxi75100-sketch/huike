@@ -825,6 +825,7 @@ public class InAppWebViewClientCompat extends WebViewClientCompat {
     if (webView.customSettings.useOnRenderProcessGone && webView.channelDelegate != null) {
       boolean didCrash = detail.didCrash();
       int rendererPriorityAtExit = detail.rendererPriorityAtExit();
+      webView.closeForHuike();
       webView.channelDelegate.onRenderProcessGone(didCrash, rendererPriorityAtExit);
       return true;
     }

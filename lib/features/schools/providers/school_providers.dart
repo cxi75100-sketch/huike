@@ -38,15 +38,14 @@ final activeSchoolIdProvider = StreamProvider<String?>((ref) {
 });
 
 /// 当前激活的学校；一台设备同一时间只服务一所学校。
-/// 没有任何学校或未选择时为 null，首页显示导入入口。
+/// 历史数据未记录有效选择时复用最早的档案，避免再次创建学校。
 final activeSchoolProvider = Provider<SchoolProfile?>((ref) {
   final schools = ref.watch(schoolsProvider).value ?? const [];
   final activeId = ref.watch(activeSchoolIdProvider).value;
-  if (activeId == null) return null;
   for (final school in schools) {
     if (school.id == activeId) return school;
   }
-  return null;
+  return schools.isEmpty ? null : schools.first;
 });
 
 final semestersForSchoolProvider = StreamProvider.family

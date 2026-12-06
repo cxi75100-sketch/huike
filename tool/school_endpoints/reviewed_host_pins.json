@@ -1,0 +1,57 @@
+{
+  "moe:4111010001": [
+    "dean.pku.edu.cn",
+    "elective.pku.edu.cn"
+  ],
+  "moe:4111010033": [
+    "bkjw.cuc.edu.cn",
+    "jwc.cuc.edu.cn"
+  ],
+  "moe:4121010141": [
+    "jxgl.dlut.edu.cn",
+    "teach.dlut.edu.cn"
+  ],
+  "moe:4122010183": [
+    "cas.jlu.edu.cn",
+    "jwc.jlu.edu.cn"
+  ],
+  "moe:4132010292": [
+    "jwc.cczu.edu.cn",
+    "jwcas.cczu.edu.cn"
+  ],
+  "moe:4132010316": [
+    "jsxsd.cpu.edu.cn",
+    "jwc.cpu.edu.cn",
+    "jwxt.cpu.edu.cn"
+  ],
+  "moe:4136010421": [
+    "jwc.jxufe.edu.cn",
+    "jwxt.jxufe.edu.cn",
+    "xk.jxufe.edu.cn"
+  ],
+  "moe:4136013421": [
+    "jwc.ncpu.edu.cn"
+  ],
+  "moe:4137010425": [
+    "jwc.upc.edu.cn",
+    "jwxt.upc.edu.cn"
+  ],
+  "moe:4142012309": [
+    "jwc.wsyu.edu.cn",
+    "syjw.wsyu.edu.cn"
+  ],
+  "moe:4144011113": [
+    "jwxt.szpu.edu.cn",
+    "www.szpu.edu.cn",
+    "xbkjwxt.szpu.edu.cn"
+  ],
+  "moe:4151012767": [
+    "jwc.dzvtc.edu.cn",
+    "jwmis.dzvtc.edu.cn"
+  ],
+  "moe:4161010698": [
+    "jwc.xjtu.edu.cn",
+    "jwxt.xjtu.edu.cn",
+    "xkfw.xjtu.edu.cn"
+  ]
+}

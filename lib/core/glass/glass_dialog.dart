@@ -39,7 +39,7 @@ class _GlassDialogRoute<T> extends DialogRoute<T> {
     required super.barrierDismissible,
     required super.themes,
     required this.duration,
-  });
+  }) : super(barrierColor: Colors.black.withValues(alpha: 0.36));
 
   final Duration duration;
   @override
@@ -55,6 +55,7 @@ class _GlassDialogRoute<T> extends DialogRoute<T> {
   ) => GlassTransition(
     animation: animation,
     travel: GlassMetrics.overlayTravel,
+    startScale: 0.95,
     child: child,
   );
 }
@@ -80,7 +81,7 @@ class GlassDialog extends StatelessWidget {
       elevation: 0,
       insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
       child: GlassSurface(
-        radius: GlassMetrics.groupRadius,
+        radius: 24,
         intensity: GlassIntensity.prominent,
         blurSigma: GlassMetrics.prominentBlur,
         padding: const EdgeInsets.all(20),
@@ -164,6 +165,7 @@ class GlassDialogAction extends StatelessWidget {
       size: 44,
       tapTarget: GlassMetrics.minimumTarget,
       depth: 0.25,
+      blurSigma: 0,
       tint: destructive
           ? palette.danger.withValues(alpha: 0.12)
           : primary

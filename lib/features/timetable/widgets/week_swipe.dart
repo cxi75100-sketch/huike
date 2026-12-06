@@ -40,9 +40,11 @@ class WeekSwipeState extends ChangeNotifier {
 
   /// 由箭头 / 回本周触发的周切换：交给 pager 去走完整个交互式过渡。
   void Function(int direction)? stepRequest;
+  VoidCallback? cancelRequest;
 
   /// direction：+1 = 下一周，-1 = 上一周。
   void step(int direction) => stepRequest?.call(direction);
+  void cancel() => cancelRequest?.call();
 
   void reset() {
     _offset = 0;
@@ -125,6 +127,7 @@ class _WeekSwipePagerState extends State<WeekSwipePager>
   double _viewportWidth = 1;
   double _dragPixels = 0;
   double? _target;
+  int _queuedSteps = 0;
   bool _gestureAccepted = false;
   bool _dragActive = false;
   int? _pointer;
@@ -135,6 +138,7 @@ class _WeekSwipePagerState extends State<WeekSwipePager>
     _offset.addStatusListener(_handleStatus);
     _offset.addListener(_syncOffset);
     widget.state.stepRequest = _step;
+    widget.state.cancelRequest = _cancelTransition;
   }
 
   @override
@@ -143,13 +147,18 @@ class _WeekSwipePagerState extends State<WeekSwipePager>
     if (oldWidget.state != widget.state &&
         oldWidget.state.stepRequest == _step) {
       oldWidget.state.stepRequest = null;
+      oldWidget.state.cancelRequest = null;
     }
     widget.state.stepRequest = _step;
+    widget.state.cancelRequest = _cancelTransition;
   }
 
   @override
   void dispose() {
     if (widget.state.stepRequest == _step) widget.state.stepRequest = null;
+    if (widget.state.cancelRequest == _cancelTransition) {
+      widget.state.cancelRequest = null;
+    }
     _offset.removeStatusListener(_handleStatus);
     _offset.removeListener(_syncOffset);
     _offset.dispose();
@@ -157,6 +166,16 @@ class _WeekSwipePagerState extends State<WeekSwipePager>
   }
 
   bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
+
+  void _cancelTransition() {
+    _queuedSteps = 0;
+    _target = null;
+    _offset.stop();
+    _gestureAccepted = false;
+    _dragActive = false;
+    _offset.value = 0;
+    widget.state.reset();
+  }
 
   void _syncOffset() => widget.state.offset = _offset.value;
 
@@ -172,6 +191,7 @@ class _WeekSwipePagerState extends State<WeekSwipePager>
       // 弹簧收敛不会精确落在 0：显式归零，否则相邻周会一直挂在树上。
       _offset.value = 0;
       widget.state.reset();
+      _drainQueue();
       return;
     }
     _finish(target);
@@ -182,21 +202,40 @@ class _WeekSwipePagerState extends State<WeekSwipePager>
     _offset.value = 0;
     widget.state.reset();
     widget.onCommit(target > 0 ? -1 : 1);
+    _drainQueue();
+  }
+
+  void _drainQueue() {
+    if (_queuedSteps != 0) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || _queuedSteps == 0) return;
+        final direction = _queuedSteps.sign;
+        _queuedSteps -= direction;
+        _step(direction);
+      });
+    }
   }
 
   bool get _canGoPrevious => widget.previous != null;
   bool get _canGoNext => widget.next != null;
 
-  /// 箭头 / 回本周请求立即切换，不等待滑动落位。
+  /// 箭头与拖动共用落位动画。
   void _step(int direction) {
-    if (direction > 0 ? !_canGoNext : !_canGoPrevious) return;
+    if (_target != null) {
+      _queuedSteps += direction;
+      return;
+    }
+    if (direction > 0 ? !_canGoNext : !_canGoPrevious) {
+      _queuedSteps = 0;
+      return;
+    }
     // 按钮仍走既有切周路径，但已经接管的拖动不能再于松手时提交。
     _gestureAccepted = false;
     _dragActive = false;
     widget.state.dragging = false;
     _offset.stop();
     _target = null;
-    _finish(-direction.toDouble());
+    _settle(-direction.toDouble());
   }
 
   void _settle(double target, {double velocity = 0}) {
@@ -225,6 +264,7 @@ class _WeekSwipePagerState extends State<WeekSwipePager>
 
   void _handleDragStart(DragStartDetails details) {
     if (!_gestureAccepted) return;
+    _queuedSteps = 0;
     // Only an accepted horizontal drag interrupts settling; a tap on a course
     // or a vertical scroll must not commit another week.
     final pending = _target;
@@ -317,12 +357,12 @@ class _WeekSwipePagerState extends State<WeekSwipePager>
               builder: (context, _) {
                 final offset = _offset.value;
                 final pages = <Widget>[
-                  // 静止时不额外渲染相邻周：省一层网格，也让语义树保持单一。
-                  if (offset != 0 && widget.previous != null)
+                  // Keep adjacent elements laid out before the first drag tick.
+                  // Offstage keeps idle paint and semantics limited to this week.
+                  if (widget.previous != null)
                     _page(widget.previous!, -1, offset),
                   _page(widget.page, 0, offset),
-                  if (offset != 0 && widget.next != null)
-                    _page(widget.next!, 1, offset),
+                  if (widget.next != null) _page(widget.next!, 1, offset),
                 ];
                 return Stack(fit: StackFit.expand, children: pages);
               },
@@ -335,9 +375,26 @@ class _WeekSwipePagerState extends State<WeekSwipePager>
 
   Widget _page(Widget child, int slot, double offset) {
     return Positioned.fill(
-      child: Transform.translate(
-        offset: Offset((slot + offset) * _viewportWidth, 0),
-        child: child,
+      key: ValueKey(slot),
+      child: Offstage(
+        offstage: slot < 0
+            ? offset <= 0
+            : slot > 0
+            ? offset >= 0
+            : false,
+        child: ExcludeSemantics(
+          excluding: slot != 0,
+          child: IgnorePointer(
+            ignoring: slot != 0,
+            child: TickerMode(
+              enabled: slot == 0,
+              child: Transform.translate(
+                offset: Offset((slot + offset) * _viewportWidth, 0),
+                child: RepaintBoundary(child: child),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

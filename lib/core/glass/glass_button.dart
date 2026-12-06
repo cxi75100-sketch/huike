@@ -30,6 +30,7 @@ class GlassButton extends StatelessWidget {
     this.iconColor,
     this.labelStyle,
     this.tint,
+    this.showEdge = true,
     this.tapTarget = 44,
   });
 
@@ -48,6 +49,7 @@ class GlassButton extends StatelessWidget {
     this.depth = 1,
     this.iconColor,
     this.tint,
+    this.showEdge = true,
     this.tapTarget = 44,
     this.radius,
     this.padding,
@@ -74,6 +76,7 @@ class GlassButton extends StatelessWidget {
   final Color? iconColor;
   final TextStyle? labelStyle;
   final Color? tint;
+  final bool showEdge;
   final double tapTarget;
 
   @override
@@ -124,6 +127,7 @@ class GlassButton extends StatelessWidget {
       onLongPress: onLongPress,
       padding: effectivePadding,
       depth: enabled ? depth : depth * 0.35,
+      showEdge: showEdge,
       childPressScale: 0.9,
       child: SizedBox(
         width: shape == GlassButtonShape.circle ? size : null,

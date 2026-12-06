@@ -11,22 +11,7 @@ import 'glass_metrics.dart';
 /// 玻璃强度：决定材质底色不透明度与默认模糊半径。
 enum GlassIntensity { subtle, regular, prominent }
 
-/// 动态玻璃表面：整页唯一允许使用 BackdropFilter 的载体。
-///
-/// 五层结构（自下而上）：
-/// 1. `BackdropFilter` —— 折射背后的真实内容（网格、环境底色）；
-/// 2. 半透明材质底色 —— 左上偏亮、右下偏暗的方向性渐变，不是一块纯色；
-/// 3. 方向性照明 —— 极轻的白色照明，按压时增强一点；
-/// 4. 触摸高光 —— 位置跟随手指，强度跟随按压进度，最大也不到 10%；
-/// 5. 发丝边缘 —— 左上亮、右下暗的一圈 1px 边线 + 向外投影（按压时减弱）。
-///
-/// 指针与按压物理来自 [PressPhysics]（全 App 唯一一份），
-/// 因此这里不使用 InkWell / InkSplash，也不会出现 ripple。
-/// 也可以完全由外部进度驱动（[pressDriver] / [touchDriver]）：
-/// Sheet 拖动、切周跟手就是这种用法。
-///
-/// 性能约定：一条玻璃 = 一个 `RepaintBoundary` + 一次 `BackdropFilter`；
-/// 触摸移动只重建这一个表面，不触发页面重绘。
+/// 动态液态玻璃表面：整页唯一允许使用 BackdropFilter 的载体。
 class GlassSurface extends StatefulWidget {
   const GlassSurface({
     super.key,
@@ -134,16 +119,29 @@ class _GlassSurfaceState extends State<GlassSurface> {
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: borderRadius,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(
-                    alpha: (dark ? 0.42 : 0.09) * depth * (1 - 0.45 * press),
-                  ),
-                  blurRadius: 18 * depth * (1 - 0.35 * press),
-                  spreadRadius: -2,
-                  offset: Offset(0, 7 * depth * (1 - 0.4 * press)),
-                ),
-              ],
+              boxShadow: depth <= 0
+                  ? null
+                  : [
+                      // Contact shadow for crisp edge grounding
+                      BoxShadow(
+                        color: Colors.black.withValues(
+                          alpha:
+                              (dark ? 0.28 : 0.04) * depth * (1 - 0.35 * press),
+                        ),
+                        blurRadius: 5 * depth,
+                        offset: Offset(0, 1.5 * depth),
+                      ),
+                      // Deep floating ambient elevation
+                      BoxShadow(
+                        color: Colors.black.withValues(
+                          alpha:
+                              (dark ? 0.42 : 0.075) * depth * (1 - 0.4 * press),
+                        ),
+                        blurRadius: 26 * depth * (1 - 0.28 * press),
+                        spreadRadius: -4,
+                        offset: Offset(0, 10 * depth * (1 - 0.35 * press)),
+                      ),
+                    ],
             ),
             child: ClipRRect(
               borderRadius: borderRadius,
@@ -230,9 +228,9 @@ class _GlassSurfacePainter extends CustomPainter {
   final bool showEdge;
 
   double get _fillAlpha => switch (intensity) {
-    GlassIntensity.subtle => dark ? 0.52 : 0.62,
-    GlassIntensity.regular => dark ? 0.62 : 0.72,
-    GlassIntensity.prominent => dark ? 0.74 : 0.84,
+    GlassIntensity.subtle => dark ? 0.36 : 0.52,
+    GlassIntensity.regular => dark ? 0.46 : 0.64,
+    GlassIntensity.prominent => dark ? 0.62 : 0.78,
   };
 
   @override
@@ -247,18 +245,44 @@ class _GlassSurfacePainter extends CustomPainter {
     );
     if (solidColor != null) {
       canvas.drawRRect(rrect, Paint()..color = solidColor!);
+      if (showEdge) {
+        canvas.drawRRect(
+          rrect.deflate(0.4),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 0.8
+            ..shader = LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: dark
+                  ? [
+                      Colors.white.withValues(alpha: 0.22 + 0.08 * press),
+                      Colors.white.withValues(alpha: 0.06),
+                      Colors.white.withValues(alpha: 0.12),
+                    ]
+                  : [
+                      Colors.white.withValues(alpha: 0.85),
+                      Colors.white.withValues(alpha: 0.28),
+                      Colors.black.withValues(alpha: 0.05),
+                    ],
+              stops: const [0.0, 0.52, 1.0],
+            ).createShader(rect),
+        );
+      }
       return;
     }
+
     final base = tint == null
         ? palette.surface
         : Color.alphaBlend(
-            tint!.withValues(alpha: dark ? 0.3 : 0.16),
+            tint!.withValues(alpha: dark ? 0.24 : 0.14),
             palette.surface,
           );
 
     canvas.save();
     canvas.clipRRect(rrect);
 
+    // 1. Smoked crystal / alabaster translucent body with directional depth
     canvas.drawRect(
       rect,
       Paint()
@@ -267,35 +291,42 @@ class _GlassSurfacePainter extends CustomPainter {
           end: Alignment.bottomRight,
           colors: [
             base.withValues(
-              alpha: (_fillAlpha + (dark ? 0.02 : 0.08)).clamp(0.0, 1.0),
+              alpha: (_fillAlpha + (dark ? 0.06 : 0.08)).clamp(0.0, 1.0),
             ),
             base.withValues(
-              alpha: (_fillAlpha - (dark ? 0.08 : 0.16)).clamp(0.0, 1.0),
+              alpha: (_fillAlpha - (dark ? 0.04 : 0.08)).clamp(0.0, 1.0),
+            ),
+            base.withValues(
+              alpha: (_fillAlpha + (dark ? 0.02 : 0.02)).clamp(0.0, 1.0),
             ),
           ],
+          stops: const [0.0, 0.56, 1.0],
         ).createShader(rect),
     );
 
-    // 方向性照明：左上极轻提亮，按压时略强（材质被点亮而不是变白）。
+    // 2. Diagonal liquid specular sheen from top-left catchlight
     canvas.drawRect(
       rect,
       Paint()
         ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: const Alignment(0.5, 0.95),
+          begin: const Alignment(-0.85, -1.0),
+          end: const Alignment(0.35, 0.55),
           colors: dark
               ? [
-                  Colors.white.withValues(alpha: 0.04 + 0.05 * press),
+                  Colors.white.withValues(alpha: 0.12 + 0.06 * press),
+                  Colors.white.withValues(alpha: 0.03 + 0.02 * press),
                   Colors.white.withValues(alpha: 0),
                 ]
               : [
-                  Colors.white.withValues(alpha: 0.3 + 0.16 * press),
-                  Colors.white.withValues(alpha: 0.01),
+                  Colors.white.withValues(alpha: 0.46 + 0.14 * press),
+                  Colors.white.withValues(alpha: 0.10 + 0.04 * press),
+                  Colors.white.withValues(alpha: 0),
                 ],
+          stops: const [0.0, 0.36, 1.0],
         ).createShader(rect),
     );
 
-    // 触摸高光：跟随手指，强度克制。
+    // 3. Interactive caustic touch glow following finger position
     if (press > 0.002) {
       final center = Alignment(
         highlight.x.clamp(-1.0, 1.0),
@@ -306,16 +337,19 @@ class _GlassSurfacePainter extends CustomPainter {
         Paint()
           ..shader = RadialGradient(
             center: center,
-            radius: 0.9,
+            radius: 0.92,
             colors: dark
                 ? [
-                    Colors.white.withValues(alpha: 0.12 * press),
+                    Colors.white.withValues(alpha: 0.16 * press),
+                    Colors.white.withValues(alpha: 0.04 * press),
                     Colors.white.withValues(alpha: 0),
                   ]
                 : [
-                    palette.accent.withValues(alpha: 0.08 * press),
+                    palette.accent.withValues(alpha: 0.11 * press),
+                    Colors.white.withValues(alpha: 0.12 * press),
                     palette.accent.withValues(alpha: 0),
                   ],
+            stops: const [0.0, 0.45, 1.0],
           ).createShader(rect),
       );
     }
@@ -323,26 +357,47 @@ class _GlassSurfacePainter extends CustomPainter {
     canvas.restore();
 
     if (!showEdge) return;
+
+    // 4. Outer dual-corner specular rim (top-left bright catchlight + bottom-right caustic bounce)
     canvas.drawRRect(
-      rrect.deflate(0.5),
+      rrect.deflate(0.45),
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
+        ..strokeWidth = GlassMetrics.edgeWidth
         ..shader = LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: dark
               ? [
-                  Colors.white.withValues(alpha: 0.18 + 0.1 * press),
-                  Colors.white.withValues(alpha: 0.02),
-                  Colors.black.withValues(alpha: 0.45),
+                  Colors.white.withValues(alpha: 0.38 + 0.14 * press),
+                  Colors.white.withValues(alpha: 0.10 + 0.04 * press),
+                  Colors.white.withValues(alpha: 0.03),
+                  Colors.white.withValues(alpha: 0.16 + 0.06 * press),
                 ]
               : [
-                  Colors.white.withValues(alpha: 0.85),
-                  palette.hairline.withValues(alpha: 0.6),
+                  Colors.white.withValues(alpha: 0.96),
+                  palette.hairline.withValues(alpha: 0.52),
                   Colors.black.withValues(alpha: 0.05),
+                  Colors.white.withValues(alpha: 0.58),
                 ],
-          stops: const [0, 0.55, 1],
+          stops: const [0.0, 0.38, 0.72, 1.0],
+        ).createShader(rect),
+    );
+
+    // 5. Inner top-left glass bevel for physical crystal thickness
+    canvas.drawRRect(
+      rrect.deflate(1.25),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.7
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.white.withValues(alpha: dark ? 0.13 + 0.05 * press : 0.60),
+            Colors.white.withValues(alpha: 0),
+          ],
+          stops: const [0.0, 0.42],
         ).createShader(rect),
     );
   }

@@ -1,0 +1,176 @@
+{
+  "sourceUrl": "https://dean.pku.edu.cn/",
+  "observedAt": "2026-10-12T06:18:23.494Z",
+  "httpCheckedAt": "2026-10-12T06:18:25.495Z",
+  "sourceTitle": "北京大学教务部",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "核心课程",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=1&id=1"
+    },
+    {
+      "label": "通识教育课程",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=1&id=4"
+    },
+    {
+      "label": "小班课教学",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=1&id=6"
+    },
+    {
+      "label": "英文授课课程",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=1&id=7"
+    },
+    {
+      "label": "全校课表查询",
+      "url": "https://dean.pku.edu.cn/service/web/courseSearch.php"
+    },
+    {
+      "label": "劳动教育课程",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=1&id=53"
+    },
+    {
+      "label": "选课",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=15"
+    },
+    {
+      "label": "超学分选课",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=9"
+    },
+    {
+      "label": "冲突选课",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=10"
+    },
+    {
+      "label": "跨院系选课",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=11"
+    },
+    {
+      "label": "手工选课",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=12"
+    },
+    {
+      "label": "结业生选课",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=48"
+    },
+    {
+      "label": "暑期学校选课",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=13"
+    },
+    {
+      "label": "课程评估",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=4&id=27"
+    },
+    {
+      "label": "本科生科研",
+      "url": "https://dean.pku.edu.cn/web/student_info.php?type=6&id=22"
+    },
+    {
+      "label": "本科教学年度日历",
+      "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=6&id=28"
+    },
+    {
+      "label": "课程异动",
+      "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=2&id=16"
+    },
+    {
+      "label": "修改课程大纲",
+      "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=2&id=20"
+    },
+    {
+      "label": "本科生科研",
+      "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=2&id=26"
+    },
+    {
+      "label": "核心课程",
+      "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=3&id=7"
+    },
+    {
+      "label": "通识教育课程",
+      "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=3&id=11"
+    },
+    {
+      "label": "小班课教学",
+      "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=3&id=13"
+    },
+    {
+      "label": "英文授课课程",
+      "url": "http://dean.pku.edu.cn/englishcourses/"
+    },
+    {
+      "label": "教学改革项目",
+      "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=3&id=9"
+    },
+    {
+      "label": "教学奖励",
+      "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=4&id=2"
+    },
+    {
+      "label": "课程评估",
+      "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=4&id=3"
+    },
+    {
+      "label": "教学奖励和项目目录",
+      "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=4&id=29"
+    },
+    {
+      "label": "选课系统",
+      "url": "http://elective.pku.edu.cn"
+    },
+    {
+      "label": "课表查询",
+      "url": "https://dean.pku.edu.cn/service/web/courseSearch.php"
+    },
+    {
+      "label": "课程评估",
+      "url": "http://kcpg.pku.edu.cn/"
+    },
+    {
+      "label": "教务部2026国庆节假期带值班安排",
+      "url": "https://dean.pku.edu.cn/web/notice_details.php?id=766"
+    },
+    {
+      "label": "选课",
+      "url": "https://dean.pku.edu.cn/web/notice.php?type=4"
+    },
+    {
+      "label": "26-27学年秋季学期双学位/双专业及结业生课程学费缴纳的通知",
+      "url": "https://dean.pku.edu.cn/web/notice_details.php?id=765"
+    },
+    {
+      "label": "2026年秋季学期“国家安全理论与实践”课程线下讲座报名通知",
+      "url": "https://dean.pku.edu.cn/web/notice_details.php?id=763"
+    },
+    {
+      "label": "北京大学召开2023年秋季学期本科教学工作会",
+      "url": "https://dean.pku.edu.cn/web/news_details.php?id=40"
+    },
+    {
+      "label": "教学网",
+      "url": "http://course.pku.edu.cn/"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "162.105.120.171",
+    "2001:da8:201:1122::a269:78ab"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "北京大学",
+  "pageSha256": "307abe4520db7bc7e0980e1274c5687b4a840487e45ce15fcc39e1ac4ec814e9",
+  "directoryId": "moe:4111010001",
+  "name": "北京大学",
+  "discoveryFileSource": "https://dean.pku.edu.cn/",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

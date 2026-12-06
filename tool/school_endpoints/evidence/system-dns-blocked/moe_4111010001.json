@@ -1,0 +1,20 @@
+{
+  "sourceUrl": "https://dean.pku.edu.cn/",
+  "observedAt": "2026-10-12T06:13:20.922Z",
+  "httpCheckedAt": null,
+  "sourceTitle": "",
+  "publishedAt": null,
+  "links": [],
+  "network": "rejected",
+  "status": "rejected",
+  "reason": "nonpublic_dns_answer",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "directoryId": "moe:4111010001",
+  "name": "北京大学"
+}

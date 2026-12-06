@@ -1,0 +1,124 @@
+{
+  "sourceUrl": "https://jwc.cpu.edu.cn/4c/ca/c841a85194/page.htm",
+  "observedAt": "2026-10-12T06:17:55.729Z",
+  "httpCheckedAt": "2026-10-12T06:17:57.793Z",
+  "sourceTitle": "",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "课表查询",
+      "url": "https://jwxt.cpu.edu.cn/jsxsd/sso.jsp"
+    },
+    {
+      "label": "实验教学管理系统",
+      "url": "http://sjjxpt.cpu.edu.cn/"
+    },
+    {
+      "label": "网上选课",
+      "url": "https://jwxt.cpu.edu.cn/jsxsd/sso.jsp"
+    },
+    {
+      "label": "教务管理系统",
+      "url": "http://jwxt.cpu.edu.cn/sso.jsp"
+    },
+    {
+      "label": "教学运行",
+      "url": "https://jwc.cpu.edu.cn/jxyx/list.htm"
+    },
+    {
+      "label": "实践教学",
+      "url": "https://jwc.cpu.edu.cn/sjjx/list.htm"
+    },
+    {
+      "label": "教学研究",
+      "url": "https://jwc.cpu.edu.cn/jxyj/list.htm"
+    },
+    {
+      "label": "教学运行",
+      "url": "https://jwc.cpu.edu.cn/843/list.htm"
+    },
+    {
+      "label": "课程管理",
+      "url": "https://jwc.cpu.edu.cn/kcgl/list.htm"
+    },
+    {
+      "label": "教学研究",
+      "url": "https://jwc.cpu.edu.cn/845/list.htm"
+    },
+    {
+      "label": "课程建设",
+      "url": "https://jwc.cpu.edu.cn/936/list.htm"
+    },
+    {
+      "label": "教学成果",
+      "url": "https://jwc.cpu.edu.cn/937/list.htm"
+    },
+    {
+      "label": "教学研究",
+      "url": "https://jwc.cpu.edu.cn/915/list.htm"
+    },
+    {
+      "label": "教学计划",
+      "url": "https://jwc.cpu.edu.cn/jxyl/list.htm"
+    },
+    {
+      "label": "教学检查",
+      "url": "https://jwc.cpu.edu.cn/jxjc/list.htm"
+    },
+    {
+      "label": "教学督导",
+      "url": "https://jwc.cpu.edu.cn/944/list.htm"
+    },
+    {
+      "label": "教学信息员",
+      "url": "https://jwc.cpu.edu.cn/945/list.htm"
+    },
+    {
+      "label": "课程管理",
+      "url": "https://jwc.cpu.edu.cn/928/list.htm"
+    },
+    {
+      "label": "教学研究",
+      "url": "https://jwc.cpu.edu.cn/932/list.htm"
+    },
+    {
+      "label": "新版教务平台登录",
+      "url": "http://jsxsd.cpu.edu.cn/zgykdx/tyrz.jsp"
+    },
+    {
+      "label": "无统一认证账号登陆入口",
+      "url": "http://jsxsd.cpu.edu.cn/zgykdx/"
+    },
+    {
+      "label": "药学类专业教学指导委员会",
+      "url": "http://jzw.cpu.edu.cn/"
+    },
+    {
+      "label": "爱课程网校园端",
+      "url": "https://www.icourses.cn/schoolDetail/CPU"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "202.119.189.80",
+    "2001:da8:1030:4::ca77:bd50"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "中国药科大学",
+  "pageSha256": "ed0fe88448e5ea6c5323440f956305e677da02482b12811952ccdf913b8529a9",
+  "directoryId": "moe:4132010316",
+  "name": "中国药科大学",
+  "discoveryFileSource": "https://jwc.cpu.edu.cn/4c/ca/c841a85194/page.htm",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

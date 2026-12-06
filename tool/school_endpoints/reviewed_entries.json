@@ -1,0 +1,712 @@
+{
+  "generatedAt": "2026-10-22T12:55:14.326Z",
+  "datasetVersion": "2026-10-22.1",
+  "sourceDescription": "DATA-02：25所调查池逐条核验官方公开来源；正式目录仅收录具有准确链接与学校关联证据的入口，verified只证明来源，登录、协议与导入均未验证；保留原中国药科大学两条记录。；2026-10-22追加南昌工学院官方PDF明文入口，摘录证据与本地传输失败单列",
+  "records": [
+    {
+      "entry": {
+        "endpointId": "cpu:academic:current-sso",
+        "directoryId": "moe:4132010316",
+        "url": "https://jwxt.cpu.edu.cn/jsxsd/sso.jsp",
+        "displayName": "课表查询",
+        "sourceUrl": "https://jwc.cpu.edu.cn/4c/ca/c841a85194/page.htm",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "官方课表查询/选课导航入口；与既有入口分别保留"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "https://jwxt.cpu.edu.cn/jsxsd/sso.jsp",
+          "relation": "官方页面明确发布该校教务链接；标签：课表查询；页面SHA-256 ed0fe88448e5ea6c5323440f956305e677da02482b12811952ccdf913b8529a9",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4132010316",
+        "name": "中国药科大学",
+        "sourceHost": "jwc.cpu.edu.cn",
+        "targetHost": "jwxt.cpu.edu.cn",
+        "sourceUrl": "https://jwc.cpu.edu.cn/4c/ca/c841a85194/page.htm",
+        "targetUrl": "https://jwxt.cpu.edu.cn/jsxsd/sso.jsp",
+        "pageSha256": "ed0fe88448e5ea6c5323440f956305e677da02482b12811952ccdf913b8529a9",
+        "linkText": "课表查询",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4132010316.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "教师/学生空间登录入口",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:17:57.793Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4111010001:academic:selection",
+        "directoryId": "moe:4111010001",
+        "url": "http://elective.pku.edu.cn",
+        "displayName": "选课系统",
+        "sourceUrl": "https://dean.pku.edu.cn/",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "明文 HTTP；本科选课入口"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "http://elective.pku.edu.cn",
+          "relation": "官方页面明确发布该校教务链接；标签：选课系统；页面SHA-256 307abe4520db7bc7e0980e1274c5687b4a840487e45ce15fcc39e1ac4ec814e9",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4111010001",
+        "name": "北京大学",
+        "sourceHost": "dean.pku.edu.cn",
+        "targetHost": "elective.pku.edu.cn",
+        "sourceUrl": "https://dean.pku.edu.cn/",
+        "targetUrl": "http://elective.pku.edu.cn",
+        "pageSha256": "307abe4520db7bc7e0980e1274c5687b4a840487e45ce15fcc39e1ac4ec814e9",
+        "linkText": "选课系统",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4111010001.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "北京大学教务部",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:18:25.495Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4111010033:academic:undergraduate",
+        "directoryId": "moe:4111010033",
+        "url": "https://bkjw.cuc.edu.cn",
+        "displayName": "本科教务管理系统",
+        "sourceUrl": "https://jwc.cuc.edu.cn/fwms/list.htm",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "本科教务系统；不与通用门户或独立选课入口混用"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "https://bkjw.cuc.edu.cn",
+          "relation": "官方页面明确发布该校教务链接；标签：本科教务管理系统；页面SHA-256 d04a8257e7c729734306177704721d1bab174ee22934a940f0867dfeaa07adcb",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4111010033",
+        "name": "中国传媒大学",
+        "sourceHost": "jwc.cuc.edu.cn",
+        "targetHost": "bkjw.cuc.edu.cn",
+        "sourceUrl": "https://jwc.cuc.edu.cn/fwms/list.htm",
+        "targetUrl": "https://bkjw.cuc.edu.cn",
+        "pageSha256": "d04a8257e7c729734306177704721d1bab174ee22934a940f0867dfeaa07adcb",
+        "linkText": "本科教务管理系统",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4111010033.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "常用业务平台",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:18:29.737Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4132010292:academic:main",
+        "directoryId": "moe:4132010292",
+        "url": "http://jwcas.cczu.edu.cn",
+        "displayName": "教务管理系统",
+        "sourceUrl": "https://jwc.cczu.edu.cn/main.psp",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "明文 HTTP；校外登录方式请参阅官方说明，尚未实测"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "http://jwcas.cczu.edu.cn",
+          "relation": "官方页面明确发布该校教务链接；标签：教务管理系统；页面SHA-256 c09a47f0f3f06807355733c55898af81b4f8e957df37df66cdd556aad0ef46ed",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4132010292",
+        "name": "常州大学",
+        "sourceHost": "jwc.cczu.edu.cn",
+        "targetHost": "jwcas.cczu.edu.cn",
+        "sourceUrl": "https://jwc.cczu.edu.cn/main.psp",
+        "targetUrl": "http://jwcas.cczu.edu.cn",
+        "pageSha256": "c09a47f0f3f06807355733c55898af81b4f8e957df37df66cdd556aad0ef46ed",
+        "linkText": "教务管理系统",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4132010292.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "常州大学教务处",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:18:34.210Z",
+        "accessEvidence": "tool/school_endpoints/evidence/followup-20261012/moe_4132010292.json",
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4151012767:academic:main",
+        "directoryId": "moe:4151012767",
+        "url": "http://jwmis.dzvtc.edu.cn/web/web/web/index",
+        "displayName": "教务系统",
+        "sourceUrl": "https://jwc.dzvtc.edu.cn/",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "明文 HTTP；高职专科教务入口"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "http://jwmis.dzvtc.edu.cn/web/web/web/index",
+          "relation": "官方页面明确发布该校教务链接；标签：教务系统；页面SHA-256 50ac72f49237453f604cacdd83fe323e93d1e7145e87f3c73947a4f36e5af7c0",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4151012767",
+        "name": "达州职业技术学院",
+        "sourceHost": "jwc.dzvtc.edu.cn",
+        "targetHost": "jwmis.dzvtc.edu.cn",
+        "sourceUrl": "https://jwc.dzvtc.edu.cn/",
+        "targetUrl": "http://jwmis.dzvtc.edu.cn/web/web/web/index",
+        "pageSha256": "50ac72f49237453f604cacdd83fe323e93d1e7145e87f3c73947a4f36e5af7c0",
+        "linkText": "教务系统",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4151012767.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "部门首页 - 教务处",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:18:18.539Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4137010425:academic:main",
+        "directoryId": "moe:4137010425",
+        "url": "https://jwxt.upc.edu.cn/sso.jsp",
+        "displayName": "教务系统",
+        "sourceUrl": "https://jwc.upc.edu.cn/",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "校方教务处发布的教务系统入口"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "https://jwxt.upc.edu.cn/sso.jsp",
+          "relation": "官方页面明确发布该校教务链接；标签：教务系统；页面SHA-256 fc8765e494d08f7697b26ef4bc183b02390f5b710e1c526d0a3883486dd49434",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4137010425",
+        "name": "中国石油大学（华东）",
+        "sourceHost": "jwc.upc.edu.cn",
+        "targetHost": "jwxt.upc.edu.cn",
+        "sourceUrl": "https://jwc.upc.edu.cn/",
+        "targetUrl": "https://jwxt.upc.edu.cn/sso.jsp",
+        "pageSha256": "fc8765e494d08f7697b26ef4bc183b02390f5b710e1c526d0a3883486dd49434",
+        "linkText": "教务系统",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4137010425.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "教务处",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:18:44.945Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4121010141:academic:student",
+        "directoryId": "moe:4121010141",
+        "url": "http://jxgl.dlut.edu.cn/student/ucas-sso/login",
+        "displayName": "学生选课入口",
+        "sourceUrl": "https://teach.dlut.edu.cn/",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "明文 HTTP；学生入口，不收录教师端"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "http://jxgl.dlut.edu.cn/student/ucas-sso/login",
+          "relation": "官方页面明确发布该校教务链接；标签：学生选课入口；页面SHA-256 e140aeb84db630c49a2e5a20553e66b5f2ace45f9aa7ea50bb86e7a120bb8caa",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4121010141",
+        "name": "大连理工大学",
+        "sourceHost": "teach.dlut.edu.cn",
+        "targetHost": "jxgl.dlut.edu.cn",
+        "sourceUrl": "https://teach.dlut.edu.cn/",
+        "targetUrl": "http://jxgl.dlut.edu.cn/student/ucas-sso/login",
+        "pageSha256": "e140aeb84db630c49a2e5a20553e66b5f2ace45f9aa7ea50bb86e7a120bb8caa",
+        "linkText": "学生选课入口",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4121010141.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "大连理工大学教务处",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:18:55.440Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4122010183:academic:cas",
+        "directoryId": "moe:4122010183",
+        "url": "https://cas.jlu.edu.cn/tpass/login?service=https%3A%2F%2Fiedu.jlu.edu.cn%2Fjwapp%2Fsys%2Femaphome%2Fportal%2Findex.do",
+        "displayName": "教务管理系统",
+        "sourceUrl": "https://jwc.jlu.edu.cn/fwzn/xs1/xkzn.htm",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "官方教务系统统一身份认证入口；不改写 service 参数"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "https://cas.jlu.edu.cn/tpass/login?service=https%3A%2F%2Fiedu.jlu.edu.cn%2Fjwapp%2Fsys%2Femaphome%2Fportal%2Findex.do",
+          "relation": "官方页面明确发布该校教务链接；标签：教务管理系统；页面SHA-256 e5af490441712362c87c9f0f7fd59dd3b239e4422efae127bd430d6ead17b3d5",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4122010183",
+        "name": "吉林大学",
+        "sourceHost": "jwc.jlu.edu.cn",
+        "targetHost": "cas.jlu.edu.cn",
+        "sourceUrl": "https://jwc.jlu.edu.cn/fwzn/xs1/xkzn.htm",
+        "targetUrl": "https://cas.jlu.edu.cn/tpass/login?service=https%3A%2F%2Fiedu.jlu.edu.cn%2Fjwapp%2Fsys%2Femaphome%2Fportal%2Findex.do",
+        "pageSha256": "e5af490441712362c87c9f0f7fd59dd3b239e4422efae127bd430d6ead17b3d5",
+        "linkText": "教务管理系统",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4122010183.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "选课指南-吉林大学本科生院",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:18:52.069Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4142012309:academic:main",
+        "directoryId": "moe:4142012309",
+        "url": "http://syjw.wsyu.edu.cn/xtgl/login_slogin.html",
+        "displayName": "教务管理信息系统 专题",
+        "sourceUrl": "https://jwc.wsyu.edu.cn/",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "明文 HTTP；民办本科教务系统"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "http://syjw.wsyu.edu.cn/xtgl/login_slogin.html",
+          "relation": "官方页面明确发布该校教务链接；标签：教务管理信息系统 专题；页面SHA-256 278e41825612187a724e55de707e4f190cbf2c2396390c08bed3e352977bfa55",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4142012309",
+        "name": "武昌首义学院",
+        "sourceHost": "jwc.wsyu.edu.cn",
+        "targetHost": "syjw.wsyu.edu.cn",
+        "sourceUrl": "https://jwc.wsyu.edu.cn/",
+        "targetUrl": "http://syjw.wsyu.edu.cn/xtgl/login_slogin.html",
+        "pageSha256": "278e41825612187a724e55de707e4f190cbf2c2396390c08bed3e352977bfa55",
+        "linkText": "教务管理信息系统 专题",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4142012309.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "武昌首义学院教务处",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:19:10.823Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4136010421:academic:undergraduate",
+        "directoryId": "moe:4136010421",
+        "url": "https://jwxt.jxufe.edu.cn/jxcjcaslogin",
+        "displayName": "本科教务系统",
+        "sourceUrl": "https://jwc.jxufe.edu.cn/",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "本科教务系统；单独选课平台另列"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "https://jwxt.jxufe.edu.cn/jxcjcaslogin",
+          "relation": "官方页面明确发布该校教务链接；标签：本科教务系统；页面SHA-256 78b0d1d3fd8088a8bd7d0a82fda8ac1e104ff90f0ba203800f5a0cda8a4d51db",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4136010421",
+        "name": "江西财经大学",
+        "sourceHost": "jwc.jxufe.edu.cn",
+        "targetHost": "jwxt.jxufe.edu.cn",
+        "sourceUrl": "https://jwc.jxufe.edu.cn/",
+        "targetUrl": "https://jwxt.jxufe.edu.cn/jxcjcaslogin",
+        "pageSha256": "78b0d1d3fd8088a8bd7d0a82fda8ac1e104ff90f0ba203800f5a0cda8a4d51db",
+        "linkText": "本科教务系统",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4136010421.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "江西财经大学教务处",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:19:17.799Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4136010421:academic:selection",
+        "directoryId": "moe:4136010421",
+        "url": "http://xk.jxufe.edu.cn/",
+        "displayName": "选课平台",
+        "sourceUrl": "https://jwc.jxufe.edu.cn/",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "明文 HTTP；选课平台，不自动替代本科教务系统"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "http://xk.jxufe.edu.cn/",
+          "relation": "官方页面明确发布该校教务链接；标签：选课平台；页面SHA-256 78b0d1d3fd8088a8bd7d0a82fda8ac1e104ff90f0ba203800f5a0cda8a4d51db",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4136010421",
+        "name": "江西财经大学",
+        "sourceHost": "jwc.jxufe.edu.cn",
+        "targetHost": "xk.jxufe.edu.cn",
+        "sourceUrl": "https://jwc.jxufe.edu.cn/",
+        "targetUrl": "http://xk.jxufe.edu.cn/",
+        "pageSha256": "78b0d1d3fd8088a8bd7d0a82fda8ac1e104ff90f0ba203800f5a0cda8a4d51db",
+        "linkText": "选课平台",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4136010421.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "江西财经大学教务处",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:19:17.799Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4144011113:academic:undergraduate",
+        "directoryId": "moe:4144011113",
+        "url": "http://xbkjwxt.szpu.edu.cn",
+        "displayName": "本科教务系统",
+        "sourceUrl": "https://www.szpu.edu.cn/xs.htm",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "明文 HTTP；本科系统，须按本人层次选择"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "http://xbkjwxt.szpu.edu.cn",
+          "relation": "官方页面明确发布该校教务链接；标签：本科教务系统；页面SHA-256 85c737b7acf8e3d9804774b7061b214701422b6d4f8b7be86db3adce94fc9fdb",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4144011113",
+        "name": "深圳职业技术大学",
+        "sourceHost": "www.szpu.edu.cn",
+        "targetHost": "xbkjwxt.szpu.edu.cn",
+        "sourceUrl": "https://www.szpu.edu.cn/xs.htm",
+        "targetUrl": "http://xbkjwxt.szpu.edu.cn",
+        "pageSha256": "85c737b7acf8e3d9804774b7061b214701422b6d4f8b7be86db3adce94fc9fdb",
+        "linkText": "本科教务系统",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4144011113.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "学生-深圳职业技术大学",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:19:22.288Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4144011113:academic:vocational",
+        "directoryId": "moe:4144011113",
+        "url": "https://jwxt.szpu.edu.cn/",
+        "displayName": "专科教务系统",
+        "sourceUrl": "https://www.szpu.edu.cn/xs.htm",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "专科系统，须按本人层次选择；全校课表的校内限制不扩大到本入口"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "https://jwxt.szpu.edu.cn/",
+          "relation": "官方页面明确发布该校教务链接；标签：专科教务系统；页面SHA-256 85c737b7acf8e3d9804774b7061b214701422b6d4f8b7be86db3adce94fc9fdb",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4144011113",
+        "name": "深圳职业技术大学",
+        "sourceHost": "www.szpu.edu.cn",
+        "targetHost": "jwxt.szpu.edu.cn",
+        "sourceUrl": "https://www.szpu.edu.cn/xs.htm",
+        "targetUrl": "https://jwxt.szpu.edu.cn/",
+        "pageSha256": "85c737b7acf8e3d9804774b7061b214701422b6d4f8b7be86db3adce94fc9fdb",
+        "linkText": "专科教务系统",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4144011113.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "学生-深圳职业技术大学",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:19:22.288Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4161010698:academic:main",
+        "directoryId": "moe:4161010698",
+        "url": "https://jwxt.xjtu.edu.cn",
+        "displayName": "本科教务系统",
+        "sourceUrl": "https://jwc.xjtu.edu.cn/index.htm",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "本科教务系统；与选课系统分别列出"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "https://jwxt.xjtu.edu.cn",
+          "relation": "官方页面明确发布该校教务链接；标签：本科教务系统；页面SHA-256 8ceda14e6e75c8eeb22fff6c6e03869877fa531f12c1c25b9e57023f280d0809",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4161010698",
+        "name": "西安交通大学",
+        "sourceHost": "jwc.xjtu.edu.cn",
+        "targetHost": "jwxt.xjtu.edu.cn",
+        "sourceUrl": "https://jwc.xjtu.edu.cn/index.htm",
+        "targetUrl": "https://jwxt.xjtu.edu.cn",
+        "pageSha256": "8ceda14e6e75c8eeb22fff6c6e03869877fa531f12c1c25b9e57023f280d0809",
+        "linkText": "本科教务系统",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4161010698.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "西安交通大学教务处",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:19:33.364Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "moe:4161010698:academic:selection",
+        "directoryId": "moe:4161010698",
+        "url": "http://xkfw.xjtu.edu.cn/",
+        "displayName": "选课系统",
+        "sourceUrl": "https://jwc.xjtu.edu.cn/index.htm",
+        "sourceType": "officialDirect",
+        "verifiedAt": "2026-10-12T06:27:20.309Z",
+        "lastCheckedAt": "2026-10-12T06:27:20.309Z",
+        "status": "verified",
+        "accessNotes": [
+          "明文 HTTP；选课系统"
+        ],
+        "evidence": {
+          "method": "officialPageLink",
+          "publishedUrl": "http://xkfw.xjtu.edu.cn/",
+          "relation": "官方页面明确发布该校教务链接；标签：选课系统；页面SHA-256 8ceda14e6e75c8eeb22fff6c6e03869877fa531f12c1c25b9e57023f280d0809",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4161010698",
+        "name": "西安交通大学",
+        "sourceHost": "jwc.xjtu.edu.cn",
+        "targetHost": "xkfw.xjtu.edu.cn",
+        "sourceUrl": "https://jwc.xjtu.edu.cn/index.htm",
+        "targetUrl": "http://xkfw.xjtu.edu.cn/",
+        "pageSha256": "8ceda14e6e75c8eeb22fff6c6e03869877fa531f12c1c25b9e57023f280d0809",
+        "linkText": "选课系统",
+        "checkedAt": "2026-10-12T06:27:20.309Z",
+        "evidenceFile": "tool/school_endpoints/evidence/doh-20261012/moe_4161010698.json",
+        "reviewedBy": "Codex DATA-02 public source evidence review",
+        "sourceTitle": "西安交通大学教务处",
+        "sourcePublishedAt": null,
+        "httpCheckedAt": "2026-10-12T06:19:33.364Z",
+        "accessEvidence": null,
+        "associationDecision": "已逐条审核校方身份、明确服务链接与适用层次；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    },
+    {
+      "entry": {
+        "endpointId": "ncpu:academic:portal",
+        "directoryId": "moe:4136013421",
+        "url": "http://218.204.129.252:8088/jwglxt",
+        "displayName": "教务系统",
+        "sourceUrl": "https://jwc.ncpu.edu.cn/uploadfile/2023/08/29/1693292038674867.pdf",
+        "sourceType": "officialLinked",
+        "verifiedAt": "2026-10-22T12:55:14.326Z",
+        "lastCheckedAt": "2026-10-22T12:55:14.326Z",
+        "status": "verified",
+        "accessNotes": [
+          "明文 HTTP",
+          "校方公开指南列出的入口；登录、协议与实际导入未验证"
+        ],
+        "evidence": {
+          "method": "officialDocumentUrl",
+          "publishedUrl": "http://218.204.129.252:8088/jwglxt",
+          "relation": "校方公开指南PDF第13页明确列出；web.open核验；仅短摘录SHA-256 f958188eaba90324c6b3a8522a31a8c18a4db82dea670f7455745f8e81e2257c，不是PDF字节哈希",
+          "sourceAvailable": true
+        }
+      },
+      "review": {
+        "approved": true,
+        "directoryId": "moe:4136013421",
+        "name": "南昌工学院",
+        "sourceHost": "jwc.ncpu.edu.cn",
+        "targetHost": "218.204.129.252",
+        "sourceUrl": "https://jwc.ncpu.edu.cn/uploadfile/2023/08/29/1693292038674867.pdf",
+        "targetUrl": "http://218.204.129.252:8088/jwglxt",
+        "pageSha256": "f958188eaba90324c6b3a8522a31a8c18a4db82dea670f7455745f8e81e2257c",
+        "hashScope": "verifiedExcerptUtf8",
+        "linkText": "教务系统",
+        "checkedAt": "2026-10-22T12:55:14.326Z",
+        "evidenceFile": "tool/school_endpoints/evidence/ncpu-document-20261022.json",
+        "reviewedBy": "Codex primary official document review",
+        "sourceTitle": "南昌工学院教务处 关于做好2023-2024学年第1学期学生学籍异动办理的通知",
+        "sourcePublishedAt": "2023-08-29",
+        "httpCheckedAt": null,
+        "associationDecision": "校方教务处正式文件明文发布入口，与用户提供地址一致；未请求登录目标",
+        "login": "unverified",
+        "protocol": "unverified",
+        "importResult": "unverified"
+      }
+    }
+  ]
+}

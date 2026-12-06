@@ -1,0 +1,40 @@
+{
+  "sourceUrl": "https://jwc.cczu.edu.cn/2022/0214/c16533a282871/page.htm",
+  "observedAt": "2026-10-12T06:22:13.991Z",
+  "httpCheckedAt": "2026-10-12T06:22:15.987Z",
+  "sourceTitle": "",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "教务首页",
+      "url": "http://jwc.cczu.edu.cn"
+    },
+    {
+      "label": "本科教学",
+      "url": "https://jwc.cczu.edu.cn/1395/list.htm"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "211.65.66.109",
+    "2001:da8:1008:1066::109"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "常州大学",
+  "pageSha256": "ccc7d62e141abb1d5af590f4ef95470dae6612a60f43b6cfea48447a6e3c0749",
+  "directoryId": "moe:4132010292",
+  "name": "常州大学",
+  "parentSourceUrl": "https://jwc.cczu.edu.cn/main.psp",
+  "parentLinkText": "师生在校外登录教务系统操作说明"
+}

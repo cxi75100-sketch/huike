@@ -122,13 +122,16 @@ void main() {
   });
 
   test('删除只删指定记录', () async {
+    // This tests deletion, independently of the known clock-based ID collision.
     final first = await calendar.save(
+      id: 'synthetic-delete-first',
       schoolId: schoolId,
       semesterId: semesterId,
       date: DateTime(2026, 10, 1),
       kind: CalendarExceptionKind.holiday,
     );
     await calendar.save(
+      id: 'synthetic-delete-second',
       schoolId: schoolId,
       semesterId: semesterId,
       date: DateTime(2026, 10, 2),

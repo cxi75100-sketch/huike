@@ -195,6 +195,9 @@ final public class InAppWebView extends InputAwareWebView implements InAppWebVie
     super(context, containerView, customSettings.useHybridComposition);
     this.plugin = plugin;
     this.id = id;
+    if (plugin.inAppWebViewManager != null) {
+      plugin.inAppWebViewManager.registerHuikeWindow(id, this);
+    }
     final MethodChannel channel = new MethodChannel(plugin.messenger, METHOD_CHANNEL_NAME_PREFIX + id);
     this.channelDelegate = new WebViewChannelDelegate(this, channel);
     this.windowId = windowId;
@@ -2036,6 +2039,19 @@ final public class InAppWebView extends InputAwareWebView implements InAppWebVie
       channelDelegate.dispose();
       channelDelegate = null;
     }
+    closeForHuike();
+  }
+
+  private boolean huikeClosed = false;
+
+  // Keep the per-view channel until Flutter removes the platform view. This
+  // allows duplicate close and renderer-gone callers to receive a destroy ACK.
+  public boolean closeForHuike() {
+    if (huikeClosed) return true;
+    stopLoading();
+    if (getParent() instanceof android.view.ViewGroup) {
+      ((android.view.ViewGroup) getParent()).removeView(this);
+    }
     super.dispose();
     WebSettings settings = getSettings();
     settings.setJavaScriptEnabled(false);
@@ -2044,11 +2060,7 @@ final public class InAppWebView extends InputAwareWebView implements InAppWebVie
       WebViewCompat.setWebViewRenderProcessClient(this, null);
     }
     setWebChromeClient(new WebChromeClient());
-    setWebViewClient(new WebViewClient() {
-      public void onPageFinished(WebView view, String url) {
-        destroy();
-      }
-    });
+    setWebViewClient(new WebViewClient());
     interceptOnlyAsyncAjaxRequestsPluginScript = null;
     userContentController.dispose();
     if (findInteractionController != null) {
@@ -2094,8 +2106,14 @@ final public class InAppWebView extends InputAwareWebView implements InAppWebVie
       javaScriptBridgeInterface.dispose();
       javaScriptBridgeInterface = null;
     }
+    destroy();
+    huikeClosed = true;
+    if (plugin != null && plugin.inAppWebViewManager != null) {
+      plugin.inAppWebViewManager.acknowledgeHuikeClose(id);
+      plugin.inAppWebViewManager.acknowledgeHuikePopupClose(windowId);
+    }
     plugin = null;
-    loadUrl("about:blank");
+    return true;
   }
 
   @Override

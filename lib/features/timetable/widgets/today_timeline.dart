@@ -62,11 +62,11 @@ class TodayTimeline extends StatelessWidget {
       child: Stack(
         children: [
           Positioned(
-            left: 53,
+            left: 55.25,
             top: 0,
             bottom: 0,
-            width: 1,
-            child: ColoredBox(color: palette.hairlineStrong),
+            width: 1.5,
+            child: ColoredBox(color: palette.hairline.withValues(alpha: 0.75)),
           ),
           Column(
             children: [
@@ -94,7 +94,12 @@ class TodayTimeline extends StatelessWidget {
                   onTap: () => onCourseTap(items[i].course),
                 ),
               ],
-              if (after) const _StatusNote(label: '今日课程已结束', location: 'after'),
+              if (after)
+                const _StatusNote(
+                  label: '今日课程已结束',
+                  location: 'after',
+                  completed: true,
+                ),
             ],
           ),
         ],
@@ -135,6 +140,7 @@ class _TimedCourse {
   int? end;
   bool contains(int minute) =>
       start != null && end != null && minute >= start! && minute < end!;
+  bool isEnded(int minute) => end != null && minute >= end!;
   String status(int minute) => start == null
       ? '时间未定'
       : contains(minute)
@@ -168,23 +174,7 @@ class _Gap extends StatelessWidget {
         : gap <= 60
         ? 24.0
         : 40.0;
-    return SizedBox(
-      height: height,
-      child: gap > 60
-          ? Row(
-              children: [
-                const SizedBox(width: 66),
-                Text(
-                  '间隔 ${gap ~/ 60}小时${gap % 60 == 0 ? '' : '${gap % 60}分'}',
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: AppTheme.paletteOf(context).inkTertiary,
-                  ),
-                ),
-              ],
-            )
-          : null,
-    );
+    return SizedBox(height: height);
   }
 }
 
@@ -193,23 +183,68 @@ String _duration(int minutes) => minutes < 60
     : '${minutes ~/ 60}小时${minutes % 60 == 0 ? '' : '${minutes % 60}分钟'}';
 
 class _StatusNote extends StatelessWidget {
-  const _StatusNote({required this.label, required this.location});
+  const _StatusNote({
+    required this.label,
+    required this.location,
+    this.completed = false,
+  });
   final String label;
   final String location;
+  final bool completed;
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppTheme.paletteOf(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return Padding(
       key: ValueKey('today-now-$location'),
-      padding: const EdgeInsets.fromLTRB(66, 12, 0, 12),
+      padding: const EdgeInsets.fromLTRB(66, 8, 0, 8),
       child: Align(
         alignment: Alignment.centerLeft,
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            height: 1.4,
-            color: AppTheme.paletteOf(context).inkSecondary,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: completed
+                ? palette.surfaceAlt.withValues(alpha: dark ? 0.65 : 0.85)
+                : palette.accentSoft.withValues(alpha: dark ? 0.85 : 0.90),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: completed
+                  ? palette.hairline
+                  : palette.accent.withValues(alpha: 0.24),
+              width: 0.6,
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (completed)
+                  Icon(
+                    Icons.check_circle_outline_rounded,
+                    size: 14,
+                    color: palette.inkSecondary,
+                  )
+                else
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: palette.accent,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const SizedBox(width: 6, height: 6),
+                  ),
+                const SizedBox(width: 6),
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.3,
+                    fontWeight: completed ? FontWeight.w500 : FontWeight.w600,
+                    color: completed ? palette.inkSecondary : palette.accent,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -234,13 +269,15 @@ class _CourseNode extends StatelessWidget {
     final palette = AppTheme.paletteOf(context);
     final course = item.course;
     final tint = courseTint(course.colorKey, Theme.of(context).brightness);
+    final ended = !highlighted && item.isEnded(nowMinute);
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
           width: 66,
           child: Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.only(top: 10),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -255,7 +292,12 @@ class _CourseNode extends StatelessWidget {
                           fontSize: 11,
                           height: 1.2,
                           fontWeight: FontWeight.w600,
-                          color: palette.ink,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                          color: highlighted
+                              ? palette.accent
+                              : ended
+                              ? palette.inkSecondary
+                              : palette.ink,
                         ),
                       ),
                       if (item.end != null)
@@ -264,20 +306,26 @@ class _CourseNode extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 10,
                             height: 1.2,
+                            fontFeatures: const [FontFeature.tabularFigures()],
                             color: palette.inkTertiary,
                           ),
                         ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 2),
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: CircleAvatar(
-                    radius: 3,
-                    backgroundColor: highlighted
-                        ? palette.accent
-                        : palette.inkTertiary,
+                const SizedBox(width: 1),
+                SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: Center(
+                    child: _TimelineNodeDot(
+                      highlighted: highlighted,
+                      ended: ended,
+                      accent: palette.accent,
+                      ringColor: tint.onCard,
+                      surface: palette.surface,
+                      muted: palette.inkTertiary,
+                    ),
                   ),
                 ),
               ],
@@ -309,61 +357,92 @@ class _CourseNode extends StatelessWidget {
                 blurSigma: 0,
                 tint: tint.onChip,
                 solidColor: tint.card,
-                radius: 16,
+                radius: 18,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
+                  horizontal: 14,
                   vertical: 8,
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (highlighted)
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: Container(
-                          key: ValueKey('today-now-course-${course.id}'),
-                          margin: const EdgeInsets.only(bottom: 6),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: palette.accentSoft,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            '进行中 · ${item.range!.$2}结束',
+                    SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        runSpacing: 4,
+                        children: [
+                          Text(
+                            course.name,
                             style: TextStyle(
-                              fontSize: 11,
-                              height: 1.3,
-                              color: palette.ink,
+                              fontSize: 16,
+                              height: 1.2,
+                              fontWeight: FontWeight.w700,
+                              color: tint.onCard,
                             ),
                           ),
-                        ),
-                      ),
-                    Text(
-                      course.name,
-                      style: TextStyle(
-                        fontSize: 16,
-                        height: 1.2,
-                        fontWeight: FontWeight.w700,
-                        color: tint.onCard,
+                          if (highlighted)
+                            DecoratedBox(
+                              key: ValueKey('today-now-course-${course.id}'),
+                              decoration: BoxDecoration(
+                                color: palette.accent,
+                                borderRadius: BorderRadius.circular(10),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: palette.accent.withValues(
+                                      alpha: 0.28,
+                                    ),
+                                    blurRadius: 6,
+                                    offset: const Offset(0, 2),
+                                  ),
+                                ],
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 3,
+                                ),
+                                child: Text(
+                                  '进行中 · ${item.range!.$2}结束',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    height: 1.2,
+                                    color: palette.onAccent,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 3),
                     Wrap(
                       spacing: 8,
                       children: [
-                        _Info(
+                        Text(
                           item.range == null
                               ? '时间未定'
                               : '${item.range!.$1} - ${item.range!.$2}',
-                          color: tint.onCard,
+                          style: TextStyle(
+                            fontSize: 12,
+                            height: 1.25,
+                            fontWeight: FontWeight.w600,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                            color: tint.onCard.withValues(alpha: 0.86),
+                          ),
                         ),
-                        _Info(sectionRangeLabel(course), color: tint.onCard),
+                        _Info(
+                          sectionRangeLabel(course),
+                          color: tint.onCard.withValues(alpha: 0.86),
+                        ),
                         if (!highlighted)
-                          _Info(item.status(nowMinute), color: tint.onCard),
+                          _Info(
+                            item.status(nowMinute),
+                            color: tint.onCard.withValues(alpha: 0.72),
+                          ),
                       ],
                     ),
                     if (course.classroom.isNotEmpty ||
@@ -372,20 +451,115 @@ class _CourseNode extends StatelessWidget {
                         spacing: 10,
                         children: [
                           if (course.classroom.isNotEmpty)
-                            _Info(course.classroom, color: tint.onCard),
+                            _IconInfo(
+                              icon: Icons.place_outlined,
+                              text: course.classroom,
+                              color: tint.onCard.withValues(alpha: 0.82),
+                            ),
                           if (course.teacher.isNotEmpty)
-                            _Info(course.teacher, color: tint.onCard),
+                            _IconInfo(
+                              icon: Icons.person_outline_rounded,
+                              text: course.teacher,
+                              color: tint.onCard.withValues(alpha: 0.82),
+                            ),
                         ],
                       ),
-                    _Info('第 ${course.weeks.join('、')} 周', color: tint.onCard),
+                    _Info(
+                      '第 ${course.weeks.join('、')} 周',
+                      color: tint.onCard.withValues(alpha: 0.68),
+                    ),
                     if (course.note.isNotEmpty)
-                      _Info(course.note, color: tint.onCard),
+                      _Info(
+                        course.note,
+                        color: tint.onCard.withValues(alpha: 0.68),
+                      ),
                   ],
                 ),
               ),
             ),
           ),
         ),
+      ],
+    );
+  }
+}
+
+class _TimelineNodeDot extends StatelessWidget {
+  const _TimelineNodeDot({
+    required this.highlighted,
+    required this.ended,
+    required this.accent,
+    required this.ringColor,
+    required this.surface,
+    required this.muted,
+  });
+
+  final bool highlighted;
+  final bool ended;
+  final Color accent;
+  final Color ringColor;
+  final Color surface;
+  final Color muted;
+
+  @override
+  Widget build(BuildContext context) {
+    if (highlighted) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: accent.withValues(alpha: 0.24),
+          shape: BoxShape.circle,
+        ),
+        child: SizedBox(
+          width: 14,
+          height: 14,
+          child: Center(
+            child: DecoratedBox(
+              decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+              child: const SizedBox(width: 7, height: 7),
+            ),
+          ),
+        ),
+      );
+    }
+    if (ended) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: muted.withValues(alpha: 0.45),
+          shape: BoxShape.circle,
+        ),
+        child: const SizedBox(width: 6, height: 6),
+      );
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: surface,
+        shape: BoxShape.circle,
+        border: Border.all(color: ringColor, width: 1.5),
+      ),
+      child: const SizedBox(width: 8, height: 8),
+    );
+  }
+}
+
+class _IconInfo extends StatelessWidget {
+  const _IconInfo({
+    required this.icon,
+    required this.text,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String text;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 12.5, color: color),
+        const SizedBox(width: 3),
+        Flexible(child: _Info(text, color: color)),
       ],
     );
   }

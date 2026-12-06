@@ -1,0 +1,63 @@
+{
+  "sourceUrl": "https://www.szpu.edu.cn/xs.htm",
+  "observedAt": "2026-10-12T06:19:20.284Z",
+  "httpCheckedAt": "2026-10-12T06:19:22.288Z",
+  "sourceTitle": "学生-深圳职业技术大学",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "教育教学",
+      "url": "https://www.szpu.edu.cn/jyjx1/rcpy.htm"
+    },
+    {
+      "label": "VPN",
+      "url": "https://vpn.szpu.edu.cn/"
+    },
+    {
+      "label": "全校课表（限校内访问）",
+      "url": "https://jwxt.szpu.edu.cn/jwapp/sys/kcbcxmdl/*default/index.do"
+    },
+    {
+      "label": "教务处",
+      "url": "https://jiaowc.szpu.edu.cn"
+    },
+    {
+      "label": "本科教务系统",
+      "url": "http://xbkjwxt.szpu.edu.cn"
+    },
+    {
+      "label": "专科教务系统",
+      "url": "https://jwxt.szpu.edu.cn/"
+    },
+    {
+      "label": "VPN登陆",
+      "url": "https://vpn.szpu.edu.cn/"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [
+    "公开页面提及校园网；具体适用入口须人工确认",
+    "公开页面提及VPN；具体适用入口须人工确认"
+  ],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "218.18.89.222",
+    "2001:250:3c03:401::de"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "深圳职业技术大学",
+  "pageSha256": "85c737b7acf8e3d9804774b7061b214701422b6d4f8b7be86db3adce94fc9fdb",
+  "directoryId": "moe:4144011113",
+  "name": "深圳职业技术大学",
+  "discoveryFileSource": "https://www.szpu.edu.cn/xs.htm",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

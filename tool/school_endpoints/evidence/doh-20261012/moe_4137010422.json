@@ -1,0 +1,116 @@
+{
+  "sourceUrl": "https://www.bkjx.sdu.edu.cn/",
+  "observedAt": "2026-10-12T06:18:39.056Z",
+  "httpCheckedAt": "2026-10-12T06:18:41.056Z",
+  "sourceTitle": "山东大学本科生院",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "教学基本情况",
+      "url": "https://www.bkjx.sdu.edu.cn/xxgk/jxjbqk.htm"
+    },
+    {
+      "label": "教学建设与改革",
+      "url": "https://www.bkjx.sdu.edu.cn/xxgk/jxjsygg.htm"
+    },
+    {
+      "label": "教学质量保障体系",
+      "url": "https://www.bkjx.sdu.edu.cn/xxgk/jxzlbztx.htm"
+    },
+    {
+      "label": "本科教学质量年度报告",
+      "url": "https://www.bkjx.sdu.edu.cn/xxgk/bkjxzlndbg.htm"
+    },
+    {
+      "label": "智慧教学服务平台",
+      "url": "https://bkzhjx.wh.sdu.edu.cn/"
+    },
+    {
+      "label": "教学工作规范",
+      "url": "https://www.bkjx.sdu.edu.cn/wuerji_jsfw.jsp?urltype=tree.TreeTempUrl&wbtreeid=1042"
+    },
+    {
+      "label": "教学事务服务",
+      "url": "https://www.bkjx.sdu.edu.cn/jsfw.jsp?urltype=tree.TreeTempUrl&wbtreeid=1044"
+    },
+    {
+      "label": "教学建设项目",
+      "url": "https://www.bkjx.sdu.edu.cn/index/jsfw/jxjsxm.htm"
+    },
+    {
+      "label": "教学服务",
+      "url": "https://www.bkjx.sdu.edu.cn/sanji_list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1053"
+    },
+    {
+      "label": "教学文件",
+      "url": "https://www.bkjx.sdu.edu.cn/index/jxfw/jxwj/gjfg.htm"
+    },
+    {
+      "label": "一等奖+2！山东大学在第八届全国高校青年教师教学竞赛实现历史性突破 2026.08.29",
+      "url": "https://cfd.sdu.edu.cn/info/1056/2112.htm"
+    },
+    {
+      "label": "计算机学院学子在2026年全国大学生计算机系统能力大赛中取得佳绩 2026.08.28",
+      "url": "https://www.cs.sdu.edu.cn/info/1055/6890.htm"
+    },
+    {
+      "label": "山大协办“融合创新、AI赋能高校课程教材建设（物理）”交流会 2026.06.18",
+      "url": "https://www.view.sdu.edu.cn/info/2077/212939.htm"
+    },
+    {
+      "label": "山大联合主办全国首届生物医药数据科学专业建设暨教材编写与教学标准编制研讨会 2026.06.18",
+      "url": "https://www.view.sdu.edu.cn/info/2077/212936.htm"
+    },
+    {
+      "label": "我们毕业了！山东大学2026年本科生毕业典礼现场直击！",
+      "url": "https://mp.weixin.qq.com/s/QGdPxEZD1tEJgPADNScPfQ"
+    },
+    {
+      "label": "泰山学堂举办2026届本科生毕业典礼暨荣誉学院证书授予仪式",
+      "url": "https://www.bkjx.sdu.edu.cn/info/1363/38101.htm"
+    },
+    {
+      "label": "山东大学召开2025年度本科教育教学研讨会 ——山东大学本科生院",
+      "url": "https://mp.weixin.qq.com/s/Zc3TjKDpPBacqAL5tnCo_g"
+    },
+    {
+      "label": "教学改革与研究项目管理系统",
+      "url": "http://jxyj.sdu.edu.cn/"
+    },
+    {
+      "label": "教学促进与教师发展中心",
+      "url": "http://www.cfd.sdu.edu.cn"
+    },
+    {
+      "label": "精品课程",
+      "url": "https://www.bkjx.sdu.edu.cn/"
+    },
+    {
+      "label": "教学成果",
+      "url": "http://www.jxcg.sdu.edu.cn/default.site"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "202.194.15.159",
+    "2001:da8:7000:15:202:194:15:159"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "山东大学",
+  "pageSha256": "2710c6bdcbe9097d6bcb38798db35402e32f22e93bc82a995be85dc26a6ee5b3",
+  "directoryId": "moe:4137010422",
+  "name": "山东大学",
+  "discoveryFileSource": "https://www.bkjx.sdu.edu.cn/",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

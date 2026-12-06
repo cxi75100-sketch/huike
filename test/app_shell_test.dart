@@ -1,4 +1,9 @@
 import 'package:drift/native.dart';
+
+import 'dart:io';
+
+import 'package:huike_timetable/features/schools/services/school_directory.dart';
+import 'package:huike_timetable/features/schools/services/school_endpoint_directory.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,6 +37,14 @@ void main() {
       overrides: [
         databaseProvider.overrideWithValue(db),
         adapterCatalogProvider.overrideWith((ref) async => testCatalog),
+        schoolDirectoryProvider.overrideWith(
+          (ref) async => SchoolDirectory.decode(
+            File(schoolDirectoryAsset).readAsStringSync(),
+          ),
+        ),
+        schoolEndpointDirectoryProvider.overrideWith(
+          (ref) async => SchoolEndpointDirectory([], directoryIds: {}),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -58,14 +71,20 @@ void main() {
     expect(find.text('还没有课程'), findsOneWidget);
     await tester.tap(find.text('导入课表'));
     await tester.pumpAndSettle();
-    expect(find.text('准备导入课表'), findsOneWidget);
-    expect(find.widgetWithText(TextField, '学校名称（必填）'), findsOneWidget);
+    expect(find.text('选择学校'), findsOneWidget);
+    expect(find.text('南昌工学院'), findsNothing);
+    expect(find.text('其他学校'), findsNothing);
+    expect(find.textContaining('教务系统类型不用选'), findsNothing);
+    expect(find.textContaining('开学周一是一切'), findsNothing);
+    expect(find.widgetWithText(TextField, '学校名称（必填）'), findsNothing);
     expect(await db.select(db.schools).get(), isEmpty);
   });
 
   testWidgets('创建学校与学期后进入课表首页', (tester) async {
     final container = await pumpApp(tester);
     container.read(appRouterProvider).push('/onboarding');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('找不到我的学校？手动添加'));
     await tester.pumpAndSettle();
 
     // 走真实交互：填名称 → 点底部 CTA。
@@ -80,6 +99,7 @@ void main() {
     expect(find.byTooltip('今日课程'), findsOneWidget);
     expect(find.text('整周'), findsNothing);
     expect(find.byKey(const ValueKey('weekly-grid')), findsOneWidget);
+    expect(find.text('测试大学'), findsNothing);
     expect(
       find.byWidgetPredicate(
         (widget) => widget is Semantics && widget.properties.label == '打开添加菜单',
@@ -95,6 +115,8 @@ void main() {
   testWidgets('首次导入建校后继续导入，返回仍可浏览首页', (tester) async {
     final container = await pumpApp(tester);
     await tester.tap(find.text('导入课表'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('找不到我的学校？手动添加'));
     await tester.pumpAndSettle();
     await tester.enterText(find.widgetWithText(TextField, '学校名称（必填）'), '合成大学');
     await tester.tap(find.text('创建学校'));
@@ -113,7 +135,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('导入时切换与新增学校保留原档案并更新网址', (tester) async {
+  testWidgets('搜索入口保留历史档案且不会自动新增学校', (tester) async {
     final repository = SchoolRepository(db);
     final first = await repository.createSchool(
       displayName: '合成甲大学',
@@ -121,53 +143,41 @@ void main() {
       loginUrl: 'https://first.example.edu.cn',
       confirmedHosts: const [],
     );
-    final second = await repository.createSchool(
+    await repository.createSchool(
       displayName: '合成乙大学',
       adapterId: '',
       loginUrl: 'https://second.example.edu.cn',
       confirmedHosts: const [],
     );
-    await repository.setActiveSchool(first.id);
+    // 历史档案未记录active ID也直接复用，不让用户再建一个。
     final container = await pumpApp(tester);
+    expect(container.read(activeSchoolProvider)?.id, first.id);
     container.read(appRouterProvider).push('/import');
     await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, '已保存的学校'));
+    await tester.pumpAndSettle();
+    expect(find.text('更换学校'), findsNothing);
     expect(
       find.widgetWithText(TextField, 'https://first.example.edu.cn'),
       findsOneWidget,
     );
-    await tester.tap(find.text('更换学校'));
+    container.read(appRouterProvider).pop();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('合成乙大学'));
+    container.read(appRouterProvider).push('/settings');
     await tester.pumpAndSettle();
-    expect(container.read(activeSchoolIdProvider).value, second.id);
-    expect(
-      container.read(appRouterProvider).routerDelegate.state.uri.path,
-      '/import',
-    );
-    expect(
-      find.widgetWithText(TextField, 'https://second.example.edu.cn'),
-      findsOneWidget,
-    );
-    await tester.tap(find.text('更换学校'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('添加学校'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.widgetWithText(TextField, '学校名称（必填）'), '合成丙大学');
-    await tester.tap(find.text('创建学校'));
+    expect(find.text('学校管理、切换与导入配置'), findsNothing);
+    expect(find.text('合成甲大学'), findsNothing);
+    expect(find.text('学期设置'), findsOneWidget);
+    container.read(appRouterProvider).push('/settings/schools');
     await tester.pumpAndSettle();
     expect(
       container.read(appRouterProvider).routerDelegate.state.uri.path,
       '/import',
     );
-    expect(find.text('合成丙大学'), findsOneWidget);
-    expect(find.text('确认并进入教务登录'), findsOneWidget);
-    expect(await db.select(db.schools).get(), hasLength(3));
-    expect(
-      (await db.select(db.schools).get())
-          .firstWhere((s) => s.id == first.id)
-          .loginUrl,
-      'https://first.example.edu.cn',
-    );
+    container.read(appRouterProvider).push('/onboarding?add=1');
+    await tester.pumpAndSettle();
+    expect(find.text('创建学校'), findsNothing);
+    expect(await db.select(db.schools).get(), hasLength(2));
     expect(tester.takeException(), isNull);
   });
 

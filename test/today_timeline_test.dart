@@ -98,6 +98,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.textContaining('间隔 '), findsNothing);
   }
 
   Rect card(WidgetTester tester, String id) =>

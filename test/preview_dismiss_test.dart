@@ -206,7 +206,7 @@ void main() {
 
     await tester.tap(find.byTooltip('设置').first);
     await tester.pumpAndSettle();
-    expect(find.text('当前学校'), findsOneWidget);
+    expect(find.text('设置'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 

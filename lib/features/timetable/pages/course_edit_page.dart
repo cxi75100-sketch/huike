@@ -95,21 +95,28 @@ class _CourseEditPageState extends ConsumerState<CourseEditPage> {
       _endSection = existing.endSection;
     }
 
-    return Scaffold(
-      backgroundColor: palette.background,
-      appBar: AppBar(
-        title: Text(
-          existing == null
-              ? widget.isEvent
-                    ? '添加事件'
-                    : '新增课程'
-              : '编辑课程',
+    return AmbientBackdrop(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          title: Text(
+            existing == null
+                ? widget.isEvent
+                      ? '添加事件'
+                      : '新增课程'
+                : '编辑课程',
+          ),
         ),
-      ),
-      body: AmbientBackdrop(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-          children: [
+        body: Builder(
+          builder: (bodyContext) => ListView(
+            padding: EdgeInsets.fromLTRB(
+              20,
+              MediaQuery.paddingOf(bodyContext).top + 8,
+              20,
+              32,
+            ),
+            children: [
             GlassTextField(
               controller: _nameController,
               decoration: const InputDecoration(labelText: '课程名（必填）'),
@@ -212,10 +219,11 @@ class _CourseEditPageState extends ConsumerState<CourseEditPage> {
                 shape: GlassButtonShape.rounded,
                 size: 48,
                 tapTarget: GlassMetrics.minimumTarget,
-                tint: palette.accent.withValues(alpha: 0.14),
-                depth: 0.45,
+                tint: palette.accent.withValues(alpha: 0.16),
+                depth: 0.35,
+                blurSigma: 0,
                 labelStyle: TextStyle(
-                  fontSize: 15,
+                  fontSize: 15.5,
                   fontWeight: FontWeight.w700,
                   color: palette.accent,
                 ),
@@ -224,6 +232,7 @@ class _CourseEditPageState extends ConsumerState<CourseEditPage> {
           ),
         ),
       ),
+    ),
     );
   }
 

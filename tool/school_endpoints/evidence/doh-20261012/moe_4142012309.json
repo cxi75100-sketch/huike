@@ -1,0 +1,115 @@
+{
+  "sourceUrl": "https://jwc.wsyu.edu.cn/",
+  "observedAt": "2026-10-12T06:19:05.290Z",
+  "httpCheckedAt": "2026-10-12T06:19:10.823Z",
+  "sourceTitle": "武昌首义学院教务处",
+  "publishedAt": null,
+  "links": [
+    {
+      "label": "教务处",
+      "url": "https://jwc.wsyu.edu.cn/main.htm"
+    },
+    {
+      "label": "教学建设",
+      "url": "https://jwc.wsyu.edu.cn/59/list.htm"
+    },
+    {
+      "label": "课程建设",
+      "url": "https://jwc.wsyu.edu.cn/74/list.htm"
+    },
+    {
+      "label": "教学成果",
+      "url": "https://jwc.wsyu.edu.cn/76/list.htm"
+    },
+    {
+      "label": "教务管理",
+      "url": "https://jwc.wsyu.edu.cn/61/list.htm"
+    },
+    {
+      "label": "教学运行",
+      "url": "https://jwc.wsyu.edu.cn/80/list.htm"
+    },
+    {
+      "label": "选课管理",
+      "url": "https://jwc.wsyu.edu.cn/81/list.htm"
+    },
+    {
+      "label": "课程考试",
+      "url": "https://jwc.wsyu.edu.cn/82/list.htm"
+    },
+    {
+      "label": "实践教学",
+      "url": "https://jwc.wsyu.edu.cn/63/list.htm"
+    },
+    {
+      "label": "教学检查",
+      "url": "https://jwc.wsyu.edu.cn/87/list.htm"
+    },
+    {
+      "label": "教学质量",
+      "url": "https://jwc.wsyu.edu.cn/88/list.htm"
+    },
+    {
+      "label": "教学竞赛",
+      "url": "https://jwc.wsyu.edu.cn/89/list.htm"
+    },
+    {
+      "label": "共建课程",
+      "url": "https://jwc.wsyu.edu.cn/92/list.htm"
+    },
+    {
+      "label": "学校再添3门国家级一流本科课程",
+      "url": "https://jwc.wsyu.edu.cn/2025/1229/c105a129495/page.htm"
+    },
+    {
+      "label": "教学改革项目一览表",
+      "url": "https://jwc.wsyu.edu.cn/2023/0301/c59a4319/page.htm"
+    },
+    {
+      "label": "课程建设成果一览表",
+      "url": "https://jwc.wsyu.edu.cn/2023/0303/c59a4459/page.htm"
+    },
+    {
+      "label": "教学成果奖项目一览表",
+      "url": "https://jwc.wsyu.edu.cn/2023/0303/c59a4289/page.htm"
+    },
+    {
+      "label": "教务管理信息系统 专题",
+      "url": "http://syjw.wsyu.edu.cn/xtgl/login_slogin.html"
+    },
+    {
+      "label": "网络教学管理平台 专题",
+      "url": "https://wsyu.fanya.chaoxing.com/portal"
+    },
+    {
+      "label": "教务处网站（旧版）",
+      "url": "http://jwc1.wsyu.edu.cn/"
+    },
+    {
+      "label": "教育部高等教育教学评估中心",
+      "url": "http://www.heec.edu.cn/index.jsp"
+    }
+  ],
+  "network": "source_page_200",
+  "status": "insufficient_evidence",
+  "reason": "manual_review_required",
+  "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+  "accessNotes": [],
+  "targetsFetched": false,
+  "redirectsFollowed": false,
+  "login": "unverified",
+  "protocol": "unverified",
+  "import": "unverified",
+  "dnsMode": "doh",
+  "dnsPublicAddresses": [
+    "219.140.64.139"
+  ],
+  "httpStatus": 200,
+  "identityMatched": true,
+  "schoolIdentityLiteral": "武昌首义学院",
+  "pageSha256": "278e41825612187a724e55de707e4f190cbf2c2396390c08bed3e352977bfa55",
+  "directoryId": "moe:4142012309",
+  "name": "武昌首义学院",
+  "discoveryFileSource": "https://jwc.wsyu.edu.cn/",
+  "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+}

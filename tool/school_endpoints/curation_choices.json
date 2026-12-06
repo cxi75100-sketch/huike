@@ -1,0 +1,21 @@
+{
+  "reviewer": "Codex DATA-02 public source evidence review",
+  "scope": "Explicit exact-link decisions after full source retrieval; not search snippets or URL guesses; independent audit required before delivery.",
+  "choices": [
+    {"name":"中国药科大学","slot":"cpu:academic:current-sso","label":"课表查询","url":"https://jwxt.cpu.edu.cn/jsxsd/sso.jsp","title":"教师/学生空间登录入口","notes":["官方课表查询/选课导航入口；与既有入口分别保留"]},
+    {"name":"北京大学","slot":"academic:selection","label":"选课系统","url":"http://elective.pku.edu.cn","notes":["明文 HTTP；本科选课入口"]},
+    {"name":"中国传媒大学","slot":"academic:undergraduate","label":"本科教务管理系统","url":"https://bkjw.cuc.edu.cn","title":"常用业务平台","notes":["本科教务系统；不与通用门户或独立选课入口混用"]},
+    {"name":"常州大学","slot":"academic:main","label":"教务管理系统","url":"http://jwcas.cczu.edu.cn","notes":["明文 HTTP；校外登录方式请参阅官方说明，尚未实测"],"accessEvidence":"tool/school_endpoints/evidence/followup-20261012/moe_4132010292.json"},
+    {"name":"达州职业技术学院","slot":"academic:main","label":"教务系统","url":"http://jwmis.dzvtc.edu.cn/web/web/web/index","title":"部门首页 - 教务处","notes":["明文 HTTP；高职专科教务入口"]},
+    {"name":"中国石油大学（华东）","slot":"academic:main","label":"教务系统","url":"https://jwxt.upc.edu.cn/sso.jsp","title":"教务处","notes":["校方教务处发布的教务系统入口"]},
+    {"name":"大连理工大学","slot":"academic:student","label":"学生选课入口","url":"http://jxgl.dlut.edu.cn/student/ucas-sso/login","notes":["明文 HTTP；学生入口，不收录教师端"]},
+    {"name":"吉林大学","slot":"academic:cas","label":"教务管理系统","url":"https://cas.jlu.edu.cn/tpass/login?service=https%3A%2F%2Fiedu.jlu.edu.cn%2Fjwapp%2Fsys%2Femaphome%2Fportal%2Findex.do","notes":["官方教务系统统一身份认证入口；不改写 service 参数"]},
+    {"name":"武昌首义学院","slot":"academic:main","label":"教务管理信息系统 专题","url":"http://syjw.wsyu.edu.cn/xtgl/login_slogin.html","title":"教务处","notes":["明文 HTTP；民办本科教务系统"]},
+    {"name":"江西财经大学","slot":"academic:undergraduate","label":"本科教务系统","url":"https://jwxt.jxufe.edu.cn/jxcjcaslogin","notes":["本科教务系统；单独选课平台另列"]},
+    {"name":"江西财经大学","slot":"academic:selection","label":"选课平台","url":"http://xk.jxufe.edu.cn/","notes":["明文 HTTP；选课平台，不自动替代本科教务系统"]},
+    {"name":"深圳职业技术大学","slot":"academic:undergraduate","label":"本科教务系统","url":"http://xbkjwxt.szpu.edu.cn","notes":["明文 HTTP；本科系统，须按本人层次选择"]},
+    {"name":"深圳职业技术大学","slot":"academic:vocational","label":"专科教务系统","url":"https://jwxt.szpu.edu.cn/","notes":["专科系统，须按本人层次选择；全校课表的校内限制不扩大到本入口"]},
+    {"name":"西安交通大学","slot":"academic:main","label":"本科教务系统","url":"https://jwxt.xjtu.edu.cn","notes":["本科教务系统；与选课系统分别列出"]},
+    {"name":"西安交通大学","slot":"academic:selection","label":"选课系统","url":"http://xkfw.xjtu.edu.cn/","notes":["明文 HTTP；选课系统"]}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "北京大学": {"aliases": ["北大"], "source": "https://news.pku.edu.cn/xwzh/129-288462.htm"},
+  "重庆大学": {"aliases": ["重大"], "source": "https://xswyh.cqu.edu.cn/info/1083/1442.htm"},
+  "厦门大学": {"aliases": ["厦大"], "source": "https://www.xmu.edu.cn/sdgl/smdxzc.htm"},
+  "长安大学": {"aliases": ["长大"], "source": "https://fzgh.chd.edu.cn/info/1113/2379.htm"}
+}

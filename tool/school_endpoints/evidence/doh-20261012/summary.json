@@ -1,0 +1,2167 @@
+{
+  "finishedAt": "2026-10-12T06:19:46.923Z",
+  "dnsMode": "doh",
+  "count": 25,
+  "networkCounts": {
+    "source_page_200": 18,
+    "http_error": 3,
+    "timeout": 3,
+    "redirect_not_followed": 1
+  },
+  "productionApproval": false,
+  "results": [
+    {
+      "sourceUrl": "https://jwc.cpu.edu.cn/4c/ca/c841a85194/page.htm",
+      "observedAt": "2026-10-12T06:17:55.729Z",
+      "httpCheckedAt": "2026-10-12T06:17:57.793Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "课表查询",
+          "url": "https://jwxt.cpu.edu.cn/jsxsd/sso.jsp"
+        },
+        {
+          "label": "实验教学管理系统",
+          "url": "http://sjjxpt.cpu.edu.cn/"
+        },
+        {
+          "label": "网上选课",
+          "url": "https://jwxt.cpu.edu.cn/jsxsd/sso.jsp"
+        },
+        {
+          "label": "教务管理系统",
+          "url": "http://jwxt.cpu.edu.cn/sso.jsp"
+        },
+        {
+          "label": "教学运行",
+          "url": "https://jwc.cpu.edu.cn/jxyx/list.htm"
+        },
+        {
+          "label": "实践教学",
+          "url": "https://jwc.cpu.edu.cn/sjjx/list.htm"
+        },
+        {
+          "label": "教学研究",
+          "url": "https://jwc.cpu.edu.cn/jxyj/list.htm"
+        },
+        {
+          "label": "教学运行",
+          "url": "https://jwc.cpu.edu.cn/843/list.htm"
+        },
+        {
+          "label": "课程管理",
+          "url": "https://jwc.cpu.edu.cn/kcgl/list.htm"
+        },
+        {
+          "label": "教学研究",
+          "url": "https://jwc.cpu.edu.cn/845/list.htm"
+        },
+        {
+          "label": "课程建设",
+          "url": "https://jwc.cpu.edu.cn/936/list.htm"
+        },
+        {
+          "label": "教学成果",
+          "url": "https://jwc.cpu.edu.cn/937/list.htm"
+        },
+        {
+          "label": "教学研究",
+          "url": "https://jwc.cpu.edu.cn/915/list.htm"
+        },
+        {
+          "label": "教学计划",
+          "url": "https://jwc.cpu.edu.cn/jxyl/list.htm"
+        },
+        {
+          "label": "教学检查",
+          "url": "https://jwc.cpu.edu.cn/jxjc/list.htm"
+        },
+        {
+          "label": "教学督导",
+          "url": "https://jwc.cpu.edu.cn/944/list.htm"
+        },
+        {
+          "label": "教学信息员",
+          "url": "https://jwc.cpu.edu.cn/945/list.htm"
+        },
+        {
+          "label": "课程管理",
+          "url": "https://jwc.cpu.edu.cn/928/list.htm"
+        },
+        {
+          "label": "教学研究",
+          "url": "https://jwc.cpu.edu.cn/932/list.htm"
+        },
+        {
+          "label": "新版教务平台登录",
+          "url": "http://jsxsd.cpu.edu.cn/zgykdx/tyrz.jsp"
+        },
+        {
+          "label": "无统一认证账号登陆入口",
+          "url": "http://jsxsd.cpu.edu.cn/zgykdx/"
+        },
+        {
+          "label": "药学类专业教学指导委员会",
+          "url": "http://jzw.cpu.edu.cn/"
+        },
+        {
+          "label": "爱课程网校园端",
+          "url": "https://www.icourses.cn/schoolDetail/CPU"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "202.119.189.80",
+        "2001:da8:1030:4::ca77:bd50"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "中国药科大学",
+      "pageSha256": "ed0fe88448e5ea6c5323440f956305e677da02482b12811952ccdf913b8529a9",
+      "directoryId": "moe:4132010316",
+      "name": "中国药科大学",
+      "discoveryFileSource": "https://jwc.cpu.edu.cn/4c/ca/c841a85194/page.htm",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.swjtu.edu.cn/service/login.jsp",
+      "observedAt": "2026-10-12T06:17:59.404Z",
+      "httpCheckedAt": "2026-10-12T06:18:01.406Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [],
+      "network": "http_error",
+      "status": "source_unreachable",
+      "reason": "http_403",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "180.85.35.23",
+        "2001:da8:6005:6:b455:2317::"
+      ],
+      "httpStatus": 403,
+      "directoryId": "moe:4151010613",
+      "name": "西南交通大学",
+      "discoveryFileSource": "https://jwc.swjtu.edu.cn/service/login.jsp",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.wzvtc.cn/",
+      "observedAt": "2026-10-12T06:18:02.872Z",
+      "httpCheckedAt": "2026-10-12T06:18:04.875Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "教学建设研究",
+          "url": "https://jwc.wzvtc.cn/jxjsyj/list.htm"
+        },
+        {
+          "label": "教务管理",
+          "url": "https://jwc.wzvtc.cn/jwgl_456851/list.htm"
+        },
+        {
+          "label": "在线课程教学信息化平台",
+          "url": "https://wzvtc.mh.chaoxing.com"
+        },
+        {
+          "label": "教务系统登入",
+          "url": "https://jwc.wzvtc.cn/jwxtdl/list.htm"
+        },
+        {
+          "label": "关于开展2025年宏志助航计划线上课程建设课题申报工作的通知",
+          "url": "https://jwc.wzvtc.cn/2025/1105/c456837a3127351/page.htm"
+        },
+        {
+          "label": "关于开展2025年度学校教学建设与教学改革研究项目立项申报工作的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456837a2884371/page.htm"
+        },
+        {
+          "label": "关于开展2023-2024学年学校教学建设与教学改革研究项目立项申报的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456837a2895139/page.htm"
+        },
+        {
+          "label": "关于申报2024年校优秀教学成果奖的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456837a2895381/page.htm"
+        },
+        {
+          "label": "关于组织申报第二批市级“高等职业院校教师教学创新团队”的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456837a2895475/page.htm"
+        },
+        {
+          "label": "关于开展2022-2023学年学校教学建设与教学改革研究项目立项申报的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456837a2895605/page.htm"
+        },
+        {
+          "label": "关于开展学校职业教育在线精品课程立项认定工作的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456837a2895739/page.htm"
+        },
+        {
+          "label": "关于开展2021-2022学年学校教学建设与教学改革研究项目立项申报的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456837a2896049/page.htm"
+        },
+        {
+          "label": "关于组织申报首批市级“高等职业院校教师教学创新团队”的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456837a2896561/page.htm"
+        },
+        {
+          "label": "关于开展2020-2021学年学校教学建设与教学改革研究项目立项申报的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456837a2896465/page.htm"
+        },
+        {
+          "label": "关于组织开展浙江省高等教育“十三五”第一批教学改革研究项目 结题验收工作的通知",
+          "url": "https://jwc.wzvtc.cn/2020/1026/c456837a546751/page.htm"
+        },
+        {
+          "label": "关于组织开展2020浙江省高职院校“互联网+教学”优秀案例评选的通知",
+          "url": "https://jwc.wzvtc.cn/2020/0923/c456837a546643/page.htm"
+        },
+        {
+          "label": "关于各系部（二级学院）组织在线教学总结的通知",
+          "url": "https://jwc.wzvtc.cn/2020/0707/c456837a546585/page.htm"
+        },
+        {
+          "label": "关于做好2025/2026学年第二学期公共任选课开课申报和教学安排工作的通知",
+          "url": "https://jwc.wzvtc.cn/2025/1105/c456851a3127717/page.htm"
+        },
+        {
+          "label": "关于做好2025级新生网上选课的通知",
+          "url": "https://jwc.wzvtc.cn/2025/1105/c456851a3127877/page.htm"
+        },
+        {
+          "label": "关于做好2025/2026学年第一学期公共任选课开课申报和教学安排工作的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456851a2897023/page.htm"
+        },
+        {
+          "label": "关于做好2024/2025学年第二学期公共任选课开课申报和教学安排工作的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456851a2897031/page.htm"
+        },
+        {
+          "label": "关于做好2024级新生网上选课的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456851a2896579/page.htm"
+        },
+        {
+          "label": "关于做好2024/2025学年第一学期公共任选课开课申报和教学安排工作的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456851a2897039/page.htm"
+        },
+        {
+          "label": "关于做好2023/2024学年第二学期公共任选课开课申报和教学安排工作的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456851a2897047/page.htm"
+        },
+        {
+          "label": "关于做好2023级新生网上选课的通知",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c456851a2896595/page.htm"
+        },
+        {
+          "label": "教学与办公设备调拨办理流程(2014)",
+          "url": "https://jwc.wzvtc.cn/2014/0923/c456893a537697/page.htm"
+        },
+        {
+          "label": "温州职业技术学院大数据实训教学平台项目的成交结果公告",
+          "url": "https://jwc.wzvtc.cn/2018/1010/c456907a547127/page.htm"
+        },
+        {
+          "label": "温州职业技术学院大数据实训教学平台项目的竞争性磋商公告",
+          "url": "https://jwc.wzvtc.cn/2018/0928/c456907a547023/page.htm"
+        },
+        {
+          "label": "温州职业技术学院成教学院校园监控改造项目的成交结果公告",
+          "url": "https://jwc.wzvtc.cn/2018/0919/c456907a546965/page.htm"
+        },
+        {
+          "label": "温州职业技术学院成教学院校园监控改造项目的更正公告",
+          "url": "https://jwc.wzvtc.cn/2018/0911/c456907a546937/page.htm"
+        },
+        {
+          "label": "温州职业技术学院成教学院校园监控改造项目的竞争性磋商公告",
+          "url": "https://jwc.wzvtc.cn/2018/0907/c456907a546851/page.htm"
+        },
+        {
+          "label": "关于开展2025年度教学专项调查的通知    06-06",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c550679a2895031/page.htm"
+        },
+        {
+          "label": "关于开展2024年度教学专项调查的通知    09-06",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c550679a2895101/page.htm"
+        },
+        {
+          "label": "关于开展2023年度教学专项调查的通知    09-18",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c550679a2895421/page.htm"
+        },
+        {
+          "label": "关于开展2022年度教学专项调查的通知    10-11",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c550679a2895905/page.htm"
+        },
+        {
+          "label": "关于开展2021年度教学专项调查的通知    10-20",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c550679a2896249/page.htm"
+        },
+        {
+          "label": "关于开展课程诊断与改进工作的通知    11-04",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c550679a2896881/page.htm"
+        },
+        {
+          "label": "关于开展2020年教学专项调查的通知    10-23",
+          "url": "https://jwc.wzvtc.cn/2025/0727/c550679a2896743/page.htm"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "218.75.26.34",
+        "2001:da8:e033::24"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "温州职业技术大学",
+      "pageSha256": "8515dee785086a037d4958aa824e0805e68ba68ab246aa2420f006625f8ef94f",
+      "directoryId": "moe:4133010864",
+      "name": "温州职业技术大学",
+      "discoveryFileSource": "https://jwc.wzvtc.cn/",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://www.scpu.edu.cn/jwx/info/1093/4231.htm",
+      "observedAt": "2026-10-12T06:18:09.452Z",
+      "httpCheckedAt": "2026-10-12T06:18:11.514Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [],
+      "network": "timeout",
+      "status": "source_unreachable",
+      "reason": "bounded_timeout",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "218.6.165.8",
+        "240e:699:8e01::8"
+      ],
+      "directoryId": "moe:4151012763",
+      "name": "四川工程职业技术大学",
+      "discoveryFileSource": "https://www.scpu.edu.cn/jwx/info/1093/4231.htm",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.dzvtc.edu.cn/",
+      "observedAt": "2026-10-12T06:18:16.543Z",
+      "httpCheckedAt": "2026-10-12T06:18:18.539Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "教学管理",
+          "url": "http://jwc.dzvtc.edu.cn/jiaowu3"
+        },
+        {
+          "label": "实践教学",
+          "url": "http://jwc.dzvtc.edu.cn/jiaowu4"
+        },
+        {
+          "label": "教学改革",
+          "url": "http://jwc.dzvtc.edu.cn/jiaowu5"
+        },
+        {
+          "label": "教学资源系统 简单 快捷 整合",
+          "url": "http://jwc.dzvtc.edu.cn/jxzyxt"
+        },
+        {
+          "label": "教务管理系统 快速解决学校教务教学管理",
+          "url": "http://jwmis.dzvtc.edu.cn/web/web/web/index"
+        },
+        {
+          "label": "教务支部开展2026年5.10廉洁文化宣传月系列活动",
+          "url": "http://jwc.dzvtc.edu.cn/jiaowu10/-/articles/2390318.shtml"
+        },
+        {
+          "label": "学校开展教学成果奖申报专题培训",
+          "url": "http://jwc.dzvtc.edu.cn/jiaowu5/-/articles/2411063.shtml"
+        },
+        {
+          "label": "四川省临床医学教师教学创新团队 组织开展前沿医学专题培训",
+          "url": "http://jwc.dzvtc.edu.cn/jiaowu3/-/articles/2356426.shtml"
+        },
+        {
+          "label": "教务系统",
+          "url": "http://jwmis.dzvtc.edu.cn/web/web/web/index"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "121.48.19.5",
+        "218.89.142.239",
+        "221.182.61.98",
+        "2001:250:201d:8::100",
+        "2409:8762:6905::2"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "达州职业技术学院",
+      "pageSha256": "50ac72f49237453f604cacdd83fe323e93d1e7145e87f3c73947a4f36e5af7c0",
+      "directoryId": "moe:4151012767",
+      "name": "达州职业技术学院",
+      "discoveryFileSource": "https://jwc.dzvtc.edu.cn/",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://www.sjzc.edu.cn/jwc/index.html",
+      "observedAt": "2026-10-12T06:18:20.402Z",
+      "httpCheckedAt": "2026-10-12T06:18:22.417Z",
+      "sourceTitle": "石家庄学院教务处",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "教务概况",
+          "url": "https://www.sjzc.edu.cn/jwc/columns/8e81c913-9679-4f3c-9403-6ec531d02669/index.html"
+        },
+        {
+          "label": "教务管理",
+          "url": "https://www.sjzc.edu.cn/jwc/columns/4d6f93d5-b704-4aad-9e33-a59399359a8d/index.html"
+        },
+        {
+          "label": "教学建设",
+          "url": "https://www.sjzc.edu.cn/jwc/columns/ddd3c803-1ca3-4adf-af8c-bb46b5e61cad/index.html"
+        },
+        {
+          "label": "实践教学",
+          "url": "https://www.sjzc.edu.cn/jwc/columns/9ec47883-c051-4b69-abec-5d7e83c7a3ff/index.html"
+        },
+        {
+          "label": "教学质量",
+          "url": "https://www.sjzc.edu.cn/jwc/columns/fd43d56a-bc14-4666-a26c-1264b58c6f23/index.html"
+        },
+        {
+          "label": "AI赋能课堂变革智慧课程建设汇报...",
+          "url": "https://www.sjzc.edu.cn/jwc/columns/e2d27322-dd72-4fd4-bbc3-4150be10bb7a/202609/18/bcd46cd6-702e-4176-8801-4ae762b1553d.html"
+        },
+        {
+          "label": "校领导深入教学一线检查“开学第一...",
+          "url": "https://www.sjzc.edu.cn/jwc/columns/e2d27322-dd72-4fd4-bbc3-4150be10bb7a/202609/14/b1557f00-8519-4936-86cd-3c4bd55e2853.html"
+        },
+        {
+          "label": "我校6门课程获批河北省第三批一流...",
+          "url": "https://www.sjzc.edu.cn/jwc/columns/e2d27322-dd72-4fd4-bbc3-4150be10bb7a/202607/20/090f3096-de37-40ee-b6b1-eb677f1d7dda.html"
+        },
+        {
+          "label": "我校开展新入职教师教学达标考核工...",
+          "url": "https://www.sjzc.edu.cn/jwc/columns/e2d27322-dd72-4fd4-bbc3-4150be10bb7a/202606/23/847ccabc-fdd9-452c-b532-ac7b2c0821ea.html"
+        },
+        {
+          "label": "关于评选2025-2026学年度教学优秀...",
+          "url": "https://www.sjzc.edu.cn/jwc/columns/2ec23758-57dc-4452-85ac-9bc45631a082/202609/21/29f751c5-44e0-45be-b20f-3ed8b8bcbe18.html"
+        },
+        {
+          "label": "教务管理系统",
+          "url": "https://www.sjzc.edu.cn/jwc/columns/e63aa492-6d5b-45d3-9f9c-9fc4ac49471a/202211/02/d10cf404-f5d8-4f17-a225-cce7f8503a83.html"
+        },
+        {
+          "label": "智慧教学平台",
+          "url": "http://sjzxy.portal.chaoxing.com/"
+        },
+        {
+          "label": "大学生毕业设计（论文）管理系统",
+          "url": "https://vgms.fanyu.com/"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "120.211.173.41",
+        "2001:250:80e:1::41:10"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "石家庄学院",
+      "pageSha256": "b4ae01c2048478745a82ae178c7a5ad8347b400009db5f37803148e1df965b80",
+      "directoryId": "moe:4113010102",
+      "name": "石家庄学院",
+      "discoveryFileSource": "https://www.sjzc.edu.cn/jwc/index.html",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://dean.pku.edu.cn/",
+      "observedAt": "2026-10-12T06:18:23.494Z",
+      "httpCheckedAt": "2026-10-12T06:18:25.495Z",
+      "sourceTitle": "北京大学教务部",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "核心课程",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=1&id=1"
+        },
+        {
+          "label": "通识教育课程",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=1&id=4"
+        },
+        {
+          "label": "小班课教学",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=1&id=6"
+        },
+        {
+          "label": "英文授课课程",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=1&id=7"
+        },
+        {
+          "label": "全校课表查询",
+          "url": "https://dean.pku.edu.cn/service/web/courseSearch.php"
+        },
+        {
+          "label": "劳动教育课程",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=1&id=53"
+        },
+        {
+          "label": "选课",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=15"
+        },
+        {
+          "label": "超学分选课",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=9"
+        },
+        {
+          "label": "冲突选课",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=10"
+        },
+        {
+          "label": "跨院系选课",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=11"
+        },
+        {
+          "label": "手工选课",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=12"
+        },
+        {
+          "label": "结业生选课",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=48"
+        },
+        {
+          "label": "暑期学校选课",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=2&id=13"
+        },
+        {
+          "label": "课程评估",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=4&id=27"
+        },
+        {
+          "label": "本科生科研",
+          "url": "https://dean.pku.edu.cn/web/student_info.php?type=6&id=22"
+        },
+        {
+          "label": "本科教学年度日历",
+          "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=6&id=28"
+        },
+        {
+          "label": "课程异动",
+          "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=2&id=16"
+        },
+        {
+          "label": "修改课程大纲",
+          "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=2&id=20"
+        },
+        {
+          "label": "本科生科研",
+          "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=2&id=26"
+        },
+        {
+          "label": "核心课程",
+          "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=3&id=7"
+        },
+        {
+          "label": "通识教育课程",
+          "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=3&id=11"
+        },
+        {
+          "label": "小班课教学",
+          "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=3&id=13"
+        },
+        {
+          "label": "英文授课课程",
+          "url": "http://dean.pku.edu.cn/englishcourses/"
+        },
+        {
+          "label": "教学改革项目",
+          "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=3&id=9"
+        },
+        {
+          "label": "教学奖励",
+          "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=4&id=2"
+        },
+        {
+          "label": "课程评估",
+          "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=4&id=3"
+        },
+        {
+          "label": "教学奖励和项目目录",
+          "url": "https://dean.pku.edu.cn/web/teacher_info.php?type=4&id=29"
+        },
+        {
+          "label": "选课系统",
+          "url": "http://elective.pku.edu.cn"
+        },
+        {
+          "label": "课表查询",
+          "url": "https://dean.pku.edu.cn/service/web/courseSearch.php"
+        },
+        {
+          "label": "课程评估",
+          "url": "http://kcpg.pku.edu.cn/"
+        },
+        {
+          "label": "教务部2026国庆节假期带值班安排",
+          "url": "https://dean.pku.edu.cn/web/notice_details.php?id=766"
+        },
+        {
+          "label": "选课",
+          "url": "https://dean.pku.edu.cn/web/notice.php?type=4"
+        },
+        {
+          "label": "26-27学年秋季学期双学位/双专业及结业生课程学费缴纳的通知",
+          "url": "https://dean.pku.edu.cn/web/notice_details.php?id=765"
+        },
+        {
+          "label": "2026年秋季学期“国家安全理论与实践”课程线下讲座报名通知",
+          "url": "https://dean.pku.edu.cn/web/notice_details.php?id=763"
+        },
+        {
+          "label": "北京大学召开2023年秋季学期本科教学工作会",
+          "url": "https://dean.pku.edu.cn/web/news_details.php?id=40"
+        },
+        {
+          "label": "教学网",
+          "url": "http://course.pku.edu.cn/"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "162.105.120.171",
+        "2001:da8:201:1122::a269:78ab"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "北京大学",
+      "pageSha256": "307abe4520db7bc7e0980e1274c5687b4a840487e45ce15fcc39e1ac4ec814e9",
+      "directoryId": "moe:4111010001",
+      "name": "北京大学",
+      "discoveryFileSource": "https://dean.pku.edu.cn/",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.cuc.edu.cn/fwms/list.htm",
+      "observedAt": "2026-10-12T06:18:27.722Z",
+      "httpCheckedAt": "2026-10-12T06:18:29.737Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "实践教学",
+          "url": "https://jwc.cuc.edu.cn/6380/list.htm"
+        },
+        {
+          "label": "学期教学大纲",
+          "url": "https://jwc.cuc.edu.cn/6430/list.htm"
+        },
+        {
+          "label": "课程和教学改革",
+          "url": "https://jwc.cuc.edu.cn/6427/list.htm"
+        },
+        {
+          "label": "教学改革项目",
+          "url": "https://jwc.cuc.edu.cn/6446/list.htm"
+        },
+        {
+          "label": "本科教务管理系统",
+          "url": "https://bkjw.cuc.edu.cn"
+        },
+        {
+          "label": "教务管理系统",
+          "url": "http://e.cuc.edu.cn/"
+        },
+        {
+          "label": "在线教学平台",
+          "url": "http://menu.courses.cuc.edu.cn/"
+        },
+        {
+          "label": "本科生选课系统",
+          "url": "http://xsxk.cuc.edu.cn/"
+        },
+        {
+          "label": "本科生院邮箱",
+          "url": "https://jwc.cuc.edu.cn/2020/1210/c6701a176836/page.htm"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "219.143.37.7",
+        "240e:604:38c:0:202:205:29:7"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "中国传媒大学",
+      "pageSha256": "d04a8257e7c729734306177704721d1bab174ee22934a940f0867dfeaa07adcb",
+      "directoryId": "moe:4111010033",
+      "name": "中国传媒大学",
+      "discoveryFileSource": "https://jwc.cuc.edu.cn/fwms/list.htm",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.cczu.edu.cn/main.psp",
+      "observedAt": "2026-10-12T06:18:32.207Z",
+      "httpCheckedAt": "2026-10-12T06:18:34.210Z",
+      "sourceTitle": "常州大学教务处",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "教务首页",
+          "url": "http://jwc.cczu.edu.cn"
+        },
+        {
+          "label": "本科教学",
+          "url": "https://jwc.cczu.edu.cn/1395/list.htm"
+        },
+        {
+          "label": "我校教师在2026年江苏省高校微课教学比...",
+          "url": "https://jwc.cczu.edu.cn/jsfzzx/2026/0901/c8499a420809/page.htm"
+        },
+        {
+          "label": "教务处顺利召开本学期教学秘书业务培训",
+          "url": "https://jwc.cczu.edu.cn/2026/0902/c1437a420888/page.htm"
+        },
+        {
+          "label": "教务处召开科室工作交流研讨会",
+          "url": "https://jwc.cczu.edu.cn/2026/0830/c1437a420656/page.htm"
+        },
+        {
+          "label": "师生在校外登录教务系统操作说明",
+          "url": "https://jwc.cczu.edu.cn/2022/0214/c16533a282871/page.htm"
+        },
+        {
+          "label": "省教育厅关于大力推进高校教学数字化工...",
+          "url": "https://jwc.cczu.edu.cn/2024/1216/c1445a381297/page.htm"
+        },
+        {
+          "label": "常州大学优秀基层教学组织培育项目",
+          "url": "https://jwc.cczu.edu.cn/2021/0601/c20981a263648/page.htm"
+        },
+        {
+          "label": "常州大学优质课程一览表",
+          "url": "https://jwc.cczu.edu.cn/2021/0302/c20981a255589/page.htm"
+        },
+        {
+          "label": "常州大学省级及以上高等教育教学类成果...",
+          "url": "https://jwc.cczu.edu.cn/2013/1218/c20981a17883/page.htm"
+        },
+        {
+          "label": "教务管理系统",
+          "url": "http://jwcas.cczu.edu.cn"
+        },
+        {
+          "label": "在线课程教学 平台",
+          "url": "http://jwc.cczu.edu.cn/1474/list.htm"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "211.65.66.109",
+        "2001:da8:1008:1066::109"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "常州大学",
+      "pageSha256": "c09a47f0f3f06807355733c55898af81b4f8e957df37df66cdd556aad0ef46ed",
+      "directoryId": "moe:4132010292",
+      "name": "常州大学",
+      "discoveryFileSource": "https://jwc.cczu.edu.cn/main.psp",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.cjlu.edu.cn/",
+      "observedAt": "2026-10-12T06:18:35.310Z",
+      "httpCheckedAt": "2026-10-12T06:18:37.323Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [],
+      "network": "http_error",
+      "status": "source_unreachable",
+      "reason": "http_412",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "101.69.225.145",
+        "120.199.57.188",
+        "202.107.226.162",
+        "210.33.40.174",
+        "2001:da8:e044:9::2"
+      ],
+      "httpStatus": 412,
+      "directoryId": "moe:4133010356",
+      "name": "中国计量大学",
+      "discoveryFileSource": "https://jwc.cjlu.edu.cn/",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://www.bkjx.sdu.edu.cn/",
+      "observedAt": "2026-10-12T06:18:39.056Z",
+      "httpCheckedAt": "2026-10-12T06:18:41.056Z",
+      "sourceTitle": "山东大学本科生院",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "教学基本情况",
+          "url": "https://www.bkjx.sdu.edu.cn/xxgk/jxjbqk.htm"
+        },
+        {
+          "label": "教学建设与改革",
+          "url": "https://www.bkjx.sdu.edu.cn/xxgk/jxjsygg.htm"
+        },
+        {
+          "label": "教学质量保障体系",
+          "url": "https://www.bkjx.sdu.edu.cn/xxgk/jxzlbztx.htm"
+        },
+        {
+          "label": "本科教学质量年度报告",
+          "url": "https://www.bkjx.sdu.edu.cn/xxgk/bkjxzlndbg.htm"
+        },
+        {
+          "label": "智慧教学服务平台",
+          "url": "https://bkzhjx.wh.sdu.edu.cn/"
+        },
+        {
+          "label": "教学工作规范",
+          "url": "https://www.bkjx.sdu.edu.cn/wuerji_jsfw.jsp?urltype=tree.TreeTempUrl&wbtreeid=1042"
+        },
+        {
+          "label": "教学事务服务",
+          "url": "https://www.bkjx.sdu.edu.cn/jsfw.jsp?urltype=tree.TreeTempUrl&wbtreeid=1044"
+        },
+        {
+          "label": "教学建设项目",
+          "url": "https://www.bkjx.sdu.edu.cn/index/jsfw/jxjsxm.htm"
+        },
+        {
+          "label": "教学服务",
+          "url": "https://www.bkjx.sdu.edu.cn/sanji_list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1053"
+        },
+        {
+          "label": "教学文件",
+          "url": "https://www.bkjx.sdu.edu.cn/index/jxfw/jxwj/gjfg.htm"
+        },
+        {
+          "label": "一等奖+2！山东大学在第八届全国高校青年教师教学竞赛实现历史性突破 2026.08.29",
+          "url": "https://cfd.sdu.edu.cn/info/1056/2112.htm"
+        },
+        {
+          "label": "计算机学院学子在2026年全国大学生计算机系统能力大赛中取得佳绩 2026.08.28",
+          "url": "https://www.cs.sdu.edu.cn/info/1055/6890.htm"
+        },
+        {
+          "label": "山大协办“融合创新、AI赋能高校课程教材建设（物理）”交流会 2026.06.18",
+          "url": "https://www.view.sdu.edu.cn/info/2077/212939.htm"
+        },
+        {
+          "label": "山大联合主办全国首届生物医药数据科学专业建设暨教材编写与教学标准编制研讨会 2026.06.18",
+          "url": "https://www.view.sdu.edu.cn/info/2077/212936.htm"
+        },
+        {
+          "label": "我们毕业了！山东大学2026年本科生毕业典礼现场直击！",
+          "url": "https://mp.weixin.qq.com/s/QGdPxEZD1tEJgPADNScPfQ"
+        },
+        {
+          "label": "泰山学堂举办2026届本科生毕业典礼暨荣誉学院证书授予仪式",
+          "url": "https://www.bkjx.sdu.edu.cn/info/1363/38101.htm"
+        },
+        {
+          "label": "山东大学召开2025年度本科教育教学研讨会 ——山东大学本科生院",
+          "url": "https://mp.weixin.qq.com/s/Zc3TjKDpPBacqAL5tnCo_g"
+        },
+        {
+          "label": "教学改革与研究项目管理系统",
+          "url": "http://jxyj.sdu.edu.cn/"
+        },
+        {
+          "label": "教学促进与教师发展中心",
+          "url": "http://www.cfd.sdu.edu.cn"
+        },
+        {
+          "label": "精品课程",
+          "url": "https://www.bkjx.sdu.edu.cn/"
+        },
+        {
+          "label": "教学成果",
+          "url": "http://www.jxcg.sdu.edu.cn/default.site"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "202.194.15.159",
+        "2001:da8:7000:15:202:194:15:159"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "山东大学",
+      "pageSha256": "2710c6bdcbe9097d6bcb38798db35402e32f22e93bc82a995be85dc26a6ee5b3",
+      "directoryId": "moe:4137010422",
+      "name": "山东大学",
+      "discoveryFileSource": "https://www.bkjx.sdu.edu.cn/",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.upc.edu.cn/",
+      "observedAt": "2026-10-12T06:18:42.949Z",
+      "httpCheckedAt": "2026-10-12T06:18:44.945Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "教学运行与服务中心",
+          "url": "https://jwc.upc.edu.cn/473/list.htm"
+        },
+        {
+          "label": "教学建设与促进办公室",
+          "url": "https://jwc.upc.edu.cn/486/list.htm"
+        },
+        {
+          "label": "教学运行",
+          "url": "https://jwc.upc.edu.cn/18514/list.htm"
+        },
+        {
+          "label": "教学建设",
+          "url": "https://jwc.upc.edu.cn/jxjs/list.htm"
+        },
+        {
+          "label": "学校部署新学期本科教学工作",
+          "url": "https://news.upc.edu.cn/info/1432/121003.htm"
+        },
+        {
+          "label": "10项成果获石油高等教育教学成果奖",
+          "url": "https://news.upc.edu.cn/info/1432/121002.htm"
+        },
+        {
+          "label": "8门课程获评2026年山东省智慧课程",
+          "url": "https://news.upc.edu.cn/info/1432/121000.htm"
+        },
+        {
+          "label": "教学服务相关联系方式",
+          "url": "https://jwc.upc.edu.cn/2026/0906/c18518a499086/page.htm"
+        },
+        {
+          "label": "关于开展2027年本科国际教育课程申报的通知",
+          "url": "https://jwc.upc.edu.cn/2026/1009/c18518a502173/page.htm"
+        },
+        {
+          "label": "关于核对2026-2027-2、3学期教学计划与教学任务的通知",
+          "url": "https://jwc.upc.edu.cn/2026/0920/c22240a500581/page.htm"
+        },
+        {
+          "label": "关于加强本研一体课程建设的通知",
+          "url": "https://jwc.upc.edu.cn/2026/0710/c22240a496990/page.htm"
+        },
+        {
+          "label": "教学服务相关联系方式",
+          "url": "https://jwc.upc.edu.cn/2026/0906/c18519a499086/page.htm"
+        },
+        {
+          "label": "2026年度本科生暑期实习安全工作提醒",
+          "url": "https://jwc.upc.edu.cn/2026/0702/c18523a496423/page.htm"
+        },
+        {
+          "label": "关于公布2023-2024年教学改革项目检查与验收结果的通知",
+          "url": "https://jwc.upc.edu.cn/2026/0728/c18521a497738/page.htm"
+        },
+        {
+          "label": "关于组织2026年山东省智慧课程评选申报工作的通知",
+          "url": "https://jwc.upc.edu.cn/2026/0601/c18521a492143/page.htm"
+        },
+        {
+          "label": "关于开展2027年本科国际教育课程申报的通知",
+          "url": "https://jwc.upc.edu.cn/2026/1009/c18522a502173/page.htm"
+        },
+        {
+          "label": "关于征集美育劳育类通识教育选修课程的通知",
+          "url": "https://jwc.upc.edu.cn/2026/0917/c18522a500367/page.htm"
+        },
+        {
+          "label": "关于核对2026级培养方案通识教育选修课程的通知",
+          "url": "https://jwc.upc.edu.cn/2026/0624/c18522a495786/page.htm"
+        },
+        {
+          "label": "关于公布2026年“石大通识2.0”核心课程评估结果的通知",
+          "url": "https://jwc.upc.edu.cn/2026/0416/c18522a487862/page.htm"
+        },
+        {
+          "label": "关于召开2025-2026-2学期《沟通与写作》课程磨课会的通知",
+          "url": "https://jwc.upc.edu.cn/2026/0331/c18522a486595/page.htm"
+        },
+        {
+          "label": "山东省教育厅关于开展2025年度社区教育优秀课程资源遴选活动的通知",
+          "url": "https://jwc.upc.edu.cn/2025/0730/c19431a468240/page.htm"
+        },
+        {
+          "label": "教务系统",
+          "url": "https://jwxt.upc.edu.cn/sso.jsp"
+        },
+        {
+          "label": "通识课程入口",
+          "url": "http://jwc.upc.edu.cn/2016/0315/c614a4828/page.htm"
+        },
+        {
+          "label": "实践教学平台",
+          "url": "https://sjpt.upc.edu.cn/sjpt/System/Home/Index"
+        },
+        {
+          "label": "课程思政",
+          "url": "https://upckcsz.zhihuishu.com/"
+        },
+        {
+          "label": "教务处、荟萃学院开展庆“七一”系列主题活动",
+          "url": "https://jwc.upc.edu.cn/2026/0708/c18530a496812/page.htm"
+        },
+        {
+          "label": "赛场展风采 聚力向未来—教务处、荟萃学院积极参...",
+          "url": "https://jwc.upc.edu.cn/2026/0614/c18530a494976/page.htm"
+        },
+        {
+          "label": "教务处、荟萃学院党支部召开树立和践行正确政绩...",
+          "url": "https://jwc.upc.edu.cn/2026/0616/c18530a495113/page.htm"
+        },
+        {
+          "label": "羽动青春，携手共建—教务处、财务处党支部联合...",
+          "url": "https://jwc.upc.edu.cn/2026/0612/c18530a494898/page.htm"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "121.251.249.34",
+        "121.251.249.35",
+        "240c:ca04:0:149::34",
+        "240c:ca04:0:149::35"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "中国石油大学（华东）",
+      "pageSha256": "fc8765e494d08f7697b26ef4bc183b02390f5b710e1c526d0a3883486dd49434",
+      "directoryId": "moe:4137010425",
+      "name": "中国石油大学（华东）",
+      "discoveryFileSource": "https://jwc.upc.edu.cn/",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://hituc.hit.edu.cn/bkjxpt/list.htm",
+      "observedAt": "2026-10-12T06:18:46.907Z",
+      "httpCheckedAt": "2026-10-12T06:18:48.899Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "教务处",
+          "url": "https://hituc.hit.edu.cn/17798/list.htm"
+        },
+        {
+          "label": "教学研究与质量管理处",
+          "url": "https://hituc.hit.edu.cn/17799/list.htm"
+        },
+        {
+          "label": "本科生招生办公室",
+          "url": "https://zsb.hit.edu.cn"
+        },
+        {
+          "label": "教学运行",
+          "url": "https://hituc.hit.edu.cn/17802/list.htm"
+        },
+        {
+          "label": "实践教学",
+          "url": "https://hituc.hit.edu.cn/sjjx_18054/list.htm"
+        },
+        {
+          "label": "实验、课程设计",
+          "url": "https://hituc.hit.edu.cn/sywkcsj/list.htm"
+        },
+        {
+          "label": "实践教学安全",
+          "url": "https://hituc.hit.edu.cn/sjjxaq/list.htm"
+        },
+        {
+          "label": "教学研究",
+          "url": "https://hituc.hit.edu.cn/17805/list.htm"
+        },
+        {
+          "label": "教学建设",
+          "url": "https://hituc.hit.edu.cn/17806/list.htm"
+        },
+        {
+          "label": "教学质量",
+          "url": "https://hituc.hit.edu.cn/17807/list.htm"
+        },
+        {
+          "label": "教师教学发展",
+          "url": "https://hituc.hit.edu.cn/17808/list.htm"
+        },
+        {
+          "label": "教学运行",
+          "url": "https://hituc.hit.edu.cn/17810/list.htm"
+        },
+        {
+          "label": "实践教学",
+          "url": "https://hituc.hit.edu.cn/sjjx_18057/list.htm"
+        },
+        {
+          "label": "教学研究",
+          "url": "https://hituc.hit.edu.cn/17813/list.htm"
+        },
+        {
+          "label": "教学建设",
+          "url": "https://hituc.hit.edu.cn/17814/list.htm"
+        },
+        {
+          "label": "课程建设",
+          "url": "https://hituc.hit.edu.cn/kcjs/list.htm"
+        },
+        {
+          "label": "教学质量",
+          "url": "https://hituc.hit.edu.cn/17815/list.htm"
+        },
+        {
+          "label": "教学信息化",
+          "url": "https://hituc.hit.edu.cn/17816/list.htm"
+        },
+        {
+          "label": "教学运行",
+          "url": "https://hituc.hit.edu.cn/17844/list.htm"
+        },
+        {
+          "label": "教学研究与建设",
+          "url": "https://hituc.hit.edu.cn/17847/list.htm"
+        },
+        {
+          "label": "教学质量",
+          "url": "https://hituc.hit.edu.cn/17848/list.htm"
+        },
+        {
+          "label": "教务处职权清单",
+          "url": "https://hituc.hit.edu.cn/17849/list.htm"
+        },
+        {
+          "label": "本科生招生办公室职权清单",
+          "url": "https://zsb.hit.edu.cn/article/read/5c35ddcf434587b1ba8d5939f673af5b"
+        },
+        {
+          "label": "教务处职权流程",
+          "url": "https://hituc.hit.edu.cn/17851/list.htm"
+        },
+        {
+          "label": "本科生招生办公室职权流程",
+          "url": "https://zsb.hit.edu.cn/article/category/03694b55b820513c2e704cbfbf0e4b52"
+        },
+        {
+          "label": "教务处服务事项",
+          "url": "https://hituc.hit.edu.cn/17853/list.htm"
+        },
+        {
+          "label": "本科生院办公室服务事项",
+          "url": "https://hituc.hit.edu.cn/17855/list.htm"
+        },
+        {
+          "label": "本科教学平台",
+          "url": "https://hituc.hit.edu.cn/bkjxpt/list.htm"
+        },
+        {
+          "label": "课程平台",
+          "url": "https://hituc.hit.edu.cn/kcpt/list.htm"
+        },
+        {
+          "label": "实践教学管理系统",
+          "url": "https://hituc.hit.edu.cn/sjjxglxt/list.htm"
+        },
+        {
+          "label": "国家级教学成果奖申报",
+          "url": "https://hituc.hit.edu.cn/2018ngjjjxcgjsbzs/list.htm"
+        },
+        {
+          "label": "本科生招生办公室",
+          "url": "http://zsb.hit.edu.cn"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "219.217.226.25",
+        "2001:da8:b800:253::dbd9:e219"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "哈尔滨工业大学",
+      "pageSha256": "94875d601b2ba92c393599f907854c1fdf259027e5ef6eb52369a5717a51e091",
+      "directoryId": "moe:4123010213",
+      "name": "哈尔滨工业大学",
+      "discoveryFileSource": "https://hituc.hit.edu.cn/bkjxpt/list.htm",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.jlu.edu.cn/fwzn/xs1/xkzn.htm",
+      "observedAt": "2026-10-12T06:18:49.830Z",
+      "httpCheckedAt": "2026-10-12T06:18:52.069Z",
+      "sourceTitle": "选课指南-吉林大学本科生院",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "管理入口",
+          "url": "https://wg.jlu.edu.cn/system/login.jsp"
+        },
+        {
+          "label": "教学委员会",
+          "url": "https://jwc.jlu.edu.cn/zzjg/jxwyh.htm"
+        },
+        {
+          "label": "教育教学督导委员会",
+          "url": "https://jwc.jlu.edu.cn/zzjg/jyjxddwyh.htm"
+        },
+        {
+          "label": "教学名师",
+          "url": "https://jwc.jlu.edu.cn/rcpy/jxms.htm"
+        },
+        {
+          "label": "课程建设",
+          "url": "https://jwc.jlu.edu.cn/rcpy/kcjs.htm"
+        },
+        {
+          "label": "教学研究",
+          "url": "https://jwc.jlu.edu.cn/rcpy/jxyj.htm"
+        },
+        {
+          "label": "实践教学",
+          "url": "https://jwc.jlu.edu.cn/rcpy/sjjx.htm"
+        },
+        {
+          "label": "教学平台",
+          "url": "https://jwc.jlu.edu.cn/fwzn/xs1/xkzn.htm"
+        },
+        {
+          "label": "教务管理系统",
+          "url": "https://cas.jlu.edu.cn/tpass/login?service=https%3A%2F%2Fiedu.jlu.edu.cn%2Fjwapp%2Fsys%2Femaphome%2Fportal%2Findex.do"
+        },
+        {
+          "label": "实践教学管理系统",
+          "url": "https://cas.jlu.edu.cn/tpass/login?service=https%3A%2F%2Foep.jlu.edu.cn/loginform.cas.php"
+        },
+        {
+          "label": "吉林大学虚拟仿真实验教学平台",
+          "url": "https://ilab.jlu.edu.cn/"
+        },
+        {
+          "label": "教学运行",
+          "url": "https://jwc.jlu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1387"
+        },
+        {
+          "label": "教学研究",
+          "url": "https://jwc.jlu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1386"
+        },
+        {
+          "label": "本科生申请电子成绩单",
+          "url": "https://jwc.jlu.edu.cn/fwzn/xs1/bkssqdzcjd.htm"
+        },
+        {
+          "label": "本科生申请电子在学证明",
+          "url": "https://jwc.jlu.edu.cn/fwzn/xs1/bkssqdzzxzm.htm"
+        },
+        {
+          "label": "本科生交流成绩置换",
+          "url": "https://jwc.jlu.edu.cn/fwzn/xs1/bksjlcjzh.htm"
+        },
+        {
+          "label": "选课指南",
+          "url": "https://jwc.jlu.edu.cn/fwzn/xs1/xkzn.htm"
+        },
+        {
+          "label": "课程变更审核",
+          "url": "https://jwc.jlu.edu.cn/fwzn/js1/kcbgsh.htm"
+        },
+        {
+          "label": "课程停开审核",
+          "url": "https://jwc.jlu.edu.cn/fwzn/js1/kctksh.htm"
+        },
+        {
+          "label": "校内课程新增审核",
+          "url": "https://jwc.jlu.edu.cn/fwzn/js1/xnkcxzsh.htm"
+        },
+        {
+          "label": "教学任务变更审核",
+          "url": "https://jwc.jlu.edu.cn/fwzn/js1/jxrwbgsh.htm"
+        },
+        {
+          "label": "校公选课新增审核",
+          "url": "https://jwc.jlu.edu.cn/fwzn/js1/xgxkxzsh.htm"
+        },
+        {
+          "label": "校外课程新增审核",
+          "url": "https://jwc.jlu.edu.cn/fwzn/js1/xwkcxzsh.htm"
+        },
+        {
+          "label": "国家级教学成果奖展示",
+          "url": "https://jwc.jlu.edu.cn/jxcg"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "202.198.16.22",
+        "2001:da8:b000::22"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "吉林大学",
+      "pageSha256": "e5af490441712362c87c9f0f7fd59dd3b239e4422efae127bd430d6ead17b3d5",
+      "directoryId": "moe:4122010183",
+      "name": "吉林大学",
+      "discoveryFileSource": "https://jwc.jlu.edu.cn/fwzn/xs1/xkzn.htm",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://teach.dlut.edu.cn/",
+      "observedAt": "2026-10-12T06:18:53.449Z",
+      "httpCheckedAt": "2026-10-12T06:18:55.440Z",
+      "sourceTitle": "大连理工大学教务处",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "实践教学",
+          "url": "https://teach.dlut.edu.cn/sjjx/sjjx.htm"
+        },
+        {
+          "label": "教学教务",
+          "url": "https://teach.dlut.edu.cn/jxjw/xjyzjgl.htm"
+        },
+        {
+          "label": "学生选课入口",
+          "url": "http://jxgl.dlut.edu.cn/student/ucas-sso/login"
+        },
+        {
+          "label": "教师课表查询入口",
+          "url": "http://jxgl.dlut.edu.cn/teacher/ucas-sso/login"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "202.118.76.180",
+        "2001:da8:a800:7::180"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "大连理工大学",
+      "pageSha256": "e140aeb84db630c49a2e5a20553e66b5f2ace45f9aa7ea50bb86e7a120bb8caa",
+      "directoryId": "moe:4121010141",
+      "name": "大连理工大学",
+      "discoveryFileSource": "https://teach.dlut.edu.cn/",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://www.neau.edu.cn/info/1039/13082.htm",
+      "observedAt": "2026-10-12T06:18:57.900Z",
+      "httpCheckedAt": "2026-10-12T06:19:00.333Z",
+      "sourceTitle": "关于启用新版教务管理系统的通知-东北农业大学",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "教育教学单位",
+          "url": "https://www.neau.edu.cn/jgsz/jyjxdw.htm"
+        },
+        {
+          "label": "本科生教育",
+          "url": "https://jwc.neau.edu.cn/"
+        },
+        {
+          "label": "本科生招生",
+          "url": "https://zsb.neau.edu.cn/static/front/neau/basic/html_cms/"
+        },
+        {
+          "label": "本科生院（教师发展中心）",
+          "url": "https://jwc.neau.edu.cn/"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [
+        "公开页面提及VPN；具体适用入口须人工确认"
+      ],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "221.212.172.2",
+        "2001:da8:b803:b::68"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "东北农业大学",
+      "pageSha256": "4ff50f0df59ad58f5def4e49e4a301c6535fbd8fc8cdae76c11cdb21594c15b2",
+      "directoryId": "moe:4123010224",
+      "name": "东北农业大学",
+      "discoveryFileSource": "https://www.neau.edu.cn/info/1039/13082.htm",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://news.whu.edu.cn/info/1007/67410.htm",
+      "observedAt": "2026-10-12T06:19:01.921Z",
+      "httpCheckedAt": "2026-10-12T06:19:03.916Z",
+      "sourceTitle": "【学生为本】来自导师研究项目的853项大创选题，等你来约-武汉大学新闻网",
+      "publishedAt": "2022-06-17",
+      "links": [],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "115.156.123.19",
+        "2001:250:4001:4::10",
+        "2001:250:4001:4::8",
+        "2001:250:4001:4::9"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "武汉大学",
+      "pageSha256": "82fc516ce2cf072a03c14820e8c6078c2731c83023af650b46b6633b3e0663e2",
+      "directoryId": "moe:4142010486",
+      "name": "武汉大学",
+      "discoveryFileSource": "https://news.whu.edu.cn/info/1007/67410.htm",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.wsyu.edu.cn/",
+      "observedAt": "2026-10-12T06:19:05.290Z",
+      "httpCheckedAt": "2026-10-12T06:19:10.823Z",
+      "sourceTitle": "武昌首义学院教务处",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "教务处",
+          "url": "https://jwc.wsyu.edu.cn/main.htm"
+        },
+        {
+          "label": "教学建设",
+          "url": "https://jwc.wsyu.edu.cn/59/list.htm"
+        },
+        {
+          "label": "课程建设",
+          "url": "https://jwc.wsyu.edu.cn/74/list.htm"
+        },
+        {
+          "label": "教学成果",
+          "url": "https://jwc.wsyu.edu.cn/76/list.htm"
+        },
+        {
+          "label": "教务管理",
+          "url": "https://jwc.wsyu.edu.cn/61/list.htm"
+        },
+        {
+          "label": "教学运行",
+          "url": "https://jwc.wsyu.edu.cn/80/list.htm"
+        },
+        {
+          "label": "选课管理",
+          "url": "https://jwc.wsyu.edu.cn/81/list.htm"
+        },
+        {
+          "label": "课程考试",
+          "url": "https://jwc.wsyu.edu.cn/82/list.htm"
+        },
+        {
+          "label": "实践教学",
+          "url": "https://jwc.wsyu.edu.cn/63/list.htm"
+        },
+        {
+          "label": "教学检查",
+          "url": "https://jwc.wsyu.edu.cn/87/list.htm"
+        },
+        {
+          "label": "教学质量",
+          "url": "https://jwc.wsyu.edu.cn/88/list.htm"
+        },
+        {
+          "label": "教学竞赛",
+          "url": "https://jwc.wsyu.edu.cn/89/list.htm"
+        },
+        {
+          "label": "共建课程",
+          "url": "https://jwc.wsyu.edu.cn/92/list.htm"
+        },
+        {
+          "label": "学校再添3门国家级一流本科课程",
+          "url": "https://jwc.wsyu.edu.cn/2025/1229/c105a129495/page.htm"
+        },
+        {
+          "label": "教学改革项目一览表",
+          "url": "https://jwc.wsyu.edu.cn/2023/0301/c59a4319/page.htm"
+        },
+        {
+          "label": "课程建设成果一览表",
+          "url": "https://jwc.wsyu.edu.cn/2023/0303/c59a4459/page.htm"
+        },
+        {
+          "label": "教学成果奖项目一览表",
+          "url": "https://jwc.wsyu.edu.cn/2023/0303/c59a4289/page.htm"
+        },
+        {
+          "label": "教务管理信息系统 专题",
+          "url": "http://syjw.wsyu.edu.cn/xtgl/login_slogin.html"
+        },
+        {
+          "label": "网络教学管理平台 专题",
+          "url": "https://wsyu.fanya.chaoxing.com/portal"
+        },
+        {
+          "label": "教务处网站（旧版）",
+          "url": "http://jwc1.wsyu.edu.cn/"
+        },
+        {
+          "label": "教育部高等教育教学评估中心",
+          "url": "http://www.heec.edu.cn/index.jsp"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "219.140.64.139"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "武昌首义学院",
+      "pageSha256": "278e41825612187a724e55de707e4f190cbf2c2396390c08bed3e352977bfa55",
+      "directoryId": "moe:4142012309",
+      "name": "武昌首义学院",
+      "discoveryFileSource": "https://jwc.wsyu.edu.cn/",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://www.ncpu.edu.cn/",
+      "observedAt": "2026-10-12T06:19:12.155Z",
+      "httpCheckedAt": "2026-10-12T06:19:14.153Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [],
+      "network": "redirect_not_followed",
+      "status": "ambiguous_target",
+      "reason": "source_redirect_requires_separate_review",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "218.204.129.253",
+        "240e:5f:6000:f:64::5"
+      ],
+      "httpStatus": 302,
+      "directoryId": "moe:4136013421",
+      "name": "南昌工学院",
+      "discoveryFileSource": "https://www.ncpu.edu.cn/",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.jxufe.edu.cn/",
+      "observedAt": "2026-10-12T06:19:15.147Z",
+      "httpCheckedAt": "2026-10-12T06:19:17.799Z",
+      "sourceTitle": "江西财经大学教务处",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "教学督导组",
+          "url": "https://jwc.jxufe.edu.cn/news-show-2011.html"
+        },
+        {
+          "label": "学院教务办",
+          "url": "https://jwc.jxufe.edu.cn/news-show-1416.html"
+        },
+        {
+          "label": "教学建设管理",
+          "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxuejiansheguanlis.html"
+        },
+        {
+          "label": "实践教学管理",
+          "url": "https://jwc.jxufe.edu.cn/news-list-shijianjiaoxueguanlis.html"
+        },
+        {
+          "label": "教学管理",
+          "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxueguanli.html"
+        },
+        {
+          "label": "教学督导",
+          "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxuedudao.html"
+        },
+        {
+          "label": "教学改革",
+          "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxuegaige.html"
+        },
+        {
+          "label": "课程思政",
+          "url": "https://jwc.jxufe.edu.cn/news-list-kechengsizheng.html"
+        },
+        {
+          "label": "教学名师",
+          "url": "https://jwc.jxufe.edu.cn/news-list-jxms.html"
+        },
+        {
+          "label": "网络教学",
+          "url": "http://jxufe.mooc.chaoxing.com/portal"
+        },
+        {
+          "label": "江财教学网",
+          "url": "http://jxufe.mooc.chaoxing.com/portal"
+        },
+        {
+          "label": "教务邮箱",
+          "url": "http://jwc.jxufe.edu.cn/news-show-1415.html"
+        },
+        {
+          "label": "本科教务系统",
+          "url": "https://jwxt.jxufe.edu.cn/jxcjcaslogin"
+        },
+        {
+          "label": "选课平台",
+          "url": "http://xk.jxufe.edu.cn/"
+        },
+        {
+          "label": "网络教学平台",
+          "url": "http://jxufe.mooc.chaoxing.com/portal"
+        },
+        {
+          "label": "教学运行",
+          "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxueyunxing.html"
+        },
+        {
+          "label": "实践教学",
+          "url": "https://jwc.jxufe.edu.cn/news-list-shijianjiaoxue.html"
+        },
+        {
+          "label": "教学建设",
+          "url": "https://jwc.jxufe.edu.cn/news-list-jiaoxuejianshe.html"
+        },
+        {
+          "label": "关于261学期退改选后撤班及课程补选的通知",
+          "url": "https://jwc.jxufe.edu.cn/news-show-2070.html"
+        },
+        {
+          "label": "关于261学期补选新生课选课的通知",
+          "url": "https://jwc.jxufe.edu.cn/news-show-2065.html"
+        },
+        {
+          "label": "关于261学期课程退改选的通知",
+          "url": "https://jwc.jxufe.edu.cn/news-show-2057.html"
+        },
+        {
+          "label": "关于2026-2027学年第一学期普通本科生选课的通知",
+          "url": "https://jwc.jxufe.edu.cn/news-show-2054.html"
+        },
+        {
+          "label": "关于举办全国财经类高校课程思政联盟2023年年会暨第三届..",
+          "url": "http://jwc.jxufe.edu.cn/news-show-1610.html"
+        },
+        {
+          "label": "教务处关于开展校内人才培养方案修订调研工作的通知",
+          "url": "http://jwc.jxufe.edu.cn/news-show-948.html"
+        },
+        {
+          "label": "教务处处长咨询服务日活动方案",
+          "url": "http://jwc.jxufe.edu.cn/news-show-946.html"
+        },
+        {
+          "label": "课堂教学时间安排",
+          "url": "http://jwc.jxufe.edu.cn//news-show-1430.html"
+        },
+        {
+          "label": "校领导带队巡查 护航新学期教学工作高质量..",
+          "url": "https://jwc.jxufe.edu.cn/news-show-2069.html"
+        },
+        {
+          "label": "谢花林副校长带队开展开学前教学场馆安全检..",
+          "url": "https://jwc.jxufe.edu.cn/news-show-2063.html"
+        },
+        {
+          "label": "经济管理与创业模拟实验教学中心",
+          "url": "https://emlab.jxufe.edu.cn/"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "218.87.6.215",
+        "2001:250:6c0a:1:210:35:207:21"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "江西财经大学",
+      "pageSha256": "78b0d1d3fd8088a8bd7d0a82fda8ac1e104ff90f0ba203800f5a0cda8a4d51db",
+      "directoryId": "moe:4136010421",
+      "name": "江西财经大学",
+      "discoveryFileSource": "https://jwc.jxufe.edu.cn/",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://www.szpu.edu.cn/xs.htm",
+      "observedAt": "2026-10-12T06:19:20.284Z",
+      "httpCheckedAt": "2026-10-12T06:19:22.288Z",
+      "sourceTitle": "学生-深圳职业技术大学",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "教育教学",
+          "url": "https://www.szpu.edu.cn/jyjx1/rcpy.htm"
+        },
+        {
+          "label": "VPN",
+          "url": "https://vpn.szpu.edu.cn/"
+        },
+        {
+          "label": "全校课表（限校内访问）",
+          "url": "https://jwxt.szpu.edu.cn/jwapp/sys/kcbcxmdl/*default/index.do"
+        },
+        {
+          "label": "教务处",
+          "url": "https://jiaowc.szpu.edu.cn"
+        },
+        {
+          "label": "本科教务系统",
+          "url": "http://xbkjwxt.szpu.edu.cn"
+        },
+        {
+          "label": "专科教务系统",
+          "url": "https://jwxt.szpu.edu.cn/"
+        },
+        {
+          "label": "VPN登陆",
+          "url": "https://vpn.szpu.edu.cn/"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [
+        "公开页面提及校园网；具体适用入口须人工确认",
+        "公开页面提及VPN；具体适用入口须人工确认"
+      ],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "218.18.89.222",
+        "2001:250:3c03:401::de"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "深圳职业技术大学",
+      "pageSha256": "85c737b7acf8e3d9804774b7061b214701422b6d4f8b7be86db3adce94fc9fdb",
+      "directoryId": "moe:4144011113",
+      "name": "深圳职业技术大学",
+      "discoveryFileSource": "https://www.szpu.edu.cn/xs.htm",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://www.gtxy.edu.cn/jwc/gzzd/content_14017",
+      "observedAt": "2026-10-12T06:19:24.341Z",
+      "httpCheckedAt": "2026-10-12T06:19:26.334Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [],
+      "network": "timeout",
+      "status": "source_unreachable",
+      "reason": "bounded_timeout",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "183.24.13.62",
+        "2001:250:3028::47"
+      ],
+      "directoryId": "moe:4144013943",
+      "name": "广州铁路职业技术学院",
+      "discoveryFileSource": "https://www.gtxy.edu.cn/jwc/gzzd/content_14017",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.xjtu.edu.cn/index.htm",
+      "observedAt": "2026-10-12T06:19:31.362Z",
+      "httpCheckedAt": "2026-10-12T06:19:33.364Z",
+      "sourceTitle": "西安交通大学教务处",
+      "publishedAt": null,
+      "links": [
+        {
+          "label": "走进教务",
+          "url": "https://jwc.xjtu.edu.cn/zjjw/bmjs.htm"
+        },
+        {
+          "label": "课程考试",
+          "url": "https://jwc.xjtu.edu.cn/xssw/kcks.htm"
+        },
+        {
+          "label": "教师教学",
+          "url": "https://jwc.xjtu.edu.cn/jsjx/kcgl.htm"
+        },
+        {
+          "label": "课程管理",
+          "url": "https://jwc.xjtu.edu.cn/jsjx/kcgl.htm"
+        },
+        {
+          "label": "教学业务",
+          "url": "https://jwc.xjtu.edu.cn/jsjx/jxyw.htm"
+        },
+        {
+          "label": "教务管理",
+          "url": "https://jwc.xjtu.edu.cn/jsjx/jwgl.htm"
+        },
+        {
+          "label": "教务管理",
+          "url": "https://jwc.xjtu.edu.cn/gzzd/jwgl.htm"
+        },
+        {
+          "label": "教学研究",
+          "url": "https://jwc.xjtu.edu.cn/gzzd/jxyj.htm"
+        },
+        {
+          "label": "教学信息",
+          "url": "https://jwc.xjtu.edu.cn/jxxx/jxdt.htm"
+        },
+        {
+          "label": "教学动态",
+          "url": "https://jwc.xjtu.edu.cn/jxxx/jxdt.htm"
+        },
+        {
+          "label": "教学通知",
+          "url": "https://jwc.xjtu.edu.cn/jxxx/jxtz2.htm"
+        },
+        {
+          "label": "教学质量报告",
+          "url": "https://jwc.xjtu.edu.cn/list.jsp?urltype=tree.TreeTempUrl&wbtreeid=1053"
+        },
+        {
+          "label": "教学案例",
+          "url": "https://jwc.xjtu.edu.cn/jxxx/jxal.htm"
+        },
+        {
+          "label": "教学资源",
+          "url": "https://jwc.xjtu.edu.cn/jxzy/jpkc.htm"
+        },
+        {
+          "label": "教学名师",
+          "url": "https://jwc.xjtu.edu.cn/jxzy/jxms.htm"
+        },
+        {
+          "label": "精品课程",
+          "url": "https://jwc.xjtu.edu.cn/jxzy/jpkc.htm"
+        },
+        {
+          "label": "通识课程",
+          "url": "https://jwc.xjtu.edu.cn/jxzy/tskc.htm"
+        },
+        {
+          "label": "实践教学",
+          "url": "https://pec.xjtu.edu.cn/"
+        },
+        {
+          "label": "选课系统",
+          "url": "http://xkfw.xjtu.edu.cn/"
+        },
+        {
+          "label": "综合教学服务平台",
+          "url": "https://jwxt.xjtu.edu.cn"
+        },
+        {
+          "label": "实验教学管理系统",
+          "url": "https://sygl.xjtu.edu.cn/"
+        },
+        {
+          "label": "教学评价分析",
+          "url": "http://zhpj.xjtu.edu.cn/"
+        },
+        {
+          "label": "教师教学发展中心",
+          "url": "http://ctld.xjtu.edu.cn"
+        },
+        {
+          "label": "教务处联系方式",
+          "url": "https://dean.xjtu.edu.cn/zjjw/lxfs.htm"
+        },
+        {
+          "label": "[培养方案] 关于启动2026级本科生劳动教育并继续做好2023、2024...",
+          "url": "https://jwc.xjtu.edu.cn/info/1176/10470.htm"
+        },
+        {
+          "label": "[学籍管理] 关于本科生办理火车票优惠资质核验的通知",
+          "url": "https://jwc.xjtu.edu.cn/info/1095/10502.htm"
+        },
+        {
+          "label": "[实践教学] 关于征集推荐2026年度“人工智能+”虚拟仿真实验教学...",
+          "url": "https://jwc.xjtu.edu.cn/info/1179/10504.htm"
+        },
+        {
+          "label": "[课程建设] 关于2025-2026学年第二学期本科教学“优秀研究生助教...",
+          "url": "https://jwc.xjtu.edu.cn/info/1175/10472.htm"
+        },
+        {
+          "label": "[实践教学] 关于公布2026-2027学年第一学期开放实验项目的通知",
+          "url": "https://jwc.xjtu.edu.cn/info/1179/10464.htm"
+        },
+        {
+          "label": "[综合通知] 关于做好2026-2027学年本科生导师工作的通知",
+          "url": "https://jwc.xjtu.edu.cn/info/1092/10451.htm"
+        },
+        {
+          "label": "本科教务系统",
+          "url": "https://jwxt.xjtu.edu.cn"
+        },
+        {
+          "label": "==Blackboard教学平台==",
+          "url": "https://bb.xjtu.edu.cn"
+        }
+      ],
+      "network": "source_page_200",
+      "status": "insufficient_evidence",
+      "reason": "manual_review_required",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "202.117.18.236"
+      ],
+      "httpStatus": 200,
+      "identityMatched": true,
+      "schoolIdentityLiteral": "西安交通大学",
+      "pageSha256": "8ceda14e6e75c8eeb22fff6c6e03869877fa531f12c1c25b9e57023f280d0809",
+      "directoryId": "moe:4161010698",
+      "name": "西安交通大学",
+      "discoveryFileSource": "https://jwc.xjtu.edu.cn/index.htm",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.lvu.edu.cn/",
+      "observedAt": "2026-10-12T06:19:34.371Z",
+      "httpCheckedAt": "2026-10-12T06:19:36.449Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [],
+      "network": "timeout",
+      "status": "source_unreachable",
+      "reason": "bounded_timeout",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "59.76.80.136",
+        "2001:da8:c007:fff0::6"
+      ],
+      "directoryId": "moe:4162012833",
+      "name": "兰州职业技术学院",
+      "discoveryFileSource": "https://jwc.lvu.edu.cn/",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    },
+    {
+      "sourceUrl": "https://jwc.cqu.edu.cn/info/1084/5966.htm",
+      "observedAt": "2026-10-12T06:19:41.468Z",
+      "httpCheckedAt": "2026-10-12T06:19:45.164Z",
+      "sourceTitle": "",
+      "publishedAt": null,
+      "links": [],
+      "network": "http_error",
+      "status": "source_unreachable",
+      "reason": "http_412",
+      "proposedRecheck": "复核学校官方公开来源与明确教务链接",
+      "accessNotes": [],
+      "targetsFetched": false,
+      "redirectsFollowed": false,
+      "login": "unverified",
+      "protocol": "unverified",
+      "import": "unverified",
+      "dnsMode": "doh",
+      "dnsPublicAddresses": [
+        "222.198.139.10",
+        "2001:da8:c800:1065::10"
+      ],
+      "httpStatus": 412,
+      "directoryId": "moe:4150010611",
+      "name": "重庆大学",
+      "discoveryFileSource": "https://jwc.cqu.edu.cn/info/1084/5966.htm",
+      "sourceReview": "人工发现候选来源；获取许可不等于官方归属或入口审核通过"
+    }
+  ]
+}

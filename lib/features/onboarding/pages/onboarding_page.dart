@@ -9,6 +9,13 @@ import '../../../core/glass/glass_surface.dart';
 import '../../../core/glass/glass_button.dart';
 import '../../../core/glass/glass_form.dart';
 import '../../../core/widgets/ambient_backdrop.dart';
+import '../../../core/database/database_provider.dart';
+import '../../schools/models/school_directory_entry.dart';
+import '../../schools/models/school_endpoint_entry.dart';
+import '../../schools/pages/school_endpoint_page.dart';
+import '../../schools/pages/school_directory_page.dart';
+import '../../schools/services/school_directory_selection.dart';
+import '../../schools/services/school_endpoint_directory.dart';
 import '../../schools/services/login_url_policy.dart';
 import '../../schools/services/school_presets.dart';
 import '../../schools/services/school_repository.dart';
@@ -22,12 +29,18 @@ import '../../import/widgets/import_widgets.dart';
 class OnboardingPage extends ConsumerStatefulWidget {
   const OnboardingPage({
     super.key,
-    this.isAddingSchool = false,
     this.forImport = false,
+    this.initialDirectoryEntry,
+    this.initialEndpoint,
+    this.onSchoolCreated,
+    this.startWithSearch = true,
   });
 
-  final bool isAddingSchool;
   final bool forImport;
+  final SchoolDirectoryEntry? initialDirectoryEntry;
+  final SchoolEndpointEntry? initialEndpoint;
+  final ValueChanged<String>? onSchoolCreated;
+  final bool startWithSearch;
 
   @override
   ConsumerState<OnboardingPage> createState() => _OnboardingPageState();
@@ -38,37 +51,25 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   final _urlController = TextEditingController();
   DateTime _firstWeekMonday = _defaultMonday();
   int _totalWeeks = 20;
-  String _presetId = '';
   bool _creating = false;
+  bool _choosingSchool = false;
+  late bool _showSearch;
+  SchoolEndpointEntry? _endpoint;
+  SchoolDirectoryEntry? _directoryEntry;
+  final _urlFocus = FocusNode();
+  final _nameFocus = FocusNode();
 
-  /// 选择内置学校档案：名称、开学周一与总周数按档案预填（均可再改）。
-  /// 目前只有南昌工学院；其他学校一律通用作息。
-  void _selectPreset(String presetId) {
-    setState(() {
-      _presetId = presetId;
-      final preset = presetById(presetId);
-      if (preset == null) {
-        if (_nameController.text == presetById('ncpu')?.displayName) {
-          _nameController.clear();
-        }
-        if (_urlController.text == presetById('ncpu')?.defaultLoginUrl) {
-          _urlController.clear();
-        }
-        _firstWeekMonday = _defaultMonday();
-        _totalWeeks = 20;
-        return;
-      }
-      if (_nameController.text.isEmpty ||
-          _nameController.text == presetById('ncpu')?.displayName) {
-        _nameController.text = preset.displayName;
-      }
-      if (_urlController.text.isEmpty ||
-          _urlController.text == presetById('ncpu')?.defaultLoginUrl) {
-        _urlController.text = preset.defaultLoginUrl;
-      }
-      _firstWeekMonday = preset.defaultFirstWeekMonday;
-      _totalWeeks = preset.defaultTotalWeeks;
-    });
+  @override
+  void initState() {
+    super.initState();
+    _showSearch =
+        widget.startWithSearch && widget.initialDirectoryEntry == null;
+    _directoryEntry = widget.initialDirectoryEntry;
+    _nameController.text = _directoryEntry?.name ?? '';
+    if (widget.initialEndpoint?.directoryId == _directoryEntry?.id) {
+      _endpoint = widget.initialEndpoint;
+      _urlController.text = _endpoint?.url ?? '';
+    }
   }
 
   static DateTime _defaultMonday() {
@@ -82,76 +83,105 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   void dispose() {
     _nameController.dispose();
     _urlController.dispose();
+    _urlFocus.dispose();
+    _nameFocus.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_showSearch && canChooseDirectorySchool) {
+      return SchoolDirectoryPage(onSelected: _applySchoolChoice);
+    }
     final palette = AppTheme.paletteOf(context);
+    final selectedEndpoint = _directoryEntry != null && _endpoint != null;
+    final hasRecommendedEndpoint =
+        _directoryEntry != null &&
+        (ref
+                .watch(schoolEndpointDirectoryProvider)
+                .asData
+                ?.value
+                .recommendedFor(_directoryEntry!.id)
+                .isNotEmpty ??
+            false);
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.forImport ? '准备导入课表' : '添加学校')),
+      appBar: AppBar(
+        title: Text(
+          selectedEndpoint
+              ? '设置学期'
+              : widget.forImport
+              ? '准备导入课表'
+              : '添加学校',
+        ),
+      ),
       body: AmbientBackdrop(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
-            if (!widget.isAddingSchool) ...[
-              Text(
-                '一所学校的课表，从建立它的档案开始。',
-                style: TextStyle(
-                  fontSize: 15,
-                  height: 1.6,
-                  color: palette.inkSecondary,
+            if (selectedEndpoint)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(_directoryEntry!.name),
+                subtitle: Text(_endpoint!.url),
+                trailing: TextButton(
+                  onPressed: _creating ? null : _chooseSchool,
+                  child: const Text('更换'),
                 ),
               ),
-              const SizedBox(height: 20),
-            ],
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final preset in [ncpuPreset])
-                  GlassChoiceChip(
-                    label: preset.displayName,
-                    selected: _presetId == preset.id,
-                    onSelected: () => _selectPreset(preset.id),
+            if (!selectedEndpoint) ...[
+              if (canChooseDirectorySchool && widget.startWithSearch)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(foregroundColor: palette.ink),
+                    onPressed: _creating || _choosingSchool
+                        ? null
+                        : _chooseSchool,
+                    icon: const Icon(Icons.search_rounded),
+                    label: const Text('选择学校'),
                   ),
-                GlassChoiceChip(
-                  label: '其他学校',
-                  selected: _presetId.isEmpty,
-                  onSelected: () => _selectPreset(''),
                 ),
+              GlassTextField(
+                controller: _nameController,
+                focusNode: _nameFocus,
+                onChanged: (name) {
+                  if (_directoryEntry != null &&
+                      name.trim() != _directoryEntry!.name) {
+                    setState(() {
+                      _directoryEntry = null;
+                      if (_endpoint != null) _urlController.clear();
+                      _endpoint = null;
+                    });
+                  }
+                },
+                decoration: const InputDecoration(
+                  labelText: '学校名称（必填）',
+                  hintText: '如：某某大学',
+                ),
+              ),
+              const SizedBox(height: 14),
+              if (_directoryEntry != null && _endpoint == null) ...[
+                Text(
+                  hasRecommendedEndpoint
+                      ? '你仍可手动输入学校教务系统网址。'
+                      : missingSchoolEndpointMessage,
+                  style: TextStyle(color: palette.inkSecondary),
+                ),
+                const SizedBox(height: 8),
               ],
-            ),
-            const SizedBox(height: 14),
-            GlassTextField(
-              controller: _nameController,
-              decoration: const InputDecoration(
-                labelText: '学校名称（必填）',
-                hintText: '如：某某大学',
+              GlassTextField(
+                controller: _urlController,
+                focusNode: _urlFocus,
+                keyboardType: TextInputType.url,
+                decoration: const InputDecoration(
+                  labelText: '教务网址（选填）',
+                  hintText: 'https://jw.example.edu.cn',
+                ),
               ),
-            ),
-            const SizedBox(height: 14),
-            GlassTextField(
-              controller: _urlController,
-              keyboardType: TextInputType.url,
-              decoration: const InputDecoration(
-                labelText: '教务网址（选填，http/https）',
-                hintText: 'https://jw.example.edu.cn',
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '教务系统类型不用选：导入时 App 会自动逐个尝试内置适配器。'
-              '不知道网址可以先留空，之后在导入页或学校管理里补。',
-              style: TextStyle(
-                fontSize: 12.5,
-                height: 1.6,
-                color: palette.inkTertiary,
-              ),
-            ),
+            ],
             const SizedBox(height: 20),
-            SectionHeaderLabel('第一学期'),
+            SectionHeaderLabel('学期'),
             _dateTile(palette),
             const SizedBox(height: 12),
             Row(
@@ -190,25 +220,27 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 ),
               ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              '开学周一是一切周次与单双周的锚点，按校历填写；'
-              '填错会让整学期周次偏移，之后也能在设置里修改。',
-              style: TextStyle(
-                fontSize: 12.5,
-                height: 1.6,
-                color: palette.inkTertiary,
-              ),
-            ),
           ],
         ),
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            8,
+            20,
+            16 +
+                (canChooseDirectorySchool
+                    ? MediaQuery.viewInsetsOf(context).bottom
+                    : 0),
+          ),
           child: GlassButton(
-            onPressed: _creating ? null : _create,
-            label: _creating ? '正在创建' : '创建学校',
+            onPressed: _creating || _choosingSchool ? null : _create,
+            label: _creating
+                ? '正在准备'
+                : selectedEndpoint
+                ? '继续'
+                : '创建学校',
             size: 52,
             intensity: GlassIntensity.prominent,
             tint: palette.accent,
@@ -252,6 +284,52 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     ),
   );
 
+  Future<void> _chooseSchool() async {
+    if (_choosingSchool || _creating) return;
+    setState(() => _choosingSchool = true);
+    try {
+      final choice = await chooseDirectorySchool(context);
+      if (!mounted || choice == null) return;
+      await _applySchoolChoice(choice);
+    } finally {
+      if (mounted) setState(() => _choosingSchool = false);
+    }
+  }
+
+  Future<void> _applySchoolChoice(SchoolDirectoryChoice choice) async {
+    if (!mounted || _creating) return;
+    if (choice.entry == null) {
+      setState(() {
+        _showSearch = false;
+        _directoryEntry = null;
+        if (_endpoint != null) {
+          _nameController.clear();
+          _urlController.clear();
+        }
+        _endpoint = null;
+      });
+      _nameFocus.requestFocus();
+      return;
+    }
+    final sameSchool = _directoryEntry?.id == choice.entry!.id;
+    String? url = sameSchool ? _urlController.text : '';
+    if (choice.endpoint != null) {
+      url = await confirmSchoolEndpointUrl(
+        context,
+        savedUrl: sameSchool ? _urlController.text : '',
+        selectedUrl: choice.endpoint!.url,
+      );
+      if (!mounted || url == null) return;
+    }
+    setState(() {
+      _showSearch = false;
+      _directoryEntry = choice.entry;
+      _nameController.text = choice.entry!.name;
+      _urlController.text = url!;
+      _endpoint = choice.endpoint?.url == url ? choice.endpoint : null;
+    });
+  }
+
   Future<void> _pickDate() async {
     final picked = await showDatePicker(
       context: context,
@@ -290,28 +368,35 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     setState(() => _creating = true);
     try {
       final repository = ref.read(schoolRepositoryProvider);
-      final school = await repository.createSchool(
-        displayName: name,
-        adapterId: loginUrl.isEmpty ? '' : 'auto',
-        loginUrl: loginUrl,
-        confirmedHosts: hosts,
-        presetId: _presetId,
-      );
-      await repository.createSemester(
-        schoolId: school.id,
-        firstWeekMonday: _firstWeekMonday,
-        totalWeeks: _totalWeeks,
-      );
-      await repository.setActiveSchool(school.id);
+      final schoolId = await ref.read(databaseProvider).transaction(() async {
+        final school = await repository.createSchool(
+          displayName: name,
+          adapterId: loginUrl.isEmpty ? '' : 'auto',
+          loginUrl: loginUrl,
+          confirmedHosts: hosts,
+          presetId: presetByDisplayName(name)?.id ?? '',
+        );
+        await repository.createSemester(
+          schoolId: school.id,
+          firstWeekMonday: _firstWeekMonday,
+          totalWeeks: _totalWeeks,
+        );
+        final directoryEntry = _directoryEntry;
+        if (directoryEntry != null && directoryEntry.name == name) {
+          await ref
+              .read(schoolDirectorySelectionProvider)
+              .bind(school.id, directoryEntry);
+        }
+        await repository.setActiveSchool(school.id);
+        return school.id;
+      });
       if (mounted && ModalRoute.of(context)?.isCurrent == true) {
         messenger.showSnackBar(SnackBar(content: Text('「$name」已就绪')));
         // 导入入口内的表单由activeSchoolProvider切换为确认页，保留首页返回栈。
-        if (!widget.forImport) {
-          if (widget.isAddingSchool && context.canPop()) {
-            context.pop(true);
-          } else {
-            context.go('/');
-          }
+        if (widget.onSchoolCreated != null) {
+          widget.onSchoolCreated!(schoolId);
+        } else if (!widget.forImport) {
+          context.go('/');
         }
       }
     } catch (error) {

@@ -24,6 +24,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.LinkedHashMap;
+import com.pichillilorenzo.flutter_inappwebview_android.webview.in_app_webview.InAppWebView;
 import java.util.Set;
 
 import io.flutter.plugin.common.MethodCall;
@@ -40,6 +42,31 @@ public class InAppWebViewManager extends ChannelDelegateImpl {
 
   public final Map<Integer, Message> windowWebViewMessages = new HashMap<>();
   public int windowAutoincrementId = 0;
+  public final Map<Object, InAppWebView> huikeWindows = new HashMap<>();
+  private final LinkedHashMap<Object, Boolean> huikeClosed = new LinkedHashMap<>();
+  private final LinkedHashMap<Integer, Boolean> huikeClosedPopups = new LinkedHashMap<>();
+
+  public void acknowledgeHuikePopupClose(Integer windowId) {
+    if (windowId == null) return;
+    windowWebViewMessages.remove(windowId);
+    huikeClosedPopups.put(windowId, true);
+    while (huikeClosedPopups.size() > 64) {
+      huikeClosedPopups.remove(huikeClosedPopups.keySet().iterator().next());
+    }
+  }
+
+  public void registerHuikeWindow(Object id, InAppWebView view) {
+    huikeClosed.remove(id);
+    huikeWindows.put(id, view);
+  }
+
+  public void acknowledgeHuikeClose(Object id) {
+    huikeWindows.remove(id);
+    huikeClosed.put(id, true);
+    while (huikeClosed.size() > 64) {
+      huikeClosed.remove(huikeClosed.keySet().iterator().next());
+    }
+  }
 
   public InAppWebViewManager(final InAppWebViewFlutterPlugin plugin) {
     super(new MethodChannel(plugin.messenger, METHOD_CHANNEL_NAME));
@@ -49,6 +76,31 @@ public class InAppWebViewManager extends ChannelDelegateImpl {
   @Override
   public void onMethodCall(@NonNull MethodCall call, @NonNull final MethodChannel.Result result) {
     switch (call.method) {
+      case "huikeClosePopup":
+        Integer popupId = call.argument("windowId");
+        boolean known = huikeClosedPopups.containsKey(popupId) || windowWebViewMessages.containsKey(popupId);
+        try {
+          for (InAppWebView popup : new java.util.ArrayList<>(huikeWindows.values())) {
+            if (popupId != null && popupId.equals(popup.windowId)) {
+              known = true;
+              popup.closeForHuike();
+            }
+          }
+          if (known) acknowledgeHuikePopupClose(popupId);
+          result.success(known);
+        } catch (RuntimeException e) {
+          result.error("native_close_failed", "Native window closure failed", null);
+        }
+        break;
+      case "huikeClose":
+        Object id = call.argument("id");
+        InAppWebView owned = huikeWindows.get(id);
+        try {
+          result.success(owned != null ? owned.closeForHuike() : huikeClosed.containsKey(id));
+        } catch (RuntimeException e) {
+          result.error("native_close_failed", "Native window closure failed", null);
+        }
+        break;
       case "getDefaultUserAgent":
         if (plugin != null) {
           result.success(WebSettings.getDefaultUserAgent(plugin.applicationContext));
@@ -213,6 +265,12 @@ public class InAppWebViewManager extends ChannelDelegateImpl {
       }
     }
     keepAliveWebViews.clear();
+    for (InAppWebView owned : new java.util.ArrayList<>(huikeWindows.values())) {
+      owned.dispose();
+    }
+    huikeWindows.clear();
+    huikeClosed.clear();
+    huikeClosedPopups.clear();
     windowWebViewMessages.clear();
     plugin = null;
   }

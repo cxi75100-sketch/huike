@@ -1,0 +1,132 @@
+[
+  {
+    "directoryId": "moe:4132010316",
+    "name": "中国药科大学",
+    "sourceUrl": "https://jwc.cpu.edu.cn/4c/ca/c841a85194/page.htm",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "中国药科大学",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4151010613",
+    "name": "西南交通大学",
+    "sourceUrl": "https://jwc.swjtu.edu.cn/service/login.jsp",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "西南交通大学",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4133010864",
+    "name": "温州职业技术大学",
+    "sourceUrl": "https://jwc.wzvtc.cn/",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "温州职业技术大学",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4151012763",
+    "name": "四川工程职业技术大学",
+    "sourceUrl": "https://www.scpu.edu.cn/jwx/info/1093/4231.htm",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "四川工程职业技术大学",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4151012767",
+    "name": "达州职业技术学院",
+    "sourceUrl": "https://jwc.dzvtc.edu.cn/",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "达州职业技术学院",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4113010102",
+    "name": "石家庄学院",
+    "sourceUrl": "https://www.sjzc.edu.cn/jwc/index.html",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "石家庄学院",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4111010001",
+    "name": "北京大学",
+    "sourceUrl": "https://dean.pku.edu.cn/",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "北京大学",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4111010033",
+    "name": "中国传媒大学",
+    "sourceUrl": "https://jwc.cuc.edu.cn/fwms/list.htm",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "中国传媒大学",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4132010292",
+    "name": "常州大学",
+    "sourceUrl": "https://jwc.cczu.edu.cn/main.psp",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "常州大学",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4133010356",
+    "name": "中国计量大学",
+    "sourceUrl": "https://jwc.cjlu.edu.cn/",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "中国计量大学",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4137010422",
+    "name": "山东大学",
+    "sourceUrl": "https://www.bkjx.sdu.edu.cn/",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "山东大学",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4137010425",
+    "name": "中国石油大学（华东）",
+    "sourceUrl": "https://jwc.upc.edu.cn/",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "中国石油大学（华东）",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  },
+  {
+    "directoryId": "moe:4123010213",
+    "name": "哈尔滨工业大学",
+    "sourceUrl": "https://hituc.hit.edu.cn/bkjxpt/list.htm",
+    "discoveryStatus": "source_candidate",
+    "discoveryBasis": "搜索/完整官方网页/上一阶段已记录公开来源；尚待本轮安全获取与人工确认",
+    "sourceIdentityLiteral": "哈尔滨工业大学",
+    "reason": "",
+    "discoveredAt": "2026-10-12"
+  }
+]

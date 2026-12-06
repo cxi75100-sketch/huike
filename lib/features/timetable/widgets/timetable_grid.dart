@@ -3,8 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../core/glass/glass_button.dart';
+import '../../../core/glass/glass_motion.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/launch_reveal.dart';
 import '../../../models/bell_schedule.dart';
 import '../../../models/course.dart';
 import '../../../services/section_count_resolver.dart';
@@ -80,50 +82,75 @@ class TimetableGrid extends StatelessWidget {
             Positioned.fill(
               child: NotificationListener<ScrollNotification>(
                 onNotification: _handleScrollNotification,
-                child: SingleChildScrollView(
-                  key: const ValueKey('weekly-grid-scroll'),
-                  controller: scrollController,
-                  // 不挂到 PrimaryScrollController：页面上不该有别人能滚它。
-                  primary: false,
-                  physics: scrollable
-                      ? null
-                      : const NeverScrollableScrollPhysics(),
-                  padding: EdgeInsets.only(
-                    top: metrics.dayHeaderHeight,
-                    bottom: scrollable ? 32 : 0,
-                  ),
-                  child: SizedBox(
-                    key: const ValueKey('weekly-grid'),
-                    height: gridHeight,
-                    child: _GridBody(
-                      agenda: agenda,
-                      schedule: schedule,
-                      metrics: metrics,
-                      sectionCount: sectionCount,
-                      typography: typography,
-                      layouts: layouts,
-                      onCourseTap: onCourseTap,
-                      onCourseSourceTap: onCourseSourceTap,
-                      onConflictTap: onConflictTap,
+                child: LaunchMotionLayer(
+                  key: const ValueKey('weekly-grid-launch-depth'),
+                  offsetY: 6,
+                  startScale: 0.95,
+                  alignment: Alignment.center,
+                  child: SingleChildScrollView(
+                    key: const ValueKey('weekly-grid-scroll'),
+                    controller: scrollController,
+                    // 不挂到 PrimaryScrollController：页面上不该有别人能滚它。
+                    primary: false,
+                    physics: scrollable
+                        ? null
+                        : const NeverScrollableScrollPhysics(),
+                    padding: EdgeInsets.only(
+                      top: metrics.dayHeaderHeight,
+                      bottom: scrollable ? 32 : 0,
+                    ),
+                    child: SizedBox(
+                      key: const ValueKey('weekly-grid'),
+                      height: gridHeight,
+                      child: _GridBody(
+                        agenda: agenda,
+                        schedule: schedule,
+                        metrics: metrics,
+                        sectionCount: sectionCount,
+                        typography: typography,
+                        layouts: layouts,
+                        onCourseTap: onCourseTap,
+                        onCourseSourceTap: onCourseSourceTap,
+                        onConflictTap: onConflictTap,
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-            if (loading) const _LoadingOverlay(),
-            if (!loading && errorMessage != null)
-              _ErrorOverlay(message: errorMessage!, onRetry: onRetry),
-            if (!loading && errorMessage == null && !hasCourses)
-              const _EmptyOverlay(),
+            Positioned.fill(
+              child: AnimatedSwitcher(
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : GlassMotion.standard,
+                switchInCurve: GlassMotion.enter,
+                switchOutCurve: GlassMotion.exit,
+                child: loading
+                    ? const _LoadingOverlay(key: ValueKey('state-loading'))
+                    : errorMessage != null
+                    ? _ErrorOverlay(
+                        key: const ValueKey('state-error'),
+                        message: errorMessage!,
+                        onRetry: onRetry,
+                      )
+                    : !hasCourses
+                    ? const _EmptyOverlay(key: ValueKey('state-empty'))
+                    : const SizedBox.shrink(key: ValueKey('state-ready')),
+              ),
+            ),
             // 星期栏是玻璃浮层：课程块滚到它下面时被真实折射。
             Positioned(
               top: 0,
               left: 0,
               right: 0,
-              child: WeekdayHeader(
-                agenda: agenda,
-                metrics: metrics,
-                pulse: todayPulse,
+              child: LaunchMotionLayer(
+                key: const ValueKey('weekday-header-launch'),
+                offsetY: -6,
+                child: WeekdayHeader(
+                  agenda: agenda,
+                  metrics: metrics,
+                  pulse: todayPulse,
+                ),
               ),
             ),
           ],
@@ -192,6 +219,7 @@ class _GridBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return LayoutBuilder(
       builder: (context, constraints) {
         final dayWidth =
@@ -204,6 +232,7 @@ class _GridBody extends StatelessWidget {
                 child: CustomPaint(
                   painter: _TimetableGridPainter(
                     palette: AppTheme.paletteOf(context),
+                    dark: dark,
                     axisWidth: metrics.axisWidth,
                     sectionHeight: metrics.sectionHeight,
                     sectionCount: sectionCount,
@@ -240,7 +269,6 @@ class _GridBody extends StatelessWidget {
                 dayIndex,
                 dayWidth,
               ),
-            ?_nowIndicator(context),
           ],
         );
       },
@@ -288,67 +316,6 @@ class _GridBody extends StatelessWidget {
       );
     }
     return widgets;
-  }
-
-  Widget? _nowIndicator(BuildContext context) {
-    final todayIndex = agenda.anchorIndex;
-    if (todayIndex == null) return null;
-    final now = TimeOfDay.now();
-    final nowMinutes = now.hour * 60 + now.minute;
-    SectionSpec? current;
-    for (final spec in schedule.sections) {
-      final start = _minutes(spec.start);
-      final end = _minutes(spec.end);
-      if (start != null &&
-          end != null &&
-          nowMinutes >= start &&
-          nowMinutes <= end) {
-        current = spec;
-        break;
-      }
-    }
-    if (current == null) return null;
-    return Positioned(
-      key: const ValueKey('timetable-now-indicator'),
-      left: 2,
-      width: metrics.axisWidth - 4,
-      top: (current.index - 0.5) * metrics.sectionHeight,
-      child: IgnorePointer(
-        child: Semantics(
-          label: '当前第 ${current.index} 节，按学校作息标记',
-          child: ExcludeSemantics(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: AppTheme.paletteOf(context).accentSoft,
-                borderRadius: BorderRadius.circular(5),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 3),
-                child: Text(
-                  '当前\n${current.index}节',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 9,
-                    height: 1.2,
-                    fontWeight: FontWeight.w600,
-                    color: AppTheme.paletteOf(context).ink,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  int? _minutes(String value) {
-    final parts = value.split(':');
-    if (parts.length != 2) return null;
-    final hour = int.tryParse(parts[0]);
-    final minute = int.tryParse(parts[1]);
-    if (hour == null || minute == null) return null;
-    return hour * 60 + minute;
   }
 }
 
@@ -406,6 +373,7 @@ class _SectionAxisLabel extends StatelessWidget {
 class _TimetableGridPainter extends CustomPainter {
   const _TimetableGridPainter({
     required this.palette,
+    required this.dark,
     required this.axisWidth,
     required this.sectionHeight,
     required this.sectionCount,
@@ -414,6 +382,7 @@ class _TimetableGridPainter extends CustomPainter {
   });
 
   final AppPalette palette;
+  final bool dark;
   final double axisWidth;
   final double sectionHeight;
   final int sectionCount;
@@ -430,37 +399,45 @@ class _TimetableGridPainter extends CustomPainter {
         dayWidth,
         size.height,
       );
-      // 今天列：极浅朱砂洗 + 顶部一点点加强，几乎不参与对比度。
       canvas.drawRect(
         rect,
-        Paint()..color = palette.accentSoft.withValues(alpha: 0.14),
+        Paint()..color = palette.accent.withValues(alpha: dark ? 0.08 : 0.045),
       );
       canvas.drawRect(
-        Rect.fromLTWH(rect.left, 0, rect.width, 26),
+        Rect.fromLTWH(rect.left, 0, rect.width, 28),
         Paint()
           ..shader = LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              palette.accentSoft.withValues(alpha: 0.4),
-              palette.accentSoft.withValues(alpha: 0),
+              palette.accent.withValues(alpha: dark ? 0.14 : 0.08),
+              palette.accent.withValues(alpha: 0),
             ],
-          ).createShader(Rect.fromLTWH(rect.left, 0, rect.width, 26)),
+          ).createShader(Rect.fromLTWH(rect.left, 0, rect.width, 28)),
       );
     }
 
     final horizontal = Paint()
-      ..color = palette.hairline.withValues(alpha: 0.72)
-      ..strokeWidth = 1;
+      ..color = palette.hairline.withValues(alpha: dark ? 0.42 : 0.50)
+      ..strokeWidth = 0.5;
+    final periodBreak = Paint()
+      ..color = palette.hairlineStrong.withValues(alpha: dark ? 0.45 : 0.55)
+      ..strokeWidth = 0.9;
     for (var row = 0; row <= sectionCount; row++) {
-      if (pairCompactSections && row.isOdd) continue;
+      final isPeriodBreak =
+          sectionCount >= 8 && (row == 4 || row == 8);
+      if (pairCompactSections && row.isOdd && !isPeriodBreak) continue;
       final y = row * sectionHeight;
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), horizontal);
+      canvas.drawLine(
+        Offset(0, y),
+        Offset(size.width, y),
+        isPeriodBreak ? periodBreak : horizontal,
+      );
     }
 
     final vertical = Paint()
-      ..color = palette.hairline.withValues(alpha: 0.42)
-      ..strokeWidth = 1;
+      ..color = palette.hairline.withValues(alpha: dark ? 0.20 : 0.28)
+      ..strokeWidth = 0.5;
     canvas.drawLine(
       Offset(axisWidth, 0),
       Offset(axisWidth, size.height),
@@ -475,6 +452,7 @@ class _TimetableGridPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _TimetableGridPainter oldDelegate) =>
       oldDelegate.palette != palette ||
+      oldDelegate.dark != dark ||
       oldDelegate.axisWidth != axisWidth ||
       oldDelegate.sectionHeight != sectionHeight ||
       oldDelegate.sectionCount != sectionCount ||
@@ -483,7 +461,7 @@ class _TimetableGridPainter extends CustomPainter {
 }
 
 class _LoadingOverlay extends StatelessWidget {
-  const _LoadingOverlay();
+  const _LoadingOverlay({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -521,7 +499,7 @@ class _LoadingOverlay extends StatelessWidget {
 }
 
 class _ErrorOverlay extends StatelessWidget {
-  const _ErrorOverlay({required this.message, this.onRetry});
+  const _ErrorOverlay({super.key, required this.message, this.onRetry});
 
   final String message;
   final VoidCallback? onRetry;
@@ -536,7 +514,7 @@ class _ErrorOverlay extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: palette.surface.withValues(alpha: 0.94),
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(18),
           border: Border.all(color: palette.hairline),
         ),
         child: Column(
@@ -568,25 +546,53 @@ class _ErrorOverlay extends StatelessWidget {
 }
 
 class _EmptyOverlay extends StatelessWidget {
-  const _EmptyOverlay();
+  const _EmptyOverlay({super.key});
 
   @override
   Widget build(BuildContext context) {
     final palette = AppTheme.paletteOf(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     return IgnorePointer(
       child: Align(
-        alignment: const Alignment(0, -0.35),
-        child: Container(
+        alignment: const Alignment(0, -0.32),
+        child: DecoratedBox(
           key: const ValueKey('timetable-empty'),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: palette.surface.withValues(alpha: 0.88),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: palette.hairline),
+            color: palette.surface.withValues(alpha: dark ? 0.86 : 0.90),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: dark ? 0.14 : 0.85),
+              width: 0.8,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: dark ? 0.25 : 0.05),
+                blurRadius: 16,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
-          child: Text(
-            '本周暂无课程',
-            style: TextStyle(fontSize: 13, color: palette.inkSecondary),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.event_available_outlined,
+                  size: 16,
+                  color: palette.inkTertiary,
+                ),
+                const SizedBox(width: 7),
+                Text(
+                  '本周暂无课程',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: palette.inkSecondary,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
