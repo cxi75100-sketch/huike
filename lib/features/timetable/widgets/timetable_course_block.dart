@@ -11,9 +11,10 @@ import '../models/course_block_layout.dart';
 import '../models/timetable_layout.dart';
 import '../services/weekly_location_formatter.dart';
 
-/// 网格里的课程块。
+/// 网格里的液态玻璃课程块（Ins / iOS 极简晶体质感）。
 ///
-/// iOS 极简马卡龙圆角卡片：克制内边距、按压响应边框与轻柔阴影。
+/// 采用无 BackdropFilter 的多层液态玻璃光学自绘（半透明晶体渐变 + 斜向镜面光洗
+/// + 双角折射光边 + 顶部内倒角高光 + 跟随手指焦散光斑），兼顾高级透光质感与高刷流畅度。
 class TimetableCourseBlock extends StatefulWidget {
   const TimetableCourseBlock({
     super.key,
@@ -62,8 +63,8 @@ class _TimetableCourseBlockState extends State<TimetableCourseBlock> {
         : widget.typography;
     final typography = baseTypography.colored(
       ink: tint.onCard,
-      secondary: tint.onCard.withValues(alpha: 0.84),
-      tertiary: tint.onCard.withValues(alpha: 0.76),
+      secondary: tint.onCard.withValues(alpha: dark ? 0.86 : 0.82),
+      tertiary: tint.onCard.withValues(alpha: dark ? 0.74 : 0.72),
     );
     final range = const CourseTimeService().resolve(
       widget.course,
@@ -76,7 +77,7 @@ class _TimetableCourseBlockState extends State<TimetableCourseBlock> {
       range: null,
       stackedTime: compact,
     );
-    final radius = compact ? 10.0 : 13.0;
+    final radius = compact ? 12.0 : 15.0;
 
     return Semantics(
       key: _sourceGeometryKey,
@@ -85,6 +86,7 @@ class _TimetableCourseBlockState extends State<TimetableCourseBlock> {
       onTap: () => _handleTap(context),
       child: ExcludeSemantics(
         child: PressPhysics(
+          trackTouch: true,
           onTap: () => _handleTap(context),
           child: _BlockBody(
             content: content,
@@ -94,29 +96,45 @@ class _TimetableCourseBlockState extends State<TimetableCourseBlock> {
           ),
           builder: (context, press, touch, child) {
             return Transform.scale(
-              scale: 1 - 0.024 * (reduced ? 0 : press),
+              scale: 1 - 0.026 * (reduced ? 0 : press),
               child: DecoratedBox(
                 key: ValueKey('course-block-${widget.course.id}'),
                 decoration: BoxDecoration(
-                  color: tint.card,
                   borderRadius: BorderRadius.circular(radius),
-                  border: Border.all(
-                    color: dark
-                        ? tint.onCard.withValues(alpha: 0.18 + 0.12 * press)
-                        : tint.onCard.withValues(alpha: 0.12 + 0.14 * press),
-                    width: 0.75,
-                  ),
                   boxShadow: [
                     BoxShadow(
                       color: dark
-                          ? Colors.black.withValues(alpha: 0.24 * (1 - 0.35 * press))
-                          : tint.onCard.withValues(alpha: 0.07 * (1 - 0.35 * press)),
-                      blurRadius: 5,
-                      offset: const Offset(0, 2),
+                          ? Colors.black.withValues(
+                              alpha: 0.34 * (1 - 0.35 * press),
+                            )
+                          : tint.onCard.withValues(
+                              alpha: 0.11 * (1 - 0.35 * press),
+                            ),
+                      blurRadius: dark ? 12 : 10,
+                      spreadRadius: -2,
+                      offset: const Offset(0, 4),
                     ),
+                    if (dark)
+                      BoxShadow(
+                        color: tint.onCard.withValues(
+                          alpha: 0.08 + 0.08 * press,
+                        ),
+                        blurRadius: 14,
+                        spreadRadius: -4,
+                        offset: const Offset(0, 1),
+                      ),
                   ],
                 ),
-                child: child ?? const SizedBox.shrink(),
+                child: CustomPaint(
+                  painter: _LiquidCourseCardPainter(
+                    tint: tint,
+                    dark: dark,
+                    radius: radius,
+                    press: press,
+                    touch: touch,
+                  ),
+                  child: child ?? const SizedBox.shrink(),
+                ),
               ),
             );
           },
@@ -150,6 +168,172 @@ class _TimetableCourseBlockState extends State<TimetableCourseBlock> {
   }
 }
 
+/// Multi-layer translucent Liquid Glass tile painter (zero BackdropFilter cost).
+class _LiquidCourseCardPainter extends CustomPainter {
+  const _LiquidCourseCardPainter({
+    required this.tint,
+    required this.dark,
+    required this.radius,
+    required this.press,
+    required this.touch,
+  });
+
+  final CourseTint tint;
+  final bool dark;
+  final double radius;
+  final double press;
+  final Alignment touch;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final rrect = RRect.fromRectAndRadius(rect, Radius.circular(radius));
+
+    canvas.save();
+    canvas.clipRRect(rrect);
+
+    // 1. Translucent smoked crystal (dark) / frosted pearl crystal (light) body
+    final topColor = dark
+        ? Color.lerp(tint.card, tint.onCard, 0.14)!
+            .withValues(alpha: 0.62 + 0.08 * press)
+        : Color.lerp(Colors.white, tint.card, 0.72)!
+            .withValues(alpha: 0.84 + 0.06 * press);
+    final midColor = dark
+        ? tint.card.withValues(alpha: 0.48 + 0.08 * press)
+        : tint.card.withValues(alpha: 0.72 + 0.06 * press);
+    final bottomColor = dark
+        ? Color.lerp(tint.card, Colors.black, 0.24)!
+            .withValues(alpha: 0.56 + 0.08 * press)
+        : Color.lerp(tint.card, tint.onCard, 0.06)!
+            .withValues(alpha: 0.76 + 0.06 * press);
+
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [topColor, midColor, bottomColor],
+          stops: const [0.0, 0.52, 1.0],
+        ).createShader(rect),
+    );
+
+    // 2. Diagonal liquid specular sheen wash from top-left light source
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: const Alignment(-0.9, -1.0),
+          end: const Alignment(0.45, 0.45),
+          colors: dark
+              ? [
+                  Colors.white.withValues(alpha: 0.14 + 0.07 * press),
+                  Colors.white.withValues(alpha: 0.03),
+                  Colors.white.withValues(alpha: 0),
+                ]
+              : [
+                  Colors.white.withValues(alpha: 0.62 + 0.14 * press),
+                  Colors.white.withValues(alpha: 0.14),
+                  Colors.white.withValues(alpha: 0),
+                ],
+          stops: const [0.0, 0.38, 1.0],
+        ).createShader(rect),
+    );
+
+    // 3. Subtle luminous jewel aura at top edge (Ins / iOS glass signature)
+    if (size.height >= 30) {
+      canvas.drawRect(
+        Rect.fromLTWH(0, 0, size.width, 3.0),
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+            colors: [
+              tint.onCard.withValues(alpha: 0),
+              tint.onCard.withValues(alpha: dark ? 0.36 : 0.24),
+              tint.onCard.withValues(alpha: 0),
+            ],
+            stops: const [0.06, 0.5, 0.94],
+          ).createShader(Rect.fromLTWH(0, 0, size.width, 3.0)),
+      );
+    }
+
+    // 4. Interactive caustic touch glow following finger position
+    if (press > 0.002) {
+      final center = Alignment(
+        touch.x.clamp(-1.0, 1.0),
+        touch.y.clamp(-1.0, 1.0),
+      );
+      canvas.drawRect(
+        rect,
+        Paint()
+          ..shader = RadialGradient(
+            center: center,
+            radius: 0.95,
+            colors: [
+              Colors.white.withValues(alpha: (dark ? 0.22 : 0.45) * press),
+              Colors.white.withValues(alpha: 0),
+            ],
+          ).createShader(rect),
+      );
+    }
+
+    canvas.restore();
+
+    // 5. Outer dual-corner specular rim (top-left bright catchlight + bottom-right caustic bounce)
+    canvas.drawRRect(
+      rrect.deflate(0.45),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.9
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: dark
+              ? [
+                  Colors.white.withValues(alpha: 0.38 + 0.16 * press),
+                  tint.onCard.withValues(alpha: 0.22 + 0.12 * press),
+                  Colors.white.withValues(alpha: 0.05),
+                  tint.onCard.withValues(alpha: 0.24 + 0.10 * press),
+                ]
+              : [
+                  Colors.white.withValues(alpha: 0.96),
+                  tint.onCard.withValues(alpha: 0.16 + 0.14 * press),
+                  tint.onCard.withValues(alpha: 0.06),
+                  Colors.white.withValues(alpha: 0.72),
+                ],
+          stops: const [0.0, 0.36, 0.70, 1.0],
+        ).createShader(rect),
+    );
+
+    // 6. Inner top-left crystal bevel
+    canvas.drawRRect(
+      rrect.deflate(1.2),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.65
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.white.withValues(alpha: dark ? 0.14 + 0.06 * press : 0.65),
+            Colors.white.withValues(alpha: 0),
+          ],
+          stops: const [0.0, 0.42],
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _LiquidCourseCardPainter old) =>
+      old.tint.card != tint.card ||
+      old.tint.onCard != tint.onCard ||
+      old.dark != dark ||
+      old.radius != radius ||
+      old.press != press ||
+      old.touch != touch;
+}
+
 /// Measure within the fixed block; reserve a line per field before wrapping.
 class _BlockBody extends StatelessWidget {
   const _BlockBody({
@@ -166,15 +350,15 @@ class _BlockBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hPad = compact ? 2.0 : 7.0;
+    final hPad = compact ? 2.0 : 8.0;
     return LayoutBuilder(
       builder: (context, bounds) {
         final scaler = MediaQuery.textScalerOf(context);
         final tight = bounds.maxHeight < 28;
         final top = conflictCount == null
-            ? (tight ? 1.5 : (compact ? 4.0 : 6.0))
-            : 16.5;
-        final bottom = tight ? 1.5 : 3.0;
+            ? (tight ? 2.0 : (compact ? 5.0 : 7.0))
+            : 17.0;
+        final bottom = tight ? 1.5 : 3.5;
         final available = (bounds.maxHeight - top - bottom).clamp(
           0.0,
           double.infinity,
@@ -249,7 +433,7 @@ class _BlockBody extends StatelessWidget {
               Positioned(
                 left: 4,
                 right: 4,
-                top: 2,
+                top: 2.5,
                 height: 13,
                 child: TimetableConflictIndicator(
                   count: conflictCount!,
@@ -297,10 +481,10 @@ class _TimetableConflictIndicatorState
             child: DecoratedBox(
               key: const ValueKey('course-conflict-indicator'),
               decoration: BoxDecoration(
-                color: palette.accentSoft.withValues(alpha: 0.92),
+                color: palette.accentSoft.withValues(alpha: 0.90),
                 borderRadius: BorderRadius.circular(5),
                 border: Border.all(
-                  color: palette.accent.withValues(alpha: 0.32 + 0.3 * press),
+                  color: palette.accent.withValues(alpha: 0.34 + 0.3 * press),
                 ),
               ),
               child: Center(

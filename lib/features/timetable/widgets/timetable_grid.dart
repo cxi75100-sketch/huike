@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/glass/glass_button.dart';
 import '../../../core/glass/glass_motion.dart';
+import '../../../core/glass/glass_surface.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/launch_reveal.dart';
@@ -399,44 +400,64 @@ class _TimetableGridPainter extends CustomPainter {
         dayWidth,
         size.height,
       );
+      // Soft vertical frosted veil for today's column (Ins / iOS minimal)
       canvas.drawRect(
         rect,
-        Paint()..color = palette.accent.withValues(alpha: dark ? 0.08 : 0.045),
-      );
-      canvas.drawRect(
-        Rect.fromLTWH(rect.left, 0, rect.width, 28),
         Paint()
           ..shader = LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              palette.accent.withValues(alpha: dark ? 0.14 : 0.08),
-              palette.accent.withValues(alpha: 0),
+              palette.accent.withValues(alpha: dark ? 0.13 : 0.075),
+              palette.accent.withValues(alpha: dark ? 0.045 : 0.025),
+              palette.accent.withValues(alpha: dark ? 0.015 : 0.008),
             ],
-          ).createShader(Rect.fromLTWH(rect.left, 0, rect.width, 28)),
+            stops: const [0.0, 0.45, 1.0],
+          ).createShader(rect),
+      );
+      final veilEdge = Paint()
+        ..color = (dark ? Colors.white : palette.accent).withValues(
+          alpha: dark ? 0.08 : 0.10,
+        )
+        ..strokeWidth = 0.5;
+      canvas.drawLine(
+        Offset(rect.left, 0),
+        Offset(rect.left, size.height),
+        veilEdge,
+      );
+      canvas.drawLine(
+        Offset(rect.right, 0),
+        Offset(rect.right, size.height),
+        veilEdge,
       );
     }
 
+    // Whisper-thin Ins editorial dividers so floating Liquid Glass cards breathe
     final horizontal = Paint()
-      ..color = palette.hairline.withValues(alpha: dark ? 0.42 : 0.50)
+      ..color = (dark ? Colors.white : palette.hairline).withValues(
+        alpha: dark ? 0.07 : 0.34,
+      )
       ..strokeWidth = 0.5;
     final periodBreak = Paint()
-      ..color = palette.hairlineStrong.withValues(alpha: dark ? 0.45 : 0.55)
-      ..strokeWidth = 0.9;
+      ..color = (dark ? Colors.white : palette.hairlineStrong).withValues(
+        alpha: dark ? 0.14 : 0.46,
+      )
+      ..strokeWidth = 0.75;
     for (var row = 0; row <= sectionCount; row++) {
-      final isPeriodBreak =
-          sectionCount >= 8 && (row == 4 || row == 8);
+      final isPeriodBreak = sectionCount >= 8 && (row == 4 || row == 8);
       if (pairCompactSections && row.isOdd && !isPeriodBreak) continue;
       final y = row * sectionHeight;
       canvas.drawLine(
-        Offset(0, y),
+        Offset(axisWidth, y),
         Offset(size.width, y),
         isPeriodBreak ? periodBreak : horizontal,
       );
     }
 
     final vertical = Paint()
-      ..color = palette.hairline.withValues(alpha: dark ? 0.20 : 0.28)
+      ..color = (dark ? Colors.white : palette.hairline).withValues(
+        alpha: dark ? 0.045 : 0.18,
+      )
       ..strokeWidth = 0.5;
     canvas.drawLine(
       Offset(axisWidth, 0),
@@ -551,48 +572,34 @@ class _EmptyOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = AppTheme.paletteOf(context);
-    final dark = Theme.of(context).brightness == Brightness.dark;
     return IgnorePointer(
       child: Align(
         alignment: const Alignment(0, -0.32),
-        child: DecoratedBox(
+        child: GlassSurface(
           key: const ValueKey('timetable-empty'),
-          decoration: BoxDecoration(
-            color: palette.surface.withValues(alpha: dark ? 0.86 : 0.90),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: dark ? 0.14 : 0.85),
-              width: 0.8,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: dark ? 0.25 : 0.05),
-                blurRadius: 16,
-                offset: const Offset(0, 4),
+          radius: 22,
+          intensity: GlassIntensity.regular,
+          blurSigma: 14,
+          depth: 0.9,
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.event_available_outlined,
+                size: 16,
+                color: palette.inkSecondary,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                '本周暂无课程',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  color: palette.inkSecondary,
+                ),
               ),
             ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.event_available_outlined,
-                  size: 16,
-                  color: palette.inkTertiary,
-                ),
-                const SizedBox(width: 7),
-                Text(
-                  '本周暂无课程',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                    color: palette.inkSecondary,
-                  ),
-                ),
-              ],
-            ),
           ),
         ),
       ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/glass/glass_metrics.dart';
 import '../../../core/glass/glass_surface.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/course_colors.dart';
 import '../../../models/course.dart';
 import '../../../services/course_time_service.dart';
@@ -76,7 +77,7 @@ class CourseHero extends StatelessWidget {
   }
 }
 
-/// Lightweight, blur-free pastel course-tinted surface used on preview and detail.
+/// Liquid Glass crystal course hero card used on preview and detail pages.
 class CourseHeroSurface extends StatelessWidget {
   const CourseHeroSurface({
     super.key,
@@ -89,41 +90,63 @@ class CourseHeroSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tint = courseTint(course.colorKey, Theme.of(context).brightness);
+    final palette = AppTheme.paletteOf(context);
+    final brightness = Theme.of(context).brightness;
+    final dark = brightness == Brightness.dark;
+    final tint = courseTint(course.colorKey, brightness);
     return GlassSurface(
       radius: GlassMetrics.groupRadius,
+      intensity: GlassIntensity.regular,
       blurSigma: 0,
-      solidColor: tint.card,
-      depth: 0.25,
+      tint: dark ? tint.onCard : tint.card,
+      depth: 0.75,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           DecoratedBox(
             decoration: BoxDecoration(
-              color: tint.onCard.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(8),
+              color: tint.onCard.withValues(alpha: dark ? 0.18 : 0.12),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: tint.onCard.withValues(alpha: dark ? 0.34 : 0.22),
+                width: 0.7,
+              ),
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              child: Text(
-                sectionRangeLabel(course),
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: tint.onCard,
-                ),
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3.5),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: tint.onCard,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const SizedBox(width: 6, height: 6),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    sectionRangeLabel(course),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: tint.onCard,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 11),
           Text(
             course.name,
             style: TextStyle(
               fontSize: 22,
               height: 1.2,
               fontWeight: FontWeight.w700,
-              color: tint.onCard,
+              letterSpacing: -0.3,
+              color: palette.ink,
             ),
           ),
           const SizedBox(height: 6),
@@ -132,7 +155,7 @@ class CourseHeroSurface extends StatelessWidget {
               Icon(
                 Icons.schedule_rounded,
                 size: 15,
-                color: tint.onCard.withValues(alpha: 0.78),
+                color: tint.onCard.withValues(alpha: 0.9),
               ),
               const SizedBox(width: 5),
               Text(
@@ -141,7 +164,7 @@ class CourseHeroSurface extends StatelessWidget {
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
                   fontFeatures: const [FontFeature.tabularFigures()],
-                  color: tint.onCard.withValues(alpha: 0.85),
+                  color: palette.inkSecondary,
                 ),
               ),
             ],

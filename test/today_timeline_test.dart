@@ -324,10 +324,9 @@ void main() {
         );
       }
       expect(card(tester, 'long').height, greaterThan(134 * 0.75));
-      expect(
-        tester.widget<GlassSurface>(find.byType(GlassSurface)).solidColor,
-        isNotNull,
-      );
+      final glass = tester.widget<GlassSurface>(find.byType(GlassSurface));
+      expect(glass.solidColor, isNull);
+      expect(glass.tint, isNotNull);
       expect(tester.takeException(), isNull);
     });
   }

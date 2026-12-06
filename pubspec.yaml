@@ -1,7 +1,7 @@
 name: huike_timetable
 description: 汇课：多校通用课表 App。
 publish_to: 'none'
-version: 1.0.5+14
+version: 1.0.6+15
 
 environment:
   sdk: ^3.13.2

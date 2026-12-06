@@ -100,11 +100,11 @@ class CoursePreviewSheet extends StatelessWidget {
             const SizedBox(height: 12),
             DecoratedBox(
               decoration: BoxDecoration(
-                color: palette.surfaceAlt.withValues(alpha: dark ? 0.5 : 0.65),
-                borderRadius: BorderRadius.circular(16),
+                color: palette.surfaceAlt.withValues(alpha: dark ? 0.42 : 0.56),
+                borderRadius: BorderRadius.circular(18),
                 border: Border.all(
-                  color: palette.hairline.withValues(alpha: 0.5),
-                  width: 0.5,
+                  color: Colors.white.withValues(alpha: dark ? 0.14 : 0.78),
+                  width: 0.75,
                 ),
               ),
               child: Padding(

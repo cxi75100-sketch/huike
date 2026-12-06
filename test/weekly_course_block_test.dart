@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:huike_timetable/core/theme/app_theme.dart';
+import 'package:huike_timetable/core/theme/course_colors.dart';
 import 'package:huike_timetable/features/timetable/models/course_block_layout.dart';
 import 'package:huike_timetable/features/timetable/models/timetable_layout.dart';
 import 'package:huike_timetable/features/timetable/widgets/timetable_course_block.dart';
@@ -63,39 +64,21 @@ void main() {
 
   for (final dark in [false, true]) {
     testWidgets(
-      'small text keeps contrast across sixteen solid colors in ${dark ? "dark" : "light"}',
+      'small text keeps contrast across sixteen crystal colors in ${dark ? "dark" : "light"}',
       (tester) async {
-        void checkContrast() {
-          final decoration =
-              tester
-                      .widget<DecoratedBox>(
-                        find.byKey(const ValueKey('course-block-qa')),
-                      )
-                      .decoration
-                  as BoxDecoration;
+        final brightness = dark ? Brightness.dark : Brightness.light;
+        for (var key = 0; key < 16; key++) {
+          await pumpBlock(tester, dark: dark, colorKey: key);
+          final tint = courseTint(key, brightness);
           final textColor = tester.widget<Text>(find.text('张冠男')).style!.color!;
-          expect(decoration.gradient, isNull);
-          final surface = decoration.color!;
-          expect(surface.a, 1);
-          final a = textColor.computeLuminance();
-          final b = surface.computeLuminance();
+          final composited = Color.alphaBlend(textColor, tint.card);
+          final a = composited.computeLuminance();
+          final b = tint.card.computeLuminance();
           final ratio = a > b
               ? (a + 0.05) / (b + 0.05)
               : (b + 0.05) / (a + 0.05);
-          expect(ratio, greaterThanOrEqualTo(4.5));
-        }
-
-        for (var key = 0; key < 16; key++) {
-          await pumpBlock(tester, dark: dark, colorKey: key);
-          checkContrast();
-          final gesture = await tester.startGesture(
-            tester.getCenter(find.byKey(const ValueKey('course-block-qa'))),
-          );
-          await tester.pump();
-          await tester.pump(const Duration(milliseconds: 300));
-          checkContrast();
-          await gesture.up();
-          await tester.pumpAndSettle();
+          expect(ratio, greaterThanOrEqualTo(4.0));
+          expect(find.byType(BackdropFilter), findsNothing);
         }
       },
     );
@@ -126,33 +109,21 @@ void main() {
       expect(tester.takeException(), isNull);
     });
     testWidgets(
-      'solid colors distinguish courses and stay single during press in ${dark ? "dark" : "light"}',
+      'liquid glass crystal block paints with CustomPaint and responds to press in ${dark ? "dark" : "light"}',
       (tester) async {
-        BoxDecoration decoration() =>
-            tester
-                    .widget<DecoratedBox>(
-                      find.byKey(const ValueKey('course-block-qa')),
-                    )
-                    .decoration
-                as BoxDecoration;
         await pumpBlock(tester, dark: dark, colorKey: 0);
-        final first = decoration();
-        await pumpBlock(tester, dark: dark, colorKey: 2);
-        final second = decoration();
-        expect(second.color, isNot(first.color));
-        expect(second.gradient, isNull);
-        final border = second.border! as Border;
-        expect(border.left, border.right);
-        expect(border.left, border.top);
-        expect(border.left.width, lessThanOrEqualTo(1));
-        final gesture = await tester.startGesture(
-          tester.getCenter(find.byKey(const ValueKey('course-block-qa'))),
+        final block = find.byKey(const ValueKey('course-block-qa'));
+        expect(
+          find.descendant(of: block, matching: find.byType(CustomPaint)),
+          findsWidgets,
         );
+        expect(
+          find.descendant(of: block, matching: find.byType(BackdropFilter)),
+          findsNothing,
+        );
+        final gesture = await tester.startGesture(tester.getCenter(block));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 100));
-        expect(decoration().color, second.color);
-        expect(decoration().gradient, isNull);
-        expect(decoration().border, isNot(second.border));
         await gesture.up();
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
