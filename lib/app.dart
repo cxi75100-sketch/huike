@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'core/router/app_router.dart';
 import 'core/database/database_provider.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/glass_style.dart';
+import 'core/theme/glass_style_provider.dart';
 import 'core/theme/theme_preference.dart';
 import 'core/theme/theme_preference_provider.dart';
 import 'core/widgets/launch_readiness.dart';
@@ -67,6 +69,7 @@ class _HuikeAppState extends ConsumerState<HuikeApp> {
     _launched = _launched || ready;
     final router = ref.watch(appRouterProvider);
     final preference = ref.watch(themePreferenceProvider).value;
+    final glassStyle = ref.watch(glassStyleProvider).value ?? GlassStyle.liuli;
     if (preference != null && !_themeSettleScheduled) {
       _themeSettleScheduled = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -99,9 +102,12 @@ class _HuikeAppState extends ConsumerState<HuikeApp> {
             systemStatusBarContrastEnforced: false,
             systemNavigationBarContrastEnforced: false,
           ),
-          child: LaunchReveal(
-            ready: _launched,
-            child: child ?? const SizedBox.shrink(),
+          child: GlassStyleScope(
+            style: glassStyle,
+            child: LaunchReveal(
+              ready: _launched,
+              child: child ?? const SizedBox.shrink(),
+            ),
           ),
         );
       },

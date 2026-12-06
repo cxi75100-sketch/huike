@@ -3,8 +3,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:huike_timetable/core/theme/app_palette.dart';
 import 'package:huike_timetable/core/theme/app_theme.dart';
 import 'package:huike_timetable/core/theme/course_colors.dart';
+import 'package:huike_timetable/core/theme/glass_style.dart';
 
 void main() {
+  test('GlassStyle defaults to liuli and round-trips yunwu', () {
+    expect(glassStyleFromString(null), GlassStyle.liuli);
+    expect(glassStyleFromString(''), GlassStyle.liuli);
+    expect(glassStyleFromString('liuli'), GlassStyle.liuli);
+    expect(glassStyleFromString('yunwu'), GlassStyle.yunwu);
+    expect(glassStyleToString(GlassStyle.liuli), 'liuli');
+    expect(glassStyleToString(GlassStyle.yunwu), 'yunwu');
+  });
+
   test('AppPalette ThemeExtension lerps smoothly between light and dark', () {
     final mid = AppPalette.light.lerp(AppPalette.dark, 0.5);
     expect(mid.background, Color.lerp(AppPalette.light.background, AppPalette.dark.background, 0.5));

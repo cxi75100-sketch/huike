@@ -8,6 +8,8 @@ import '../../../core/glass/glass_metrics.dart';
 import '../../../core/glass/glass_surface.dart';
 import '../../../core/glass/press_physics.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/glass_style.dart';
+import '../../../core/theme/glass_style_provider.dart';
 import '../../../core/theme/theme_preference.dart';
 import '../../../core/theme/theme_preference_provider.dart';
 import '../../../core/widgets/ambient_backdrop.dart';
@@ -20,6 +22,8 @@ class SettingsPage extends ConsumerWidget {
     final palette = AppTheme.paletteOf(context);
     final preference =
         ref.watch(themePreferenceProvider).value ?? ThemePreference.system;
+    final glassStyle =
+        ref.watch(glassStyleProvider).value ?? GlassStyle.liuli;
     return AmbientBackdrop(
       child: Scaffold(
         backgroundColor: Colors.transparent,
@@ -71,6 +75,17 @@ class SettingsPage extends ConsumerWidget {
                     preference,
                     () =>
                         ref.read(themePreferenceProvider.notifier).set(choice),
+                  ),
+              ]),
+              const SizedBox(height: 22),
+              _title(context, '界面风格'),
+              _group(context, [
+                for (final style in GlassStyle.values)
+                  _styleChoice(
+                    context,
+                    style,
+                    glassStyle,
+                    () => ref.read(glassStyleProvider.notifier).set(style),
                   ),
               ]),
               const SizedBox(height: 22),
@@ -229,6 +244,33 @@ class SettingsPage extends ConsumerWidget {
     return GlassSelectionRow(
       label: label,
       selected: choice == current,
+      onSelected: onTap,
+      grouped: true,
+      leading: _iconSquircle(context, icon, color),
+    );
+  }
+
+  Widget _styleChoice(
+    BuildContext context,
+    GlassStyle style,
+    GlassStyle current,
+    VoidCallback onTap,
+  ) {
+    final (label, icon, color) = switch (style) {
+      GlassStyle.liuli => (
+        '琉璃 · 立体流光',
+        Icons.auto_awesome_rounded,
+        const Color(0xFF0A84FF),
+      ),
+      GlassStyle.yunwu => (
+        '云雾 · 清透克制',
+        Icons.cloud_outlined,
+        const Color(0xFF30B0C7),
+      ),
+    };
+    return GlassSelectionRow(
+      label: label,
+      selected: style == current,
       onSelected: onTap,
       grouped: true,
       leading: _iconSquircle(context, icon, color),

@@ -432,17 +432,17 @@ class _TimetableGridPainter extends CustomPainter {
       );
     }
 
-    // Whisper-thin Ins editorial dividers so floating Liquid Glass cards breathe
+    // Whisper-thin Ins editorial dividers so floating A+C crystal cards breathe
     final horizontal = Paint()
-      ..color = (dark ? Colors.white : palette.hairline).withValues(
-        alpha: dark ? 0.07 : 0.34,
+      ..color = (dark ? Colors.white : palette.ink).withValues(
+        alpha: dark ? 0.055 : 0.045,
       )
       ..strokeWidth = 0.5;
     final periodBreak = Paint()
-      ..color = (dark ? Colors.white : palette.hairlineStrong).withValues(
-        alpha: dark ? 0.14 : 0.46,
+      ..color = (dark ? Colors.white : palette.ink).withValues(
+        alpha: dark ? 0.11 : 0.09,
       )
-      ..strokeWidth = 0.75;
+      ..strokeWidth = 0.7;
     for (var row = 0; row <= sectionCount; row++) {
       final isPeriodBreak = sectionCount >= 8 && (row == 4 || row == 8);
       if (pairCompactSections && row.isOdd && !isPeriodBreak) continue;
@@ -455,8 +455,8 @@ class _TimetableGridPainter extends CustomPainter {
     }
 
     final vertical = Paint()
-      ..color = (dark ? Colors.white : palette.hairline).withValues(
-        alpha: dark ? 0.045 : 0.18,
+      ..color = (dark ? Colors.white : palette.ink).withValues(
+        alpha: dark ? 0.035 : 0.03,
       )
       ..strokeWidth = 0.5;
     canvas.drawLine(

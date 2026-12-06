@@ -21,6 +21,7 @@ class GlassSurface extends StatefulWidget {
     this.intensity = GlassIntensity.regular,
     this.blurSigma,
     this.tint,
+    this.auroraColor,
     this.solidColor,
     this.interactive = false,
     this.onTap,
@@ -47,6 +48,9 @@ class GlassSurface extends StatefulWidget {
 
   /// 可选课程色 / 强调色染色，仍然保持极低不透明度。
   final Color? tint;
+
+  /// Optional corner aurora bloom inside pure neutral crystal glass (Scheme A+C).
+  final Color? auroraColor;
 
   /// Optional opaque card fill. Glass chrome keeps its default material.
   final Color? solidColor;
@@ -126,7 +130,7 @@ class _GlassSurfaceState extends State<GlassSurface> {
                       BoxShadow(
                         color: Colors.black.withValues(
                           alpha:
-                              (dark ? 0.28 : 0.04) * depth * (1 - 0.35 * press),
+                              (dark ? 0.28 : 0.035) * depth * (1 - 0.35 * press),
                         ),
                         blurRadius: 5 * depth,
                         offset: Offset(0, 1.5 * depth),
@@ -135,7 +139,7 @@ class _GlassSurfaceState extends State<GlassSurface> {
                       BoxShadow(
                         color: Colors.black.withValues(
                           alpha:
-                              (dark ? 0.42 : 0.075) * depth * (1 - 0.4 * press),
+                              (dark ? 0.44 : 0.07) * depth * (1 - 0.4 * press),
                         ),
                         blurRadius: 26 * depth * (1 - 0.28 * press),
                         spreadRadius: -4,
@@ -154,6 +158,7 @@ class _GlassSurfaceState extends State<GlassSurface> {
                     borderRadius: borderRadius,
                     intensity: widget.intensity,
                     tint: widget.tint,
+                    auroraColor: widget.auroraColor,
                     solidColor: widget.solidColor,
                     press: press,
                     highlight: touch,
@@ -211,6 +216,7 @@ class _GlassSurfacePainter extends CustomPainter {
     required this.borderRadius,
     required this.intensity,
     required this.tint,
+    required this.auroraColor,
     required this.solidColor,
     required this.press,
     required this.highlight,
@@ -222,15 +228,16 @@ class _GlassSurfacePainter extends CustomPainter {
   final BorderRadius borderRadius;
   final GlassIntensity intensity;
   final Color? tint;
+  final Color? auroraColor;
   final Color? solidColor;
   final double press;
   final Alignment highlight;
   final bool showEdge;
 
   double get _fillAlpha => switch (intensity) {
-    GlassIntensity.subtle => dark ? 0.36 : 0.52,
-    GlassIntensity.regular => dark ? 0.46 : 0.64,
-    GlassIntensity.prominent => dark ? 0.62 : 0.78,
+    GlassIntensity.subtle => dark ? 0.34 : 0.56,
+    GlassIntensity.regular => dark ? 0.44 : 0.68,
+    GlassIntensity.prominent => dark ? 0.60 : 0.80,
   };
 
   @override
@@ -272,17 +279,17 @@ class _GlassSurfacePainter extends CustomPainter {
       return;
     }
 
-    final base = tint == null
+    final base = (tint == null || auroraColor != null)
         ? palette.surface
         : Color.alphaBlend(
-            tint!.withValues(alpha: dark ? 0.24 : 0.14),
+            tint!.withValues(alpha: dark ? 0.20 : 0.10),
             palette.surface,
           );
 
     canvas.save();
     canvas.clipRRect(rrect);
 
-    // 1. Smoked crystal / alabaster translucent body with directional depth
+    // 1. Pure neutral crystal / smoked obsidian translucent body
     canvas.drawRect(
       rect,
       Paint()
@@ -291,10 +298,10 @@ class _GlassSurfacePainter extends CustomPainter {
           end: Alignment.bottomRight,
           colors: [
             base.withValues(
-              alpha: (_fillAlpha + (dark ? 0.06 : 0.08)).clamp(0.0, 1.0),
+              alpha: (_fillAlpha + (dark ? 0.06 : 0.10)).clamp(0.0, 1.0),
             ),
             base.withValues(
-              alpha: (_fillAlpha - (dark ? 0.04 : 0.08)).clamp(0.0, 1.0),
+              alpha: (_fillAlpha - (dark ? 0.06 : 0.08)).clamp(0.0, 1.0),
             ),
             base.withValues(
               alpha: (_fillAlpha + (dark ? 0.02 : 0.02)).clamp(0.0, 1.0),
@@ -303,6 +310,26 @@ class _GlassSurfacePainter extends CustomPainter {
           stops: const [0.0, 0.56, 1.0],
         ).createShader(rect),
     );
+
+    // 1b. Optional soft internal top-left aurora glow (Scheme A+C)
+    if (auroraColor != null) {
+      canvas.drawRect(
+        rect,
+        Paint()
+          ..shader = RadialGradient(
+            center: const Alignment(-0.82, -0.82),
+            radius: 1.05,
+            colors: [
+              auroraColor!.withValues(
+                alpha: (dark ? 0.24 : 0.20) + 0.06 * press,
+              ),
+              auroraColor!.withValues(alpha: dark ? 0.07 : 0.05),
+              auroraColor!.withValues(alpha: 0),
+            ],
+            stops: const [0.0, 0.48, 1.0],
+          ).createShader(rect),
+      );
+    }
 
     // 2. Diagonal liquid specular sheen from top-left catchlight
     canvas.drawRect(
@@ -318,8 +345,8 @@ class _GlassSurfacePainter extends CustomPainter {
                   Colors.white.withValues(alpha: 0),
                 ]
               : [
-                  Colors.white.withValues(alpha: 0.46 + 0.14 * press),
-                  Colors.white.withValues(alpha: 0.10 + 0.04 * press),
+                  Colors.white.withValues(alpha: 0.52 + 0.14 * press),
+                  Colors.white.withValues(alpha: 0.12 + 0.04 * press),
                   Colors.white.withValues(alpha: 0),
                 ],
           stops: const [0.0, 0.36, 1.0],
@@ -345,8 +372,8 @@ class _GlassSurfacePainter extends CustomPainter {
                     Colors.white.withValues(alpha: 0),
                   ]
                 : [
-                    palette.accent.withValues(alpha: 0.11 * press),
-                    Colors.white.withValues(alpha: 0.12 * press),
+                    palette.accent.withValues(alpha: 0.10 * press),
+                    Colors.white.withValues(alpha: 0.14 * press),
                     palette.accent.withValues(alpha: 0),
                   ],
             stops: const [0.0, 0.45, 1.0],
@@ -369,16 +396,16 @@ class _GlassSurfacePainter extends CustomPainter {
           end: Alignment.bottomRight,
           colors: dark
               ? [
-                  Colors.white.withValues(alpha: 0.38 + 0.14 * press),
+                  Colors.white.withValues(alpha: 0.36 + 0.14 * press),
                   Colors.white.withValues(alpha: 0.10 + 0.04 * press),
                   Colors.white.withValues(alpha: 0.03),
-                  Colors.white.withValues(alpha: 0.16 + 0.06 * press),
+                  Colors.white.withValues(alpha: 0.15 + 0.06 * press),
                 ]
               : [
-                  Colors.white.withValues(alpha: 0.96),
-                  palette.hairline.withValues(alpha: 0.52),
-                  Colors.black.withValues(alpha: 0.05),
-                  Colors.white.withValues(alpha: 0.58),
+                  Colors.white.withValues(alpha: 0.98),
+                  palette.hairline.withValues(alpha: 0.42),
+                  Colors.black.withValues(alpha: 0.04),
+                  Colors.white.withValues(alpha: 0.65),
                 ],
           stops: const [0.0, 0.38, 0.72, 1.0],
         ).createShader(rect),
@@ -394,7 +421,7 @@ class _GlassSurfacePainter extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.white.withValues(alpha: dark ? 0.13 + 0.05 * press : 0.60),
+            Colors.white.withValues(alpha: dark ? 0.13 + 0.05 * press : 0.68),
             Colors.white.withValues(alpha: 0),
           ],
           stops: const [0.0, 0.42],
@@ -409,6 +436,7 @@ class _GlassSurfacePainter extends CustomPainter {
       old.borderRadius != borderRadius ||
       old.intensity != intensity ||
       old.tint != tint ||
+      old.auroraColor != auroraColor ||
       old.solidColor != solidColor ||
       old.press != press ||
       old.highlight != highlight ||

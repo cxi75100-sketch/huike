@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import '../../../core/glass/glass_surface.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/course_colors.dart';
+import '../../../core/theme/glass_style.dart';
 import '../../../models/bell_schedule.dart';
 import '../../../models/course.dart';
 import '../../../services/course_time_service.dart';
 import 'course_hero.dart';
 
-/// Content-sized Liquid Glass editorial course nodes on a soft fading time rail.
-/// Minutes determine order, status and gap category, never card height or a
-/// precise Y coordinate.
+/// Content-sized Liquid Glass editorial course nodes (Scheme A+C unified:
+/// pure crystal glass + soft corner aurora glow + glowing jewel dot + chips).
 class TodayTimeline extends StatelessWidget {
   const TodayTimeline({
     super.key,
@@ -40,8 +40,6 @@ class TodayTimeline extends StatelessWidget {
       });
     final minute = now.hour * 60 + now.minute;
     final active = items.indexWhere((item) => item.contains(minute));
-    // A single marker: prefer an ongoing course, otherwise the next known
-    // start. Unknown times cannot be assigned a fabricated clock position.
     final next = items.indexWhere(
       (item) => item.start != null && minute < item.start!,
     );
@@ -67,22 +65,18 @@ class TodayTimeline extends StatelessWidget {
             left: 55.25,
             top: 0,
             bottom: 0,
-            width: 1.2,
+            width: 1.0,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    (dark ? Colors.white : palette.hairline).withValues(
-                      alpha: 0,
+                    (dark ? Colors.white : palette.ink).withValues(alpha: 0),
+                    (dark ? Colors.white : palette.ink).withValues(
+                      alpha: dark ? 0.12 : 0.10,
                     ),
-                    (dark ? Colors.white : palette.hairlineStrong).withValues(
-                      alpha: dark ? 0.14 : 0.60,
-                    ),
-                    (dark ? Colors.white : palette.hairline).withValues(
-                      alpha: 0,
-                    ),
+                    (dark ? Colors.white : palette.ink).withValues(alpha: 0),
                   ],
                   stops: const [0.0, 0.5, 1.0],
                 ),
@@ -225,12 +219,12 @@ class _StatusNote extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: completed
-                ? palette.surface.withValues(alpha: dark ? 0.42 : 0.72)
+                ? palette.surface.withValues(alpha: dark ? 0.44 : 0.72)
                 : palette.accentSoft.withValues(alpha: dark ? 0.78 : 0.86),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: completed
-                  ? Colors.white.withValues(alpha: dark ? 0.14 : 0.75)
+                  ? Colors.white.withValues(alpha: dark ? 0.14 : 0.82)
                   : palette.accent.withValues(alpha: dark ? 0.34 : 0.24),
               width: 0.75,
             ),
@@ -296,6 +290,7 @@ class _CourseNode extends StatelessWidget {
     final palette = AppTheme.paletteOf(context);
     final brightness = Theme.of(context).brightness;
     final dark = brightness == Brightness.dark;
+    final isLiuli = GlassStyleScope.of(context) == GlassStyle.liuli;
     final course = item.course;
     final tint = courseTint(course.colorKey, brightness);
     final ended = !highlighted && item.isEnded(nowMinute);
@@ -387,189 +382,284 @@ class _CourseNode extends StatelessWidget {
                     ? GlassIntensity.prominent
                     : GlassIntensity.regular,
                 blurSigma: 0,
-                tint: dark ? tint.onCard : tint.card,
+                tint: isLiuli ? tint.onCard : (dark ? tint.onCard : tint.card),
+                auroraColor: isLiuli ? tint.onCard : null,
                 radius: 22,
                 depth: highlighted ? 1.35 : 0.85,
-                padding: const EdgeInsets.fromLTRB(12, 8, 14, 8),
-                child: IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Signature Ins / iOS vertical glowing jewel pill
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 2),
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(3),
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                tint.onCard.withValues(
-                                  alpha: dark ? 0.95 : 0.85,
-                                ),
-                                tint.onCard.withValues(
-                                  alpha: dark ? 0.45 : 0.35,
-                                ),
-                              ],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: tint.onCard.withValues(
-                                  alpha: dark ? 0.42 : 0.22,
-                                ),
-                                blurRadius: 8,
-                              ),
-                            ],
-                          ),
-                          child: const SizedBox(width: 3.5),
-                        ),
-                      ),
-                      const SizedBox(width: 11),
-                      Expanded(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              width: double.infinity,
-                              child: Wrap(
-                                alignment: WrapAlignment.spaceBetween,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                spacing: 8,
-                                runSpacing: 4,
-                                children: [
-                                  Text(
-                                    course.name,
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      height: 1.2,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: -0.2,
-                                      color: palette.ink,
-                                    ),
+                padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Top micro header: 「琉璃」glowing dot + pills | 「云雾」pure clean text
+                    SizedBox(
+                      width: double.infinity,
+                      child: Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        runSpacing: 4,
+                        children: [
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (isLiuli) ...[
+                                DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: tint.onCard,
+                                    shape: BoxShape.circle,
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: tint.onCard.withValues(
+                                          alpha: dark ? 0.55 : 0.35,
+                                        ),
+                                        blurRadius: 7,
+                                      ),
+                                    ],
                                   ),
-                                  if (highlighted)
-                                    DecoratedBox(
-                                      key: ValueKey(
-                                        'today-now-course-${course.id}',
-                                      ),
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topLeft,
-                                          end: Alignment.bottomRight,
-                                          colors: [
-                                            Color.lerp(
-                                              palette.accent,
-                                              Colors.white,
-                                              0.14,
-                                            )!,
-                                            palette.accent,
-                                          ],
-                                        ),
-                                        borderRadius: BorderRadius.circular(10),
-                                        border: Border.all(
-                                          color: Colors.white.withValues(
-                                            alpha: 0.32,
-                                          ),
-                                          width: 0.6,
-                                        ),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: palette.accent.withValues(
-                                              alpha: 0.36,
-                                            ),
-                                            blurRadius: 8,
-                                            offset: const Offset(0, 2),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8.5,
-                                          vertical: 3,
-                                        ),
-                                        child: Text(
-                                          '进行中 · ${item.range!.$2}结束',
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            height: 1.2,
-                                            color: palette.onAccent,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 3),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 2,
-                              children: [
-                                Text(
+                                  child: const SizedBox(width: 7, height: 7),
+                                ),
+                                const SizedBox(width: 6),
+                              ],
+                              Flexible(
+                                child: Text(
                                   item.range == null
                                       ? '时间未定'
                                       : '${item.range!.$1} - ${item.range!.$2}',
                                   style: TextStyle(
-                                    fontSize: 12,
-                                    height: 1.25,
+                                    fontSize: 11.5,
+                                    height: 1.2,
                                     fontWeight: FontWeight.w600,
                                     fontFeatures: const [
                                       FontFeature.tabularFigures(),
                                     ],
-                                    color: tint.onCard,
+                                    color: isLiuli
+                                        ? tint.onCard
+                                        : palette.inkSecondary,
                                   ),
                                 ),
-                                _Info(
-                                  sectionRangeLabel(course),
-                                  color: palette.inkSecondary,
+                              ),
+                            ],
+                          ),
+                          if (highlighted)
+                            DecoratedBox(
+                              key: ValueKey('today-now-course-${course.id}'),
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                  colors: [
+                                    Color.lerp(
+                                      palette.accent,
+                                      Colors.white,
+                                      0.14,
+                                    )!,
+                                    palette.accent,
+                                  ],
                                 ),
-                                if (!highlighted)
-                                  _Info(
-                                    item.status(nowMinute),
-                                    color: palette.inkTertiary,
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.32),
+                                  width: 0.6,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: palette.accent.withValues(
+                                      alpha: 0.36,
+                                    ),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 2),
                                   ),
-                              ],
-                            ),
-                            if (course.classroom.isNotEmpty ||
-                                course.teacher.isNotEmpty)
-                              Wrap(
-                                spacing: 10,
-                                runSpacing: 2,
-                                children: [
-                                  if (course.classroom.isNotEmpty)
-                                    _IconInfo(
-                                      icon: Icons.place_outlined,
-                                      text: course.classroom,
-                                      color: palette.inkSecondary,
-                                    ),
-                                  if (course.teacher.isNotEmpty)
-                                    _IconInfo(
-                                      icon: Icons.person_outline_rounded,
-                                      text: course.teacher,
-                                      color: palette.inkSecondary,
-                                    ),
                                 ],
                               ),
-                            _Info(
-                              '第 ${course.weeks.join('、')} 周',
-                              color: palette.inkTertiary,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2.5,
+                                ),
+                                child: Text(
+                                  '进行中 · ${item.range!.$2}结束',
+                                  style: TextStyle(
+                                    fontSize: 10.5,
+                                    height: 1.2,
+                                    color: palette.onAccent,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            )
+                          else
+                            Wrap(
+                              spacing: 5,
+                              runSpacing: 2,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                if (isLiuli)
+                                  _MicroPill(
+                                    text: sectionRangeLabel(course),
+                                    dark: dark,
+                                    color: palette.inkSecondary,
+                                  )
+                                else
+                                  _Info(
+                                    sectionRangeLabel(course),
+                                    color: palette.inkSecondary,
+                                  ),
+                                _Info(
+                                  item.status(nowMinute),
+                                  color: palette.inkTertiary,
+                                ),
+                              ],
                             ),
-                            if (course.note.isNotEmpty)
-                              _Info(course.note, color: palette.inkTertiary),
-                          ],
-                        ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      course.name,
+                      style: TextStyle(
+                        fontSize: 16,
+                        height: 1.2,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.2,
+                        color: palette.ink,
+                      ),
+                    ),
+                    if (highlighted)
+                      _Info(
+                        sectionRangeLabel(course),
+                        color: palette.inkSecondary,
+                      ),
+                    if (course.classroom.isNotEmpty ||
+                        course.teacher.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Wrap(
+                        spacing: isLiuli ? 6 : 10,
+                        runSpacing: 2,
+                        children: [
+                          if (course.classroom.isNotEmpty)
+                            isLiuli
+                                ? _IconChip(
+                                    icon: Icons.place_outlined,
+                                    text: course.classroom,
+                                    color: palette.inkSecondary,
+                                    dark: dark,
+                                  )
+                                : _Info(
+                                    course.classroom,
+                                    color: palette.inkSecondary,
+                                  ),
+                          if (course.teacher.isNotEmpty)
+                            isLiuli
+                                ? _IconChip(
+                                    icon: Icons.person_outline_rounded,
+                                    text: course.teacher,
+                                    color: palette.inkSecondary,
+                                    dark: dark,
+                                  )
+                                : _Info(
+                                    course.teacher,
+                                    color: palette.inkSecondary,
+                                  ),
+                        ],
                       ),
                     ],
-                  ),
+                    const SizedBox(height: 1),
+                    _Info(
+                      '第 ${course.weeks.join('、')} 周',
+                      color: palette.inkTertiary,
+                    ),
+                    if (course.note.isNotEmpty)
+                      _Info(course.note, color: palette.inkTertiary),
+                  ],
                 ),
               ),
             ),
           ),
         ),
       ],
+    );
+  }
+}
+
+class _MicroPill extends StatelessWidget {
+  const _MicroPill({
+    required this.text,
+    required this.dark,
+    required this.color,
+  });
+  final String text;
+  final bool dark;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: dark
+            ? Colors.white.withValues(alpha: 0.08)
+            : Colors.black.withValues(alpha: 0.045),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6.5, vertical: 2),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 10.5,
+            height: 1.2,
+            fontWeight: FontWeight.w600,
+            color: color,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _IconChip extends StatelessWidget {
+  const _IconChip({
+    required this.icon,
+    required this.text,
+    required this.color,
+    required this.dark,
+  });
+
+  final IconData icon;
+  final String text;
+  final Color color;
+  final bool dark;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: dark
+            ? Colors.white.withValues(alpha: 0.06)
+            : Colors.white.withValues(alpha: 0.62),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: dark
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.black.withValues(alpha: 0.04),
+          width: 0.5,
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 5.5, vertical: 0.5),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 1),
+              child: Icon(icon, size: 11.5, color: color),
+            ),
+            const SizedBox(width: 3),
+            Flexible(child: _Info(text, color: color)),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -637,35 +727,11 @@ class _TimelineNodeDot extends StatelessWidget {
   }
 }
 
-class _IconInfo extends StatelessWidget {
-  const _IconInfo({
-    required this.icon,
-    required this.text,
-    required this.color,
-  });
-
-  final IconData icon;
-  final String text;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 12.5, color: color),
-        const SizedBox(width: 3),
-        Flexible(child: _Info(text, color: color)),
-      ],
-    );
-  }
-}
-
 class _Info extends StatelessWidget {
   const _Info(this.text, {required this.color});
   final String text;
   final Color color;
   @override
   Widget build(BuildContext context) =>
-      Text(text, style: TextStyle(fontSize: 12, height: 1.25, color: color));
+      Text(text, style: TextStyle(fontSize: 11.5, height: 1.25, color: color));
 }
